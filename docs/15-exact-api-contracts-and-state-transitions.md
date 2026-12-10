@@ -325,6 +325,6 @@ Response contains one durable result per operation:
 3. Exact Daraja request/callback/refund schemas require current provider documentation and merchant onboarding.
 4. eTIMS/tax request/response schemas require confirmation of applicability and approved KRA integration route.
 5. Identity fields, session cookie/CSRF behavior, account recovery, audit retention and export policy require privacy/security review.
-6. The financial ledger design, batch costing basis and tax rounding decisions from document 14 remain unresolved and affect final API semantics.
+6. **Financial model:** Phase 1 source-linked operational financial activity is owner-approved and must follow document 21; finalize its source-event, status, idempotency and reversal contracts. Phase 2 double-entry posting is deferred and requires separate owner authorization and accountant review. Batch costing and tax rounding remain open review gates.
 
 **Next design package:** security/privacy threat model, offline-device trust and recovery specification, then transaction/concurrency test matrix and OpenAPI consolidation. This draft does not authorize implementation or production migrations.
