@@ -1,6 +1,6 @@
 # Core Data Dictionary and Database Conventions
 
-**Status:** Proposed baseline — final schema review required before migrations.
+**Status:** Owner-reviewed logical baseline; physical schema and migration design remain to be completed.
 
 ## 1. Shared conventions
 
@@ -25,29 +25,33 @@ Use explicit precision and scale in EF Core mappings. Do not use floating-point 
 ### Business and access
 - `businesses`: tenant/business identity, legal/display names, status, default currency and timestamps.
 - `shop_locations`: business location name, address/contact details and active status.
-- `business_settings`: configurable receipt, tax, inventory, and POS settings.
+- `business_settings`: configurable receipt, tax, inventory, POS, discount and approval settings.
 - `users`: application identity and account status.
 - `roles`, `permissions`, `user_roles`, `role_permissions`: business-scoped authorization assignments and grants.
 - `user_sessions`: session lifecycle, rotation and revocation metadata.
 
 ### Catalog and inventory
 - `categories`: business-scoped product classification.
-- `units_of_measure`: controlled unit definitions and conversion metadata where supported.
-- `products`: SKU/barcode, name, category, unit, selling price, reorder threshold and active status.
+- `units_of_measure`: controlled unit definitions and conversion metadata.
+- `products`: SKU/barcode, name, category, base unit, selling price, reorder threshold, tracking settings and active status.
+- `product_unit_conversions`: fixed, approved conversions between a product's purchase/sale units and its base inventory unit.
+- `product_batches`: optional batch/lot identifier, expiry date and product/location association where batch tracking is enabled.
 - `product_images`: image metadata and storage reference.
-- `inventory_balances`: current quantity and moving weighted-average cost per location/product.
+- `inventory_balances`: current quantity and moving weighted-average cost per location/product (and batch where batch-level tracking is enabled).
 - `inventory_movements`: append-only receipt, sale, return, adjustment and reversal entries.
-- `inventory_adjustments`: reason, requested quantity change, approval and audit references.
+- `inventory_adjustments`: reason, counted quantity/difference, approval and audit references.
+- `stocktakes`, `stocktake_items`: count sessions, counted quantities, variances and approval status.
 
 ### Purchasing and suppliers
 - `suppliers`: supplier identity and contact details.
 - `purchase_orders`, `purchase_order_items`: ordered goods and agreed costs.
-- `goods_receipts`, `goods_receipt_items`: actual accepted quantities and cost components.
+- `goods_receipts`, `goods_receipt_items`: actual accepted/rejected quantities and cost components.
+- `landed_cost_allocations`: eligible additional purchase costs allocated proportionally by each received line's pre-allocation purchase value.
 - `supplier_payments`: supplier settlement records and references.
 
 ### Sales, payments and returns
 - `customers`: optional customer profile; customer credit is disabled at launch.
-- `sales`, `sale_items`: sale header and immutable item/price/cost snapshots.
+- `sales`, `sale_items`: sale header and immutable item/price/cost/tax/discount snapshots.
 - `sale_payments`: payment method, amount, status, provider reference and confirmation metadata.
 - `payment_provider_events`: provider event identifiers, payload reference, verification and processing status.
 - `sales_returns`, `sales_return_items`: approved returned quantities and condition/disposition.
@@ -70,13 +74,14 @@ Use explicit precision and scale in EF Core mappings. Do not use floating-point 
 ## 3. Required constraints and indexes
 
 - Unique product SKU and non-empty barcode within the agreed business scope.
-- Unique inventory balance for `(business_id, shop_location_id, product_id)`.
+- Unique inventory balance for the applicable business/location/product (and batch dimension where required).
 - Non-negative inventory quantity; negative stock prohibited at launch.
 - Non-negative amounts and quantities where the business meaning requires it.
 - Unique provider event ID within provider/account scope.
 - Unique client operation ID within device/business scope for offline idempotency.
 - Unique receipt number within its business/sequence scope.
 - Unique role assignment for an active user/role/business combination.
+- Unit conversions must be positive, explicit and versioned/effectively dated so historical transactions retain their original conversion.
 - Foreign keys must prevent cross-business references.
 - Index common lookup paths: business, location, status, created time, product, sale number, provider reference and sync status.
 - Indexes for pending jobs should use partial predicates where appropriate.
@@ -85,10 +90,22 @@ Use explicit precision and scale in EF Core mappings. Do not use floating-point 
 
 - Posted sales, sale items, payments, stock movements, and financial transactions must not be physically deleted.
 - Corrections use reversals or linked adjustment records, preserving the original record.
-- Sale item cost snapshots remain unchanged when later purchases change the weighted-average cost.
+- Sale item cost, price, discount, tax and unit-conversion snapshots remain unchanged after posting.
 - Record actor, reason and correlation identifier for sensitive changes.
 - Store only the provider payload data needed for verification, reconciliation and audit; protect secrets and personal data.
 
-## 5. Open schema decisions
+## 5. Decisions resolved during owner review
 
-Finalize landed-cost allocation, discount allocation, tax-inclusive versus tax-exclusive price representation, product batch/expiry tracking, unit conversion rules, and retention periods before production migrations.
+The owner approved the following logical rules:
+- Eligible freight, delivery and handling costs are included in inventory cost and allocated proportionally by received line purchase value.
+- Order-level discounts are allocated proportionally by each line's pre-discount value; original and allocated values are retained.
+- Tax-inclusive or tax-exclusive pricing is configurable; tax is snapshotted per sale line, including applicable exempt/zero-rated treatment.
+- Batch numbers and expiry dates are optional product tracking capabilities.
+- Products have a base inventory unit; approved conversion factors support purchasing and selling in alternate units.
+- Stocktakes compare physical counts to recorded quantities; discrepancies require a reason and authorized approval.
+- Low-stock thresholds are configurable; replenishment suggestions do not automatically create purchase orders.
+- Supplier purchases may begin with a purchase order or be recorded directly; stock changes only on accepted goods receipt.
+
+## 6. Remaining physical-schema work
+
+The logical decisions above are approved, but implementation planning must still define exact columns, foreign keys, delete behavior, indexes, precision, batch-level costing behavior, unit-conversion versioning, landed-cost rounding/remainders, discount/tax rounding order, data retention schedules and migration constraints. These are technical design tasks, not unresolved owner product choices.
