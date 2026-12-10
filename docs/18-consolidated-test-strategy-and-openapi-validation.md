@@ -259,3 +259,16 @@ Milestone 2.6 establishes the consolidated test strategy, traceability catalogue
 **Next design milestone:** complete the remaining owner decisions and cross-document consistency review, prioritizing batch depletion, pricing/promotion edge cases, offline-risk policy, identity security, privacy/hosting and external tax/payment validation. The staged financial model is approved; Phase 1 operational financial activity tests remain required, while Phase 2 accounting tests are deferred.
 
 **No implementation authorization:** this document does not authorize application code, production database migrations, live provider calls or deployment. Those require completed design review and separate explicit owner authorization.
+
+## Expiry-warning acceptance scenarios
+
+- A tracked batch generates warnings at each configured threshold (default 30, 14 and 7 calendar days) using the configured shop-local date.
+- Business-level threshold changes are honored without changing historical warning records.
+- A batch with no expiry date on an expiry-tracked product is surfaced as a data-quality issue and is not silently treated as a no-expiry batch.
+- Each batch/threshold combination is idempotent under retries and concurrent workers.
+- Alerts include product, batch, remaining quantity, expiry date and days remaining, and are visible only to authorized business users.
+- Depleted or closed batches do not generate misleading available-stock warnings.
+- Warnings do not alter prices, stock quantities, valuation, FEFO allocation or sale eligibility.
+- Sale completion still rejects expired batches even if an alert was not generated or delivered.
+- Expired-stock disposition cannot be performed until the separate owner policy is approved and implemented.
+
