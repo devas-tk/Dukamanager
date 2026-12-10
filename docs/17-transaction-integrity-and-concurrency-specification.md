@@ -258,3 +258,15 @@ Alert thresholds and operational ownership are to be set during deployment desig
 - Unverifiable or unrecoverable operations remain explicitly unresolved with an auditable status and reason. They must not be silently discarded or recreated as new transactions.
 - Recovery acceptance, rejection or unresolved classification must be persisted atomically with its audit evidence. A crash/retry must not produce a second sale, payment, stock movement or receipt.
 - Replacement-device enrollment is independent of recovery review and does not confer trust on data imported from the old device.
+
+
+## Offline/server conflict resolution integrity (DEC-018)
+
+- Do not apply last-write-wins to sales, payments, inventory quantities, valuation, stock movements, refunds or receipt identity.
+- The server is authoritative for accepted business state. Client timestamps and cached state are evidence/context, not authority to overwrite server records.
+- An exact replay with the same stable operation/idempotency identity and same canonical content returns the original durable result and creates no additional sale, payment, stock movement, refund or receipt.
+- Reuse of an operation identity with different content is a conflict and must be rejected or quarantined; it must never be interpreted as an update.
+- Conflicts against current server state are classified and routed for controlled review. No resolution may bypass authorization, business/location isolation, payment verification, stock availability, expiry eligibility, receipt sequencing or transaction atomicity.
+- Manager review is limited to ordinary operational conflicts and explicitly granted permissions. Managers cannot override financial-integrity or security controls. Elevated conflicts require appropriate elevated authorization; the exact permission matrix remains a design item.
+- Preserve original submitted and authoritative records. Resolve through linked, auditable actions; do not mutate completed source transactions in place.
+- Persist conflict classification, evidence references, reviewer, reason, decision and outcome. Resolution and its business effects must be atomic and idempotent.
