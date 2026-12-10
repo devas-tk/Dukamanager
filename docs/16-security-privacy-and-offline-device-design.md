@@ -253,3 +253,14 @@ Recovery must distinguish:
 The process must preserve original device identity, operation identity, payload-integrity evidence, timestamps, review actor, decision and outcome. Device revocation does not delete local or server records. A replacement device receives its own enrollment and identity; it does not inherit the old device's trust or identity.
 
 **Still open:** exact recovery/export interface, proof required to establish ownership of queued data, manual review roles beyond owner authorization, retention period for unresolved records, and customer/receipt handling where a sale cannot be recovered. These details require further design and do not authorize offline acceptance from a revoked device.
+
+
+## 15. Offline and server transaction conflict resolution (DEC-018)
+
+**Owner-approved direction:** The system must not silently apply last-write-wins behavior to sales, payments or inventory. Server records are authoritative for accepted business state. An exact duplicate submission with the same stable operation identity and unchanged content returns its original durable result without creating another business effect. A submission that reuses an identity with altered content, or otherwise conflicts with authoritative state, is rejected or held for controlled review; it must not overwrite the server record.
+
+Ordinary operational conflicts may be reviewed by a manager only within explicitly granted permissions. Managers cannot bypass payment verification, financial integrity, inventory constraints, security controls, business isolation or audit requirements. Financial or security-sensitive conflicts require the appropriate elevated authorization and must not be treated as ordinary manager overrides.
+
+Every resolution records the original operation identity, relevant server and submitted state references, conflict classification, reviewer, decision, reason, timestamp and final outcome. Resolution must preserve source history; corrections use linked, auditable actions rather than editing completed transactions in place.
+
+**Still open:** conflict taxonomy, exact manager/owner permission boundaries by conflict type, review queue and escalation workflow, time limits, customer-facing handling and offline user messaging. This decision approves the direction, not every detailed override or review permission.
