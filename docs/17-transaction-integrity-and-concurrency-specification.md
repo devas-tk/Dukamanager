@@ -89,7 +89,16 @@ The owner approved one moving weighted-average valuation pool per product/locati
 - Maintain batch quantities in separate quantity-only `inventory_batch_balances` rows. Batch rows do not hold independent average costs.
 - Where a movement references a batch, update the batch quantity projection and the product/location valuation projection in the same transaction.
 - Validate that batch quantities plus the explicitly recorded unbatched quantity reconcile to the product/location total; do not silently create or discard either quantity class.
-- Sale COGS uses the product/location average snapshot at posting. Physical sale allocation follows Hybrid FEFO: lock and re-read eligible batch balances, allocate earliest-expiring eligible batches first, then later-expiring batches as needed; use oldest-received-first for products without expiry dates. Exclude expired, quarantined, damaged and otherwise non-saleable stock. Authorized overrides require a reason and explicit selected allocation, and must pass the same eligibility and non-negative-stock checks. Batch allocation and the product/location quantity/valuation projection commit atomically. FEFO affects physical traceability, not the shared moving-average COGS calculation.
+- Sale COGS uses the product/location average snapshot at posting. Physical sale allocation follows Hybrid FEFO: lock and re-read eligible batch balances, allocate earliest-expiring eligible batches first, then later-expiring batches as needed; use oldest-received-first for products without expiry dates. Exclude batches whose expiry date is on or before the business-local sale date, and exclude quarantined, damaged and otherwise non-saleable stock. Authorized overrides require a reason and explicit selected allocation, and must pass the same eligibility and non-negative-stock checks. Batch allocation and the product/location quantity/valuation projection commit atomically. FEFO affects physical traceability, not the shared moving-average COGS calculation.
+
+### Expiry disposition posting
+- Expiry detection/quarantine is a status/eligibility change only; it does not decrement on-hand quantity or inventory value.
+- Inspection, supplier acceptance and write-off approval do not post inventory movements.
+- For supplier returns, lock the product/location valuation row, batch quantity row and disposition action; verify supplier acceptance evidence, physical dispatch confirmation and remaining disposition quantity. Then atomically append one negative supplier-return movement and update both quantity projections. Supplier credit is not recognized solely because the supplier accepted the return.
+- For write-offs, lock the same rows; revalidate dedicated approval, mandatory reason, batch non-saleable status and remaining quantity. Atomically append one negative expiry-write-off movement, update batch and product/location quantity/value projections, and create one linked Phase 1 operational loss record with stable source identity. No Phase 2 journal is created.
+- Use the product/location moving-average cost snapshot at posting for the inventory value reduction; retain the original receipt cost snapshots unchanged. The operational loss amount must reconcile to the posted inventory value reduction under the approved calculation/rounding rules.
+- Case/action state, movement, balance projections, operational financial source record, audit event and outbox event commit in one database transaction. External notification publication occurs after commit.
+- Replays with the same idempotency key return the original result. Concurrent actions lock and re-read remaining batch quantity; combined posted quantities cannot exceed available quantity. A failed transaction leaves no partial movement, quantity update, loss record or posted state.
 
 ### Price-version concurrency
 - Serialize normal price creation per business/location/product using a database-backed lock or equivalent concurrency-safe mechanism.
@@ -208,6 +217,13 @@ Alert thresholds and operational ownership are to be set during deployment desig
 15. Concurrent stocktake approval and sale: stale count cannot overwrite a newer stock movement.
 16. Multi-instance execution: correctness does not depend on process-local locks.
 17. Tenant isolation: cross-business identifiers cannot be used to lock or mutate another business's rows.
+18. Expiry quarantine: expiry processing changes eligibility/status but leaves on-hand quantity and valuation unchanged.
+19. Supplier return: no stock decrement before supplier acceptance and physical dispatch; duplicate dispatch replay creates exactly one movement.
+20. Write-off: approval is mandatory; posting creates one movement and one Phase 1 loss record atomically, without rewriting receipt or sale history.
+21. Partial disposition: multiple actions cannot exceed remaining batch quantity; remainder stays quarantined.
+22. Concurrent supplier-return/write-off actions: row locks prevent combined disposition quantities exceeding the batch balance.
+23. Rejected or cancelled action: no inventory or financial side effects; new action required for a later attempt.
+24. Tenant isolation: cross-business identifiers cannot be used to inspect or mutate another business's disposition case.
 
 ## 14. Unresolved decisions and implementation gates
 
@@ -219,7 +235,7 @@ Alert thresholds and operational ownership are to be set during deployment desig
 6. **Idempotency/audit retention:** exact durations and deletion/archive behavior require privacy/legal and owner review.
 7. **Operational thresholds:** deadlock retry count, lock timeout, worker concurrency, alert thresholds and recovery objectives require load testing and deployment planning.
 
-**No implementation authorization:** This design draft does not authorize application code changes, production database migrations, provider calls or deployment. Phase 1 financial records must follow document 21. Double-entry journal implementation is deferred to Phase 2 and is not implied by this specification. The next design work remains subject to owner review of unresolved batch-depletion, privacy and offline-risk decisions.
+**No implementation authorization:** This design draft does not authorize application code changes, production database migrations, provider calls or deployment. Phase 1 financial records must follow document 21. Double-entry journal implementation is deferred to Phase 2 and is not implied by this specification. The next design work remains subject to owner review of unresolved privacy and offline-risk decisions; expiry disposition mechanics are specified in this revision.
 
 ## Expiry-warning integrity
 
