@@ -107,7 +107,7 @@ For each product/location, maintain:
 - costing calculation version;
 - row version and last update.
 
-For batch-tracked products, maintain separate batch quantity balances with product/location/batch identity and expiry/disposition data. Batch balances sum to the product/location quantity, subject to any explicitly documented unbatched quantity. Batch rows do not hold independent average costs and do not create separate valuation pools.
+For batch-tracked products, maintain separate batch quantity balances with product/location/batch identity and expiry/disposition data. Batch balances plus the product/location balance's explicitly recorded unbatched quantity must equal total product/location quantity. Batch rows do not hold independent average costs and do not create separate valuation pools.
 
 Each inventory movement may reference a batch for traceability and records the shared product/location cost snapshot applicable at posting. A sale may allocate physical units to batches under a separately approved stock-depletion policy, but the cost snapshot remains the product/location moving average.
 
@@ -168,7 +168,7 @@ Do not present estimated margin as realized profit. Do not use current price or 
 5. A promotion does not mutate normal selling-price history.
 6. Accepted supplier receipt cost is preserved even after later supplier price changes.
 7. Weighted average changes only on accepted receipt/value postings, not on selling-price edits.
-8. Batch quantities reconcile to the product/location quantity while valuation remains a single pool.
+8. Batch quantities plus explicitly unbatched quantity reconcile to the product/location quantity while valuation remains a single pool.
 9. Completed sale snapshots remain unchanged after later price, promotion, supplier-cost or tax changes.
 10. Historical COGS uses the original sale cost snapshot.
 11. Margin warnings are estimates and do not automatically block or reprice sales.
