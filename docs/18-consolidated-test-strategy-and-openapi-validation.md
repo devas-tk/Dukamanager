@@ -306,3 +306,19 @@ These scenarios trace the preliminary threat register in document 16 to required
 - **Dependency and deployment controls:** run dependency/vulnerability and secret-scanning checks in CI; confirm production runtime identities do not hold schema-owner privileges.
 
 A scenario is **Blocked** if its required policy, test environment, provider fixture or reviewer approval is unavailable. Never convert a design requirement into a Passed result without recorded execution evidence.
+
+
+## Lost/replaced POS device recovery acceptance scenarios (DEC-017)
+
+These are required tests; they are not reported as executed.
+
+- Revoke a device and verify subsequent synchronization submissions from it are rejected.
+- Verify transactions durably committed before revocation remain visible with their original operation and receipt references.
+- Attempt to import a locally queued operation on a replacement device; verify it remains pending review and is not accepted automatically.
+- Verify owner authorization is required before recovery review can reach an accept/reject decision.
+- Replay a server-committed operation and verify the original durable result is returned without duplicate sale, payment, stock movement or receipt.
+- Change a payload while reusing its original idempotency identity and verify conflict/rejection.
+- Attempt cross-business, cross-location and cross-device identity substitution and verify rejection.
+- Simulate crashes during recovery acceptance and verify audit and business effects remain atomic and idempotent.
+- Mark an unverifiable operation unresolved and verify it remains visible with reason and evidence; verify no automatic deletion or recreation workflow.
+- Enroll a replacement device and verify it receives a new device identity and does not inherit the revoked device's status or trust.
