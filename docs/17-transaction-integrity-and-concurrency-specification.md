@@ -88,7 +88,7 @@ The owner approved one moving weighted-average valuation pool per product/locati
 - Lock the single `inventory_balances` row for the business/location/product before receipt, sale, return or value adjustment calculations.
 - Maintain batch quantities in separate quantity-only `inventory_batch_balances` rows. Batch rows do not hold independent average costs.
 - Where a movement references a batch, update the batch quantity projection and the product/location valuation projection in the same transaction.
-- Validate that tracked batch quantities reconcile to the product/location quantity; do not silently create or discard unbatched quantity.
+- Validate that batch quantities plus the explicitly recorded unbatched quantity reconcile to the product/location total; do not silently create or discard either quantity class.
 - Sale COGS uses the product/location average snapshot at posting. The physical batch depletion policy remains open; do not infer FIFO or FEFO.
 
 ### Price-version concurrency
