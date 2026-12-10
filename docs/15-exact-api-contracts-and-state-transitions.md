@@ -100,8 +100,16 @@ Do not return access/refresh secrets in JSON when using an HTTP-only cookie sess
 - `POST /products`: owner/manager permission `products.create`; `201`.
 - `GET /products/{productId}`: `200`.
 - `PATCH /products/{productId}`: owner/manager permission `products.update`; requires `If-Match` row version or explicit `expectedVersion`; stale writes return `409 VERSION_CONFLICT`.
-- Product command fields: `sku`, `barcode?`, `name`, `categoryId?`, `baseUnitId`, `sellingPrice` (decimal string), `reorderLevel` (decimal string), `trackBatch`, `trackExpiry`.
-- SKU is required and unique within the business. Barcode, if present, is unique within the business. Price and reorder level cannot be negative.
+- Product command fields: `sku`, `barcode?`, `name`, `categoryId?`, `baseUnitId`, `reorderLevel` (decimal string), `trackBatch`, `trackExpiry`. Normal selling price is managed through the versioned pricing endpoints, not by mutating the product row.
+- SKU is required and unique within the business. Barcode, if present, is unique within the business. Reorder level and all prices cannot be negative.
+
+### Pricing and price history
+- `GET /products/{productId}/prices`: returns paginated normal price versions, effective periods, status, currency, reason and audit attribution.
+- `POST /products/{productId}/prices`: creates a new immediate or scheduled normal price version; requires `unitSellingPrice`, `currencyCode`, `effectiveFrom`, optional `effectiveTo`, `changeReason`, expected product/pricing version and idempotency key.
+- `POST /products/{productId}/prices/{priceVersionId}/cancel`: cancels a future version that has not become effective; requires a reason. Active historical price versions cannot be deleted or rewritten.
+- `GET /products/{productId}/pricing-preview`: returns the currently effective normal price and an explicitly labelled estimated margin using current product/location moving-average cost; it does not create a price or block a sale.
+- Price commands are owner/manager protected and audited. Server rejects overlapping effective periods and conflicting concurrent versions.
+- Promotions use a separate model and endpoint group; promotion stacking/eligibility/approval rules remain an open design gate. Promotions never overwrite normal price versions.
 
 ### Inventory reads and adjustments
 - `GET /inventory/balances?productId=&pageSize=&cursor=`: returns quantity, average cost, inventory value and optional batch breakdown.
@@ -154,8 +162,8 @@ Request example:
 }
 ```
 Contract notes:
-- The client may send the displayed unit price for stale-price detection, but the server validates it against current authorized pricing. A stale price returns an explicit conflict requiring cashier/customer resolution; the server does not silently replace it.
-- The server recalculates discounts, tax, totals and COGS. Client-supplied totals, tax amounts, cost values and receipt numbers are rejected as authoritative fields.
+- The client may send the displayed normal price version ID and displayed unit price for stale-price detection. The server resolves the effective version and any authorized promotion. A stale version/price returns an explicit conflict requiring cashier/customer resolution; the server does not silently replace it. Completed sale lines snapshot the normal price version, normal price, promotion version/discount (if any), actual charged price, tax and product/location cost version.
+- The server recalculates discounts, tax, totals and COGS using the effective price version, approved promotion rules and product/location moving-average cost. Client-supplied totals, tax amounts, cost values and receipt numbers are rejected as authoritative fields.
 - `clientOperationId` is stable for offline replay. `deviceId` must be an enrolled device in the authenticated business.
 - Success returns `201` with sale ID, state, server-calculated totals and provisional/official receipt reference as applicable.
 
@@ -325,6 +333,7 @@ Response contains one durable result per operation:
 3. Exact Daraja request/callback/refund schemas require current provider documentation and merchant onboarding.
 4. eTIMS/tax request/response schemas require confirmation of applicability and approved KRA integration route.
 5. Identity fields, session cookie/CSRF behavior, account recovery, audit retention and export policy require privacy/security review.
-6. **Financial model:** Phase 1 source-linked operational financial activity is owner-approved and must follow document 21; finalize its source-event, status, idempotency and reversal contracts. Phase 2 double-entry posting is deferred and requires separate owner authorization and accountant review. Batch costing and tax rounding remain open review gates.
+6. **Financial model:** Phase 1 source-linked operational financial activity is owner-approved and must follow document 21; Phase 2 double-entry posting is deferred and requires separate owner authorization and accountant review.
+7. **Pricing:** normal price versioning and product/location moving-average costing are approved; promotion stacking/eligibility, batch depletion and offline stale-price acceptance remain open gates. Tax/refund rounding still requires qualified Kenya-specific validation.
 
 **Next design package:** security/privacy threat model, offline-device trust and recovery specification, then transaction/concurrency test matrix and OpenAPI consolidation. This draft does not authorize implementation or production migrations.
