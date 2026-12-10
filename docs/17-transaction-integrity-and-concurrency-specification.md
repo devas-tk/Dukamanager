@@ -212,7 +212,7 @@ Alert thresholds and operational ownership are to be set during deployment desig
 ## 14. Unresolved decisions and implementation gates
 
 1. **Financial model:** Phase 1 source-linked operational financial activity is owner-approved. Operational source state and its normalized financial activity must commit atomically where both are local writes, with stable source-event identity, idempotency and linked reversals. Future Phase 2 double-entry journal posting is deferred and requires separate owner authorization plus accountant review; see documents 20 and 21.
-2. **Batch depletion:** product/location moving-average valuation with batch traceability is approved. The physical batch selection and expiry-disposition policy remains open.
+2. **Batch depletion:** product/location moving-average valuation with batch traceability is approved. Hybrid FEFO physical batch selection is approved; final expired-stock disposition remains open.
 3. **Offline risk policy:** which sale types may be accepted offline, queue expiry, stale price/stock conflict and device-loss recovery. Requires explicit owner/security approval.
 4. **Receipt semantics:** statutory numbering, cancellation and reprint rules must be validated for the approved Kenya tax/eTIMS route.
 5. **Tax and refund accounting:** partial returns, tax reversals, rounding and provider refund semantics require qualified Kenya-specific validation.
@@ -220,3 +220,14 @@ Alert thresholds and operational ownership are to be set during deployment desig
 7. **Operational thresholds:** deadlock retry count, lock timeout, worker concurrency, alert thresholds and recovery objectives require load testing and deployment planning.
 
 **No implementation authorization:** This design draft does not authorize application code changes, production database migrations, provider calls or deployment. Phase 1 financial records must follow document 21. Double-entry journal implementation is deferred to Phase 2 and is not implied by this specification. The next design work remains subject to owner review of unresolved batch-depletion, privacy and offline-risk decisions.
+
+## Expiry-warning integrity
+
+- Evaluate expiry warnings using the configured shop/business-local calendar date and the batch expiry date; store event timestamps in UTC.
+- Generate warnings at each configured threshold (initial defaults: 30, 14 and 7 calendar days) without creating duplicate alerts for the same batch and threshold.
+- Recheck batch status and remaining quantity before dispatching an alert so depleted, closed or otherwise ineligible records are not represented as available stock.
+- Warning generation must be idempotent and safe under concurrent background workers.
+- Warning delivery must not mutate inventory quantity, valuation, selling price, batch eligibility or financial records.
+- Expiry status and sale eligibility remain enforced transactionally at sale completion; a warning is never a substitute for the server-side expiry check.
+- Expired-stock write-off, supplier return and final disposition remain blocked pending the separate explicit owner decision.
+
