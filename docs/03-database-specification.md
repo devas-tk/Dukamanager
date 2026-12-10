@@ -14,7 +14,7 @@
 `businesses`, `shop_locations`, `business_settings`, `users`, `roles`, `permissions`, `user_roles`, `role_permissions`, `user_sessions`.
 
 ### Catalog and inventory
-`categories`, `units_of_measure`, `products`, `product_price_versions`, `product_unit_conversions`, `product_images`, `product_batches`, `inventory_balances`, `inventory_batch_balances`, `inventory_movements`, `inventory_adjustments`, `stocktakes`, `stocktake_items`.
+`categories`, `units_of_measure`, `products`, `product_price_versions`, `promotions`, `promotion_products`, `product_unit_conversions`, `product_images`, `product_batches`, `inventory_balances`, `inventory_batch_balances`, `inventory_movements`, `inventory_adjustments`, `stocktakes`, `stocktake_items`.
 
 ### Suppliers and purchasing
 `suppliers`, `purchase_orders`, `purchase_order_items`, `goods_receipts`, `goods_receipt_items`, `landed_cost_allocations`, `supplier_invoices` (or invoice metadata linked to receipts), `supplier_payments`.
