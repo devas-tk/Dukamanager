@@ -244,7 +244,7 @@ The following decisions remain approved:
 
 ## 5. Proposed sequence to close the design
 
-1. DEC-001, DEC-002 and DEC-013 are approved; complete dependent schema, pricing, calculation and API updates, while keeping their explicitly open sub-decisions visible.
+1. DEC-001, DEC-002, DEC-013, DEC-014 and DEC-015 are approved; complete dependent schema, pricing, calculation, expiry-disposition and API updates, while keeping their explicitly open sub-decisions visible.
 2. Owner/security review DEC-003 and DEC-004 before finalizing device and identity behavior.
 3. Qualified privacy/legal review informs DEC-005 and DEC-007.
 4. Owner sets DEC-006 limits after reviewing real operating needs.
@@ -261,9 +261,23 @@ Provide configurable early-expiry warnings for expiry-tracked batches. Initial d
 
 Warnings are informational only. They do not automatically discount or reprice products, change FEFO allocation, adjust stock, write off inventory or initiate supplier returns. Expired stock remains ineligible for sale under the approved Hybrid FEFO rules.
 
-**Still pending:** Final disposition of expired stock (including write-off and supplier-return approval), and detailed offline warning behavior. This approval covers early warnings only; it does not approve the proposed expired-stock financial/disposition policy.
+**Still pending:** Detailed offline warning behavior.
 
 **Dependent work:** Add threshold configuration, idempotent alert generation, dashboard/notification presentation and acceptance tests. No application implementation or production migration is authorized by this decision.
+
+
+### DEC-015 — Expired-stock disposition and financial control
+
+**Status:** **Approved — owner explicitly approved on 11 December 2026.**
+
+When a tracked batch reaches its expiry date, the system must make it ineligible for sale and retain it visibly in inventory as quarantined/non-saleable stock pending review. A manager must inspect the batch and record the proposed disposition. The approved disposition paths are:
+
+1. **Supplier return:** where the supplier accepts the return, record a supplier-return transaction linked to the original goods receipt and relevant batch. Record the returned quantity and supporting approval/evidence; do not erase the original receipt or purchase-cost history.
+2. **Write-off:** where stock is unrecoverable, require authorized approval and a recorded reason before posting a write-off. The posting must reduce the appropriate batch and product/location quantities and inventory value consistently, with the corresponding loss reflected in Phase 1 operational financial records. Preserve the original purchase cost and all source history; do not rewrite historical receipts or completed sales.
+
+The batch, original goods receipt, purchase cost, quantity history, inspection, approver, reason, supplier-return/write-off transaction and resulting inventory movements must remain linked and auditable. No expired stock may be silently deleted, restocked, sold or automatically written off. Disposition actions must be idempotent and transactionally consistent; a partial supplier return or partial write-off must leave the remaining quantity visible and non-saleable pending further review.
+
+**Scope boundary:** This approval establishes the expired-stock disposition policy only. It does not authorize application implementation, production migrations, automatic accounting journal entries, or Phase 2 double-entry accounting. Detailed API/schema mechanics and acceptance tests must be completed in the design documents before separate implementation authorization. Offline disposition remains unavailable unless separately designed and approved.
 
 ## 6. Explicit project boundary
 
