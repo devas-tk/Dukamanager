@@ -74,7 +74,7 @@ Every requirement in the approved specifications must map to one or more trace I
 - Each posted stock change has an attributable movement in the same transaction.
 - Unaccepted receipt quantities never enter inventory.
 - Stocktake variance requires reason and approval; stale counts cannot overwrite newer movements.
-- Batch quantity balances plus explicitly unbatched quantity reconcile to one product/location valuation pool; batch depletion-order tests remain blocked until the physical batch-selection policy is approved.
+- Batch quantity balances plus explicitly unbatched quantity reconcile to one product/location valuation pool. Verify Hybrid FEFO chooses the earliest-expiring eligible batch, spills into later-expiring batches when required, uses oldest-received-first for no-expiry products, and excludes expired, quarantined, damaged and closed/depleted batches. Verify authorized overrides require a reason and cannot select ineligible or insufficient stock.
 - Effective-dated price versions do not overlap; concurrent price changes return explicit conflicts.
 
 ### 4.3 Purchasing and valuation
@@ -239,7 +239,7 @@ Blocked and not-run tests must never be reported as passed. Unit-test success al
 ## 9. Decisions that block final assertions
 
 1. **Phase 1 financial activity:** source-event identity, idempotency, immutable snapshots, reversal links, status/date-basis reporting and reconciliation invariants are selected by document 21 and must be tested. Phase 2 double-entry posting invariants remain deferred until separately authorized.
-2. Physical batch depletion/expiry-disposition policy; product/location moving-average valuation with batch traceability is approved.
+2. Detailed expiry-disposition workflows and offline batch-selection behavior; Hybrid FEFO physical selection and product/location moving-average valuation are owner-approved.
 3. Offline eligibility, expiry, stale-data handling and lost-device recovery.
 4. Daraja onboarding, supported payment/refund flows and callback verification.
 5. KRA obligations, eTIMS applicability, approved route and statutory receipt/cancellation rules.
