@@ -56,6 +56,7 @@ Dukamanager is a general-retail shop management system for Kenya, designed for w
 14. [Calculation and rounding specification — draft](docs/14-calculation-and-rounding-specification.md)
 15. [Exact API contracts and state transitions — draft](docs/15-exact-api-contracts-and-state-transitions.md)
 16. [Security, privacy and offline-device design — review draft](docs/16-security-privacy-and-offline-device-design.md)
+17. [Transaction integrity and concurrency specification — draft](docs/17-transaction-integrity-and-concurrency-specification.md)
 
 ## Project status
 The owner formally approved the architecture baseline on 11 December 2026 and authorized progression to detailed technical design. The detailed PostgreSQL physical schema draft is recorded in document 13, and the calculation/rounding draft is recorded in document 14. Exact API contracts and state transitions are now drafted in document 15. Security/privacy review, offline recovery design, transaction/concurrency acceptance tests and OpenAPI consolidation remain to be completed. Application implementation and production database migrations remain gated on completion and separate owner authorization of the implementation-ready technical design. Daraja, KRA/eTIMS and other external validations remain production-release gates.
