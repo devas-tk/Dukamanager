@@ -20,8 +20,12 @@ erDiagram
     SHOP_LOCATION ||--o{ INVENTORY_BALANCE : holds
     PRODUCT ||--o{ INVENTORY_BALANCE : stocked_as
     PRODUCT ||--o{ PRODUCT_BATCH : tracked_in
+    PRODUCT ||--o{ PRODUCT_PRICE_VERSION : priced_by
+    PRODUCT ||--o{ PROMOTION_PRODUCT : eligible_for
+    PROMOTION ||--o{ PROMOTION_PRODUCT : includes
     PRODUCT ||--o{ PRODUCT_UNIT_CONVERSION : converts
-    PRODUCT_BATCH ||--o{ INVENTORY_BALANCE : identifies
+    PRODUCT_BATCH ||--o{ INVENTORY_BATCH_BALANCE : identifies
+    PRODUCT ||--o{ INVENTORY_BATCH_BALANCE : batch_quantities
     PRODUCT ||--o{ INVENTORY_MOVEMENT : changes
     SHOP_LOCATION ||--o{ INVENTORY_MOVEMENT : records
     STOCKTAKE ||--o{ STOCKTAKE_ITEM : contains
@@ -57,13 +61,14 @@ erDiagram
 ## Relationship and integrity notes
 
 - Business-owned records carry `business_id`; location-dependent operational records also carry `shop_location_id`.
-- A product can have one inventory balance per business, location, and applicable batch dimension.
+- A product has exactly one inventory valuation balance per business/location. Optional batch quantity balances are separate traceability projections and do not hold independent costs.
 - Inventory movements are the traceable ledger of stock changes. The balance is a controlled current-state projection.
-- Batch tracking is optional per product; where enabled, receipts, balances, movements and sales must retain batch identity and expiry context as appropriate.
+- Batch tracking is optional per product; where enabled, batch quantity balances, receipts, movements and sales retain batch identity and expiry context as appropriate. Batch depletion policy remains open.
+- Normal selling prices are immutable effective-dated product/location versions. Promotions are separate records and do not overwrite normal prices; promotion stacking and eligibility remain open.
 - Product unit conversions are explicit and historical transaction lines retain the conversion used.
 - Stocktake sessions contain item-level system snapshots and physical counts. Approved variances create inventory movements; count history is retained.
 - Goods receipts may be partial. Eligible landed costs are recorded and allocated to accepted receipt lines; supplier invoices and payments are tracked separately.
-- A sale contains immutable sale-item snapshots, including description, quantity, unit, selling price, proportional discount allocation, tax and cost snapshots.
+- A sale contains immutable sale-item snapshots, including description, quantity, unit, normal price version, applied price/promotion, proportional discount allocation, tax and product/location cost snapshots.
 - Payments are separate from sales so that cash and provider-confirmed electronic payments can be reconciled independently.
 - Returns reference the original sale and sale item. Refunds are linked to the return and original payment where applicable.
 - Offline sync records retain client-generated identifiers and server outcomes to support idempotent replay and conflict review.
