@@ -59,9 +59,16 @@
 - Unique `(code)`. Only controlled unit definitions are permitted.
 
 ### `products`
-- `id UUID PK`; `business_id UUID NOT NULL`; `category_id UUID NULL`; `sku VARCHAR(80) NOT NULL`; `barcode VARCHAR(128) NULL`; `name VARCHAR(200) NOT NULL`; `description TEXT NULL`; `base_unit_id UUID NOT NULL FK units_of_measure`; `selling_price NUMERIC(19,4) NOT NULL CHECK >= 0`; `reorder_level NUMERIC(19,4) NOT NULL DEFAULT 0 CHECK >= 0`; `track_batch BOOLEAN NOT NULL DEFAULT FALSE`; `track_expiry BOOLEAN NOT NULL DEFAULT FALSE`; `is_active BOOLEAN NOT NULL DEFAULT TRUE`; `row_version BIGINT NOT NULL DEFAULT 1`; timestamps.
+- `id UUID PK`; `business_id UUID NOT NULL`; `category_id UUID NULL`; `sku VARCHAR(80) NOT NULL`; `barcode VARCHAR(128) NULL`; `name VARCHAR(200) NOT NULL`; `description TEXT NULL`; `base_unit_id UUID NOT NULL FK units_of_measure`; `reorder_level NUMERIC(19,4) NOT NULL DEFAULT 0 CHECK >= 0`; `track_batch BOOLEAN NOT NULL DEFAULT FALSE`; `track_expiry BOOLEAN NOT NULL DEFAULT FALSE`; `is_active BOOLEAN NOT NULL DEFAULT TRUE`; `row_version BIGINT NOT NULL DEFAULT 1`; timestamps.
 - Composite FK `(business_id,category_id)`; unique `(business_id,sku)`; unique partial `(business_id,barcode) WHERE barcode IS NOT NULL AND barcode <> ''`.
 - Index: `(business_id,name)`, `(business_id,category_id,is_active)`.
+- The current normal selling price is resolved from the effective `product_price_versions` row; do not store a second mutable selling-price value on the product.
+
+### `product_price_versions`
+- `id UUID PK`; `business_id UUID NOT NULL`; `shop_location_id UUID NOT NULL`; `product_id UUID NOT NULL`; `price_type TEXT NOT NULL CHECK IN ('normal')`; `version INTEGER NOT NULL CHECK > 0`; `currency_code CHAR(3) NOT NULL`; `unit_selling_price NUMERIC(19,4) NOT NULL CHECK >= 0`; `effective_from TIMESTAMPTZ NOT NULL`; `effective_to TIMESTAMPTZ NULL`; `status TEXT NOT NULL CHECK IN ('draft','scheduled','active','superseded','cancelled')`; `change_reason TEXT NOT NULL`; `created_at TIMESTAMPTZ NOT NULL`; `created_by UUID NOT NULL`; `approved_at TIMESTAMPTZ NULL`; `approved_by UUID NULL`.
+- Composite FKs scope business/location/product. Unique `(business_id,shop_location_id,product_id,version)`; check `effective_to IS NULL OR effective_to > effective_from`.
+- Enforce no overlapping effective periods for normal prices within a product/location using a transaction-safe exclusion constraint or serialized pricing command with equivalent database-backed enforcement. Add indexes for effective lookup and scheduled activation.
+- Price versions are immutable once scheduled/active; cancellation of a future version is a state transition with reason and audit record, not deletion. A new version supersedes an old one without rewriting its value/history.
 
 ### `product_unit_conversions`
 - `id UUID PK`; `business_id UUID NOT NULL`; `product_id UUID NOT NULL`; `unit_id UUID NOT NULL FK units_of_measure`; `factor_to_base NUMERIC(19,8) NOT NULL CHECK > 0`; `version INTEGER NOT NULL CHECK > 0`; `effective_from TIMESTAMPTZ NOT NULL`; `effective_to TIMESTAMPTZ NULL`; `created_at`; `created_by UUID NULL`.
@@ -74,11 +81,16 @@
 - Index: `(business_id,shop_location_id,product_id,expiry_date)` where expiry is not null.
 
 ### `inventory_balances`
-- `id UUID PK`; `business_id UUID NOT NULL`; `shop_location_id UUID NOT NULL`; `product_id UUID NOT NULL`; `product_batch_id UUID NULL`; `quantity_on_hand NUMERIC(19,4) NOT NULL CHECK >= 0`; `average_unit_cost NUMERIC(19,4) NOT NULL CHECK >= 0`; `inventory_value NUMERIC(19,4) NOT NULL CHECK >= 0`; `row_version BIGINT NOT NULL DEFAULT 1`; `updated_at TIMESTAMPTZ NOT NULL`.
-- Composite FKs enforce matching business/location/product/batch.
-- Unique scope for unbatched balances and a separate partial unique scope for batched balances. The batch dimension must be explicit; do not use a nullable composite unique key alone.
+- `id UUID PK`; `business_id UUID NOT NULL`; `shop_location_id UUID NOT NULL`; `product_id UUID NOT NULL`; `quantity_on_hand NUMERIC(19,4) NOT NULL CHECK >= 0`; `average_unit_cost NUMERIC(19,4) NOT NULL CHECK >= 0`; `inventory_value NUMERIC(19,4) NOT NULL CHECK >= 0`; `costing_method TEXT NOT NULL DEFAULT 'moving_weighted_average' CHECK = 'moving_weighted_average'`; `cost_calculation_version INTEGER NOT NULL CHECK > 0`; `row_version BIGINT NOT NULL DEFAULT 1`; `updated_at TIMESTAMPTZ NOT NULL`.
+- Composite FKs enforce matching business/location/product. Unique `(business_id,shop_location_id,product_id)`: exactly one valuation pool per product/location, regardless of batch count.
 - Index: `(business_id,shop_location_id,product_id)`.
-- Balance is a transactionally maintained projection of the movement ledger; it is not the audit source of truth.
+- This is the transactionally maintained valuation projection of the append-only movement history.
+
+### `inventory_batch_balances`
+- `id UUID PK`; `business_id UUID NOT NULL`; `shop_location_id UUID NOT NULL`; `product_id UUID NOT NULL`; `product_batch_id UUID NOT NULL`; `quantity_on_hand NUMERIC(19,4) NOT NULL CHECK >= 0`; `row_version BIGINT NOT NULL DEFAULT 1`; `updated_at TIMESTAMPTZ NOT NULL`.
+- Composite FKs enforce matching business/location/product/batch. Unique `(business_id,shop_location_id,product_id,product_batch_id)`.
+- Quantity/traceability projection only; no independent average cost or inventory valuation is stored at batch level. Batch quantities reconcile to the product/location valuation pool, with any unbatched quantity represented explicitly.
+- Index: `(business_id,shop_location_id,product_id,product_batch_id)`.
 
 ### `inventory_movements`
 - `id UUID PK`; `business_id UUID NOT NULL`; `shop_location_id UUID NOT NULL`; `product_id UUID NOT NULL`; `product_batch_id UUID NULL`; `movement_type TEXT CHECK IN ('receipt','sale','customer_return','adjustment_in','adjustment_out','transfer_in','transfer_out','reversal')`; `quantity_delta NUMERIC(19,4) NOT NULL CHECK <> 0`; `unit_cost_snapshot NUMERIC(19,4) NOT NULL CHECK >= 0`; `value_delta NUMERIC(19,4) NOT NULL`; `source_type VARCHAR(40) NOT NULL`; `source_id UUID NOT NULL`; `source_line_id UUID NULL`; `reverses_movement_id UUID NULL FK inventory_movements`; `occurred_at TIMESTAMPTZ NOT NULL`; `actor_user_id UUID NULL`; `reason TEXT NULL`.
@@ -105,7 +117,7 @@
 
 ### `goods_receipts`, `goods_receipt_items`
 - Header: `id,business_id,shop_location_id,supplier_id,purchase_order_id NULL,receipt_number,status,received_at,accepted_at,received_by,accepted_by,currency_code,goods_value,eligible_landed_cost_total,created_at`; status `draft|inspected|partially_accepted|accepted|rejected|cancelled`; unique `(business_id,receipt_number)`.
-- Item: `id,goods_receipt_id,business_id,product_id,product_batch_id NULL,ordered_quantity_snapshot,received_quantity,accepted_quantity,rejected_quantity,unit_id,conversion_factor_snapshot,conversion_version_snapshot,unit_purchase_cost,discount_allocation,purchase_value,accepted_value,created_at`.
+- Item: `id,goods_receipt_id,business_id,product_id,product_batch_id NULL,ordered_quantity_snapshot,received_quantity,accepted_quantity,rejected_quantity,unit_id,conversion_factor_snapshot,conversion_version_snapshot,supplier_unit_purchase_price,currency_code,discount_allocation,net_purchase_value,eligible_landed_cost_allocated,accepted_inventory_value,accepted_unit_cost_per_base_unit,cost_calculation_version,created_at,accepted_at`. Preserve original entered unit price and all accepted-cost components; never overwrite a prior receipt snapshot.
 - Checks: all quantities >= 0; accepted + rejected <= received; accepted quantity <= received. Receipt acceptance and inventory posting are atomic.
 
 ### `landed_cost_allocations`
@@ -130,7 +142,7 @@
 - A completed sale must have confirmed payment total equal to amount due under the approved tender/change rules. Completion and stock posting are atomic.
 
 ### `sale_items`
-- `id UUID PK`; `business_id UUID NOT NULL`; `sale_id UUID NOT NULL`; `product_id UUID NOT NULL`; `product_name_snapshot VARCHAR(200) NOT NULL`; `sku_snapshot VARCHAR(80) NOT NULL`; `quantity NUMERIC(19,4) NOT NULL CHECK > 0`; `unit_id UUID NOT NULL`; `unit_name_snapshot VARCHAR(80) NOT NULL`; `conversion_factor_snapshot NUMERIC(19,8) NOT NULL CHECK > 0`; `conversion_version_snapshot INTEGER NOT NULL`; `unit_price NUMERIC(19,4) NOT NULL CHECK >= 0`; `gross_amount,discount_amount,taxable_amount,tax_amount,line_total,unit_cost_snapshot,cogs_amount NUMERIC(19,4) NOT NULL`; `tax_code_snapshot VARCHAR(40) NULL`; `tax_rate_snapshot NUMERIC(9,6) NOT NULL DEFAULT 0`; `tax_treatment_snapshot TEXT NOT NULL`; `created_at TIMESTAMPTZ NOT NULL`.
+- `id UUID PK`; `business_id UUID NOT NULL`; `sale_id UUID NOT NULL`; `product_id UUID NOT NULL`; `product_name_snapshot VARCHAR(200) NOT NULL`; `sku_snapshot VARCHAR(80) NOT NULL`; `quantity NUMERIC(19,4) NOT NULL CHECK > 0`; `unit_id UUID NOT NULL`; `unit_name_snapshot VARCHAR(80) NOT NULL`; `conversion_factor_snapshot NUMERIC(19,8) NOT NULL CHECK > 0`; `conversion_version_snapshot INTEGER NOT NULL`; `unit_price NUMERIC(19,4) NOT NULL CHECK >= 0`; `normal_unit_price_snapshot NUMERIC(19,4) NOT NULL CHECK >= 0`; `price_version_id UUID NULL`; `price_version_number INTEGER NULL`; `promotion_id_snapshot UUID NULL`; `promotion_version_snapshot INTEGER NULL`; `promotion_discount_snapshot NUMERIC(19,4) NOT NULL DEFAULT 0 CHECK >= 0`; `gross_amount,discount_amount,taxable_amount,tax_amount,line_total,unit_cost_snapshot,cogs_amount NUMERIC(19,4) NOT NULL`; `cost_calculation_version INTEGER NOT NULL CHECK > 0`; `tax_code_snapshot VARCHAR(40) NULL`; `tax_rate_snapshot NUMERIC(9,6) NOT NULL DEFAULT 0`; `tax_treatment_snapshot TEXT NOT NULL`; `created_at TIMESTAMPTZ NOT NULL`.
 - Composite FK to sale scope. Unique `(sale_id,id)`. Preserve all snapshots after posting. Tax treatment/rate meaning must be validated against the eventual KRA/eTIMS route.
 
 ### `sale_payments`
@@ -213,7 +225,7 @@
 
 - Verify all composite FK targets have matching unique constraints.
 - Verify root-category uniqueness where nullable parent IDs are involved.
-- Verify separate unique indexes for batched and unbatched inventory balances.
+- Verify one product/location valuation balance and separate quantity-only batch balances; verify batch quantity reconciliation.
 - Verify one-open-shift and active-role partial unique indexes.
 - Verify receipt allocation is atomic and sequence gaps/void behavior match receipt policy; numbers are never recycled.
 - Verify provider event uniqueness includes the actual Daraja shortcode/account scope.
@@ -230,12 +242,14 @@ The following are intentionally not silently decided by this draft:
 - **Payment provider:** exact callback fields, provider account scoping, refund semantics, payload retention and reconciliation schedule require Daraja documentation and merchant onboarding validation.
 - **Offline operations:** queue expiration, stale price policy, device-loss handling and maximum unsynchronized duration require an explicit owner risk decision.
 - **Rounding:** landed-cost allocation, order discount allocation, tax calculation, cash change and refund rounding require a single deterministic calculation specification and acceptance tests.
-- **Batch costing:** decide whether batch-tracked products use a weighted average per batch or per product/location with batch quantities tracked separately. Do not mix costing bases.
+- **Batch depletion:** product/location moving-average valuation with separate batch traceability is approved. The physical batch depletion/expiry disposition policy remains open; do not infer FIFO or FEFO.
 
 ## 11. Design acceptance checklist
 
 - [ ] Every business-owned relationship is tenant-scoped and cross-business references are impossible at the database layer.
-- [ ] Every stock quantity/value change has one append-only movement and a balance projection update in the same transaction.
+- [ ] Every stock quantity/value change has one append-only movement and a product/location valuation projection update in the same transaction.
+- [ ] Batch quantities reconcile to product/location quantities without creating separate batch valuation pools.
+- [ ] Price versions are effective-dated, non-overlapping and immutable; completed sales retain exact price and cost snapshots.
 - [ ] Sale completion cannot oversell, double-charge or issue duplicate official receipts under concurrency/replay.
 - [ ] Goods receipt acceptance and landed-cost allocation are atomic and reproducible.
 - [ ] Historical sale and purchase snapshots survive later product, price, unit and tax configuration changes.
@@ -245,4 +259,4 @@ The following are intentionally not silently decided by this draft:
 - [ ] Deletion rules preserve all financial, inventory, receipt and audit history.
 - [ ] Sensitive unresolved decisions are explicitly reviewed before implementation authorization.
 
-**Next design package:** calculation and rounding specification, followed by exact API request/response schemas and transaction/concurrency acceptance tests.
+**Related design:** document 22 defines the approved pricing, purchase-cost history and sale-snapshot behavior. This draft remains subject to final design review; no migration is authorized.
