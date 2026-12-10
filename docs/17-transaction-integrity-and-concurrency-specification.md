@@ -194,20 +194,20 @@ Alert thresholds and operational ownership are to be set during deployment desig
 1. Two concurrent sales for the last available unit: exactly one succeeds.
 2. Concurrent receipts for the same product/location, including different batches: accepted quantities and the single weighted-average pool reconcile correctly.
 3. Concurrent price changes for the same product/location: no overlapping effective normal prices can commit.
-3. Concurrent first receipts for a product with no balance row: exactly one scoped balance row exists.
-4. Concurrent sale and receipt: final quantity/value equals a valid serial business outcome and never becomes negative.
-5. Concurrent returns against the same original line: accepted total never exceeds sold quantity.
-6. Concurrent receipt-number allocation: every committed receipt number is unique within its series.
-7. Rollback during sale: no orphan payment, movement, receipt or outbox event.
-8. Lost response after commit: same idempotency key returns original sale without duplication.
-9. Same key with altered payload: conflict and no second effect.
-10. Duplicate provider callback: one provider event outcome and one payment confirmation.
-11. Provider timeout: no blind duplicate charge; reconciliation remains available.
-12. Worker crash after event publish: redelivery is harmless to idempotent consumer.
-13. Concurrent shift movement and close: movement is either included before close or rejected after closing begins.
-14. Concurrent stocktake approval and sale: stale count cannot overwrite a newer stock movement.
-15. Multi-instance execution: correctness does not depend on process-local locks.
-16. Tenant isolation: cross-business identifiers cannot be used to lock or mutate another business's rows.
+4. Concurrent first receipts for a product with no balance row: exactly one scoped valuation balance row exists.
+5. Concurrent sale and receipt: final quantity/value equals a valid serial business outcome and never becomes negative.
+6. Concurrent returns against the same original line: accepted total never exceeds sold quantity.
+7. Concurrent receipt-number allocation: every committed receipt number is unique within its series.
+8. Rollback during sale: no orphan payment, movement, receipt or outbox event.
+9. Lost response after commit: same idempotency key returns original sale without duplication.
+10. Same key with altered payload: conflict and no second effect.
+11. Duplicate provider callback: one provider event outcome and one payment confirmation.
+12. Provider timeout: no blind duplicate charge; reconciliation remains available.
+13. Worker crash after event publish: redelivery is harmless to idempotent consumer.
+14. Concurrent shift movement and close: movement is either included before close or rejected after closing begins.
+15. Concurrent stocktake approval and sale: stale count cannot overwrite a newer stock movement.
+16. Multi-instance execution: correctness does not depend on process-local locks.
+17. Tenant isolation: cross-business identifiers cannot be used to lock or mutate another business's rows.
 
 ## 14. Unresolved decisions and implementation gates
 
