@@ -4,18 +4,21 @@ Dukamanager is a general-retail shop management system for Kenya, designed for w
 
 ## Confirmed product decisions
 - Business type: general retail; launch footprint: one shop.
-- Users: owner, manager and staff.
+- Users: owner, manager and staff; managers may create staff accounts, approve refunds and stock adjustments, and view business-wide financial reports.
 - Platform: responsive web/mobile application.
-- Inventory costing: moving weighted-average cost.
+- Inventory costing: moving weighted-average cost, including eligible landed costs allocated proportionally on accepted receipts.
 - Customer credit sales: not supported.
-- POS: supports offline operation with a 24-hour synchronization queue target.
-- Payments: cash and M-Pesa; card payments deferred.
-- M-Pesa integration direction: Safaricom Daraja API, subject to merchant onboarding and technical validation.
-- Tax and receipts: tax-configurable design, printable/digital receipts, and eTIMS integration planned for initial production launch subject to applicable KRA requirements and approved integration route.
-- Receipt numbering: sequential unique numbers (illustrative format `DM-000001`); issued numbers are never reused. Offline transactions use provisional identifiers until server acceptance assigns the official receipt number.
-- Returns: inspect goods before restocking; refunds remain linked to the original sale and payment.
+- Inventory: no negative stock; optional batch/expiry tracking; configurable units with a base inventory unit and conversion factors; stocktakes and reasoned/approved adjustments.
+- POS: supports offline operation with a 24-hour synchronization queue target; conflicts require review.
+- Payments: cash + M-Pesa; card payments deferred.
+- M-Pesa integration direction: Safaricom Daraja API, subject to merchant onboarding and technical validation; electronic refunds follow supported provider processes.
+- Discounts: cashier limits are owner-configured; managers approve exceptions; order-level discounts are allocated proportionally across sale lines.
+- Tax and receipts: configurable tax-inclusive/exclusive pricing and item-level tax snapshots; printable/digital receipts; eTIMS integration planned subject to applicable KRA requirements and approved integration route.
+- Receipt numbering: sequential unique numbers (illustrative `DM-000001`); issued numbers are never reused. Offline transactions use provisional identifiers until server acceptance assigns official receipt number.
+- Returns: inspect returned goods before restocking; refunds remain linked to the original sale and payment.
+- Purchasing: purchase orders or direct purchases; stock is added only on accepted goods receipt; partial deliveries and proportional landed-cost allocation are supported.
+- Reporting: sales, profit, COGS, inventory valuation, cash flow, expenses, supplier purchases, refunds, discounts, shifts and stock movement.
 - Backups: daily encrypted backups, 30-day retention, monthly restore tests; targets RPO 24 hours and RTO 4 hours.
-- Cashier shifts: opening float, tracked cash movements, expected/actual closing cash and discrepancy review.
 
 ## Architecture at a glance
 - Frontend: Next.js, TypeScript, responsive PWA.
@@ -28,12 +31,13 @@ Dukamanager is a general-retail shop management system for Kenya, designed for w
 
 ## Core financial and inventory rules
 - Moving weighted-average cost is recalculated on accepted receipts.
-- Historical sale cost snapshots are immutable.
+- Eligible landed costs are included in accepted inventory valuation.
+- Historical sale cost, price, discount and tax snapshots are immutable.
 - Completed sales require full confirmed payment.
 - Cash may be recorded by authorized staff; M-Pesa is not confirmed until trusted provider verification succeeds.
 - Offline M-Pesa records remain pending until verified online.
 - Revenue, cash received, purchases, cost of goods sold and operating expenses remain distinct.
-- No negative stock at launch unless explicitly reconsidered and approved.
+- No negative stock at launch.
 
 ## Documentation
 1. [Requirements specification](docs/01-requirements-specification.md)
@@ -47,6 +51,7 @@ Dukamanager is a general-retail shop management system for Kenya, designed for w
 9. [Core data dictionary](docs/09-data-dictionary.md)
 10. [API contracts and workflows](docs/10-api-contracts-and-workflows.md)
 11. [Architecture decisions and sign-off](docs/11-architecture-decisions-and-signoff.md)
+12. [Architecture review decision log](docs/12-architecture-review-decision-log.md)
 
 ## Project status
-The proposed architecture package is now documented across eleven specification and planning documents. Detailed review and explicit owner sign-off remain required before implementation. Provider onboarding, legal/tax applicability, the eTIMS route, and operational targets must be validated before production release.
+The architecture package has been reviewed with the owner and the approved operating decisions are recorded. Final consolidated owner sign-off remains pending. Physical schema design, exact API payload contracts, technical tests and external provider/KRA validation remain outstanding before implementation or production release.
