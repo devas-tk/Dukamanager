@@ -86,15 +86,15 @@
 - Index: `(business_id,shop_location_id,product_id,expiry_date)` where expiry is not null.
 
 ### `inventory_balances`
-- `id UUID PK`; `business_id UUID NOT NULL`; `shop_location_id UUID NOT NULL`; `product_id UUID NOT NULL`; `quantity_on_hand NUMERIC(19,4) NOT NULL CHECK >= 0`; `average_unit_cost NUMERIC(19,4) NOT NULL CHECK >= 0`; `inventory_value NUMERIC(19,4) NOT NULL CHECK >= 0`; `costing_method TEXT NOT NULL DEFAULT 'moving_weighted_average' CHECK = 'moving_weighted_average'`; `cost_calculation_version INTEGER NOT NULL CHECK > 0`; `row_version BIGINT NOT NULL DEFAULT 1`; `updated_at TIMESTAMPTZ NOT NULL`.
-- Composite FKs enforce matching business/location/product. Unique `(business_id,shop_location_id,product_id)`: exactly one valuation pool per product/location, regardless of batch count.
+- `id UUID PK`; `business_id UUID NOT NULL`; `shop_location_id UUID NOT NULL`; `product_id UUID NOT NULL`; `quantity_on_hand NUMERIC(19,4) NOT NULL CHECK >= 0`; `unbatched_quantity_on_hand NUMERIC(19,4) NOT NULL DEFAULT 0 CHECK >= 0`; `average_unit_cost NUMERIC(19,4) NOT NULL CHECK >= 0`; `inventory_value NUMERIC(19,4) NOT NULL CHECK >= 0`; `costing_method TEXT NOT NULL DEFAULT 'moving_weighted_average' CHECK = 'moving_weighted_average'`; `cost_calculation_version INTEGER NOT NULL CHECK > 0`; `row_version BIGINT NOT NULL DEFAULT 1`; `updated_at TIMESTAMPTZ NOT NULL`.
+- Composite FKs enforce matching business/location/product. Unique `(business_id,shop_location_id,product_id)`: exactly one valuation pool per product/location, regardless of batch count. Check `unbatched_quantity_on_hand <= quantity_on_hand`; the sum of batch balances plus unbatched quantity must equal total quantity.
 - Index: `(business_id,shop_location_id,product_id)`.
 - This is the transactionally maintained valuation projection of the append-only movement history.
 
 ### `inventory_batch_balances`
 - `id UUID PK`; `business_id UUID NOT NULL`; `shop_location_id UUID NOT NULL`; `product_id UUID NOT NULL`; `product_batch_id UUID NOT NULL`; `quantity_on_hand NUMERIC(19,4) NOT NULL CHECK >= 0`; `row_version BIGINT NOT NULL DEFAULT 1`; `updated_at TIMESTAMPTZ NOT NULL`.
 - Composite FKs enforce matching business/location/product/batch. Unique `(business_id,shop_location_id,product_id,product_batch_id)`.
-- Quantity/traceability projection only; no independent average cost or inventory valuation is stored at batch level. Batch quantities reconcile to the product/location valuation pool, with any unbatched quantity represented explicitly.
+- Quantity/traceability projection only; no independent average cost or inventory valuation is stored at batch level. Sum of batch quantities plus `inventory_balances.unbatched_quantity_on_hand` must equal the product/location total quantity.
 - Index: `(business_id,shop_location_id,product_id,product_batch_id)`.
 
 ### `inventory_movements`
@@ -254,7 +254,7 @@ The following are intentionally not silently decided by this draft:
 
 - [ ] Every business-owned relationship is tenant-scoped and cross-business references are impossible at the database layer.
 - [ ] Every stock quantity/value change has one append-only movement and a product/location valuation projection update in the same transaction.
-- [ ] Batch quantities reconcile to product/location quantities without creating separate batch valuation pools.
+- [ ] Batch quantities plus explicitly unbatched quantity reconcile to product/location quantities without creating separate batch valuation pools.
 - [ ] Price versions are effective-dated, non-overlapping and immutable; completed sales retain exact price and cost snapshots.
 - [ ] Sale completion cannot oversell, double-charge or issue duplicate official receipts under concurrency/replay.
 - [ ] Goods receipt acceptance and landed-cost allocation are atomic and reproducible.
