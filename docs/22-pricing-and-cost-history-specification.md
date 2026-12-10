@@ -179,7 +179,7 @@ Do not present estimated margin as realized profit. Do not use current price or 
 This document does not decide:
 - promotion stacking, eligibility and approval policy;
 - minimum margin, price floor or automatic repricing;
-- batch depletion order (including FEFO);
+- detailed expiry-disposition workflows and offline batch-selection behavior;
 - offline sale eligibility and stale-price acceptance window;
 - inventory impairment/write-down policy;
 - statutory tax treatment or price display requirements.
