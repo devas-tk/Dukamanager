@@ -20,7 +20,7 @@
 `suppliers`, `purchase_orders`, `purchase_order_items`, `goods_receipts`, `goods_receipt_items`, `landed_cost_allocations`, `supplier_invoices` (or invoice metadata linked to receipts), `supplier_payments`.
 
 ### Sales and payments
-`sales`, `sales_items`, `sale_payments`, `customers`, `sales_returns`, `sales_return_items`, `payment_provider_events`, `receipt_sequences`.
+`sales`, `sale_items`, `sale_payments`, `customers`, `sales_returns`, `sales_return_items`, `payment_provider_events`, `receipt_sequences`.
 
 ### Finance and operations
 `expense_categories`, `expenses`, `cash_accounts`, `financial_transactions`, `cashier_shifts`, `cashier_shift_movements`.
@@ -37,7 +37,7 @@
 - `product_unit_conversions`: product, source unit, base unit, conversion factor, effective/version metadata; historical sale/purchase lines retain the conversion snapshot used.
 - `product_batches`: product, location, batch/lot number, optional expiry date and disposition; batch tracking is enabled only for selected products.
 - `goods_receipt_items`: immutable supplier unit-price, discount, accepted quantity, eligible landed-cost and final accepted-cost snapshots.
-- `sales_items`: immutable normal price version, promotion/discount/tax and product/location cost snapshots.
+- `sale_items`: immutable normal price version, promotion/discount/tax and product/location cost snapshots.
 - `stocktakes` / `stocktake_items`: count session, assigned counter, system quantity snapshot, physical count, variance, reason and approval status.
 - `landed_cost_allocations`: source receipt/cost, eligible cost category, allocation basis, allocated amount and rounding/remainder record.
 - `sales`: status, payment status, totals, tax snapshot, provisional offline ID, official receipt number and timestamps.
