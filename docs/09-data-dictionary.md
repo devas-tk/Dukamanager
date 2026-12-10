@@ -103,7 +103,7 @@ The owner approved the following logical rules:
 - Eligible freight, delivery and handling costs are included in inventory cost and allocated proportionally by received line purchase value.
 - Order-level discounts are allocated proportionally by each line's pre-discount value; original and allocated values are retained.
 - Tax-inclusive or tax-exclusive pricing is configurable; tax is snapshotted per sale line, including applicable exempt/zero-rated treatment.
-- Batch numbers and expiry dates are optional product tracking capabilities; product/location moving-average costing with batch traceability is approved, while batch depletion policy remains open.
+- Batch numbers and expiry dates are optional product tracking capabilities. Product/location moving-average costing with batch traceability and Hybrid FEFO physical sale allocation are approved; authorized overrides require a reason, and no-expiry products use oldest-received-first.
 - Normal selling-price history is versioned and effective-dated; accepted receipt cost history and completed-sale price/cost snapshots are immutable.
 - Products have a base inventory unit; approved conversion factors support purchasing and selling in alternate units.
 - Stocktakes compare physical counts to recorded quantities; discrepancies require a reason and authorized approval.
@@ -112,4 +112,4 @@ The owner approved the following logical rules:
 
 ## 6. Remaining physical-schema work
 
-The logical decisions above are approved, but implementation planning must still define exact columns, foreign keys, delete behavior, indexes, precision, batch depletion policy, effective-dated price constraints, unit-conversion versioning, landed-cost rounding/remainders, discount/tax rounding order, data retention schedules and migration constraints. These are technical design tasks, not unresolved owner product choices.
+The logical decisions above are approved, but implementation planning must still define exact columns, foreign keys, delete behavior, indexes, precision, detailed expiry-disposition and offline batch-selection behavior, effective-dated price constraints, unit-conversion versioning, landed-cost rounding/remainders, discount/tax rounding order, data retention schedules and migration constraints. These are technical design tasks, not unresolved owner product choices.
