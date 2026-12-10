@@ -22,7 +22,7 @@ The following decisions remain approved:
 - Responsive Next.js/TypeScript PWA, ASP.NET Core API, PostgreSQL/EF Core and modular-monolith architecture.
 - Owner, manager and cashier/staff roles; approved manager permissions are recorded in documents 07, 11 and 12.
 - No customer credit sales.
-- Moving weighted-average inventory costing as the overall approved direction; exact batch costing pool remains open.
+- Moving weighted-average inventory costing per product/location, with batch quantity/expiry traceability separate from valuation (DEC-002 approved 11 December 2026).
 - Cash and M-Pesa payment direction; Daraja onboarding and integration validation remain outstanding. Card payments deferred.
 - Offline-capable POS with a 24-hour synchronization target, durable queue, idempotency and conflict review; exact offline eligibility and recovery policy remain open.
 - No negative stock; stock changes must be traceable.
@@ -53,19 +53,13 @@ The following decisions remain approved:
 
 ### DEC-002 — Batch costing and stock allocation
 
-**Status:** Proposed options; owner approval required.  
-**Why it matters:** The system supports optional batch/expiry tracking, but the approved moving-average direction does not yet specify whether valuation is shared by product/location or isolated by batch.
+**Status:** **Approved — Option A selected by the owner on 11 December 2026.** Maintain one moving weighted-average valuation pool per product/location. Track batch identity, quantity, expiry and disposition separately for traceability; do not maintain independent batch valuation pools.
 
-| Option | Description | Advantages | Trade-offs |
-|---|---|---|---|
-| A. Product/location moving average with batch traceability | Maintain one moving-average valuation pool per product/location; batches track expiry, lot identity and quantity | Simpler costing and accounting; aligns with conventional product-level moving average | Batch-level margin/cost reporting is limited; batch depletion policy still needs definition |
-| B. Independent batch costing | Track cost and valuation independently for each batch | Detailed batch profitability and traceability | More complex receipts, sales, returns, transfers and costing; may behave more like specific identification than one product-level average |
+**Owner-approved direction:** Product/location moving average with batch traceability. The inventory valuation balance is product/location scoped. Batch balances are quantity/traceability projections and reconcile to the product/location quantity. Inventory movements may retain batch references while using the shared product/location cost snapshot.
 
-**Recommendation for review:** Option A is the simpler launch design and most directly matches the approved moving weighted-average direction. Use batch/expiry data for traceability and an explicitly approved allocation rule, not as a separate valuation pool. Confirm this with the owner's accountant where batch valuation has financial or regulatory implications.
+**Still open:** The physical batch depletion policy (manual selection, FEFO where appropriate, or another documented rule), expiry disposition and any offline batch-selection behavior. These are not approved by selecting Option A and must not be inferred.
 
-**Owner decision required:** Select A or B and define batch selection/depletion policy (manual selection, FEFO where appropriate, or another documented rule). No batch-costing implementation should assume a policy before approval.
-
-**Dependent work:** Inventory uniqueness/locking keys, stock balance schema, sale/return costing, stocktake and concurrency tests.
+**Dependent work:** Update the physical schema, calculation rules, API contracts and concurrency tests. See documents 13, 14, 15, 17 and 22.
 
 ### DEC-003 — Offline POS risk policy
 
@@ -217,17 +211,29 @@ The following decisions remain approved:
 
 **Dependent work:** Load profile, infrastructure sizing, monitoring and release acceptance.
 
+### DEC-013 — Selling-price governance and cost history
+
+**Status:** **Approved design direction — owner confirmed on 11 December 2026.**
+
+**Owner-approved direction:** Keep supplier purchase cost, product/location inventory valuation cost, normal selling price, promotions and completed-sale snapshots as separate concepts. Maintain immutable, effective-dated selling-price versions, including scheduled future changes. Keep temporary promotions separate from normal selling prices. Preserve accepted supplier receipt cost history and immutable sale-line price, discount, tax and cost snapshots.
+
+**Important implications:** A market selling-price change does not change inventory valuation. Moving average changes when accepted receipt value or an approved inventory-value adjustment is posted. Later price/cost changes never rewrite completed transactions or historical COGS. Margin displays may be informational estimates only.
+
+**Still open:** Promotion stacking/eligibility/approval, minimum margin or price floors, automatic repricing, offline stale-price acceptance, batch depletion policy and inventory impairment/write-down policy. No automatic price block or repricing is approved.
+
+**Dependent work:** Documents 13, 14, 15, 17 and new document 22 define schema, calculations, API behavior, concurrency and acceptance criteria.
+
 ## 4. Design-readiness checklist
 
 | Design area | Current status | Exit evidence required |
 |---|---|---|
 | Requirements and product scope | Approved baseline | Traceability complete |
 | Logical architecture | Approved baseline | No unresolved architecture-level contradiction |
-| Physical PostgreSQL schema | Drafted | Resolve dependent DEC items; review constraints/indexes/delete rules |
-| Calculation and rounding | Drafted | Accountant/tax review of unresolved cases |
+| Physical PostgreSQL schema | Updated design draft | Implement approved product/location costing pool and price-version history; review constraints/indexes/delete rules |
+| Calculation and rounding | Updated design draft | Validate unresolved tax/refund rounding with qualified Kenyan review |
 | API contracts and state transitions | Drafted | OpenAPI generated and validated after implementation exists |
 | Security/privacy/offline design | Review draft | DEC-003, 004, 005, 007 decisions and threat/privacy review |
-| Transaction/concurrency design | Drafted | Ledger and batch-costing decisions; concurrency tests later executed |
+| Transaction/concurrency design | Drafted | Implement approved costing/price locks in design; execute concurrency tests later |
 | Test strategy | Drafted | Traceability mapped to actual test cases and execution evidence later |
 | Daraja | Direction approved | Merchant/provider validation and sandbox evidence |
 | KRA/eTIMS | Direction approved | Applicability and approved route confirmed |
@@ -236,7 +242,7 @@ The following decisions remain approved:
 
 ## 5. Proposed sequence to close the design
 
-1. Owner reviews DEC-001 and DEC-002 because they affect schema, posting and costing.
+1. DEC-001, DEC-002 and DEC-013 are approved; complete dependent schema, pricing, calculation and API updates, while keeping their explicitly open sub-decisions visible.
 2. Owner/security review DEC-003 and DEC-004 before finalizing device and identity behavior.
 3. Qualified privacy/legal review informs DEC-005 and DEC-007.
 4. Owner sets DEC-006 limits after reviewing real operating needs.
