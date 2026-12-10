@@ -119,6 +119,12 @@ Every requirement in the approved specifications must map to one or more trace I
 ### 4.7 Returns, refunds and shifts
 - Concurrent returns cannot exceed original sold quantity.
 - Inspection disposition controls restocking; damaged/write-off items do not increase saleable stock.
+- Expired-batch inspection and quarantine do not decrement stock or valuation.
+- Supplier return remains non-posting until supplier acceptance and physical dispatch are recorded; dispatch posts one linked negative movement.
+- Write-off requires the dedicated owner-controlled approval permission and a mandatory reason; posting atomically creates one negative movement and one Phase 1 operational loss record.
+- Partial and concurrent disposition actions cannot exceed the remaining batch quantity; residual stock remains quarantined and non-saleable.
+- Duplicate idempotent requests do not duplicate movement, value reduction, loss record, audit event or outbox event.
+- Supplier credit is not inferred from supplier acceptance; any credit/settlement is recorded separately.
 - Accepted resaleable returns use the original cost snapshot.
 - Refund approvals follow role/limit rules and provider confirmation where required.
 - Expected shift cash is calculated from persisted movements, not client totals.
@@ -239,7 +245,7 @@ Blocked and not-run tests must never be reported as passed. Unit-test success al
 ## 9. Decisions that block final assertions
 
 1. **Phase 1 financial activity:** source-event identity, idempotency, immutable snapshots, reversal links, status/date-basis reporting and reconciliation invariants are selected by document 21 and must be tested. Phase 2 double-entry posting invariants remain deferred until separately authorized.
-2. Detailed implementation mechanics for approved expired-stock disposition (DEC-015), plus offline batch-selection and disposition behavior; Hybrid FEFO physical selection and product/location moving-average valuation are owner-approved.
+2. Offline batch-selection and disposition behavior; the online expired-stock disposition workflow is specified under DEC-015 in documents 13, 15 and 17.
 3. Offline eligibility, expiry, stale-data handling and lost-device recovery.
 4. Daraja onboarding, supported payment/refund flows and callback verification.
 5. KRA obligations, eTIMS applicability, approved route and statutory receipt/cancellation rules.
