@@ -237,3 +237,19 @@ Before production, the owner and qualified reviewers must:
 
 A threat-register entry is not proof that its control has been implemented or tested. All unexecuted tests remain planned, not passed.
 
+
+## 14. Lost, replaced or damaged POS device recovery (DEC-017)
+
+**Owner-approved recovery policy:** When a POS device is reported lost, stolen, replaced or damaged, the owner revokes it promptly. The server rejects new synchronization operations from that device after revocation. Transactions already durably received by the server remain preserved and are not undone merely because the device is revoked.
+
+Transactions that exist only in the device's local queue are not automatically accepted from a replacement device. Recovery requires an owner-authorized review and server-side duplicate/idempotency checks before any recovered operation can be accepted. Where an operation cannot be reliably recovered or verified, it remains explicitly unresolved; staff must not recreate it as a new sale merely to clear the queue.
+
+Recovery must distinguish:
+- server-confirmed operations, which retain their original durable outcomes;
+- locally queued, not-yet-received operations, which remain untrusted pending review;
+- duplicate or altered operations, which are rejected or quarantined for investigation;
+- unrecoverable operations, which remain recorded as unresolved with an auditable reason.
+
+The process must preserve original device identity, operation identity, payload-integrity evidence, timestamps, review actor, decision and outcome. Device revocation does not delete local or server records. A replacement device receives its own enrollment and identity; it does not inherit the old device's trust or identity.
+
+**Still open:** exact recovery/export interface, proof required to establish ownership of queued data, manual review roles beyond owner authorization, retention period for unresolved records, and customer/receipt handling where a sale cannot be recovered. These details require further design and do not authorize offline acceptance from a revoked device.
