@@ -194,3 +194,45 @@ These are not approved merely by inclusion in this draft:
 7. **Backup operations:** storage region, encryption key custody, retention, restore authority and tested recovery procedures.
 
 **No implementation authorization:** This review draft does not authorize code changes, production configuration, database migrations, live device enrollment or production deployment. Those remain subject to completion of technical design, explicit owner review of sensitive gates and separate implementation authorization.
+
+## 13. Threat model and control traceability
+
+The following is a preliminary design threat register. Ratings are qualitative planning priorities, not measured risk scores. Final likelihood, impact, residual risk and acceptance authority must be reviewed against the actual deployment, user workflows and Kenyan operating context before release.
+
+| Threat / failure scenario | Primary assets at risk | Required design controls | Verification evidence |
+|---|---|---|---|
+| Account takeover through password reuse, phishing or recovery abuse | Sales, stock, staff accounts, reports | Modern password hashing; rate limits; secure session rotation/revocation; reauthentication for sensitive changes; MFA decision remains open | Authentication, session revocation and recovery tests; security review |
+| Cross-business object access (IDOR / tenant-scope failure) | All business and personal records | Server-derived business scope; tenant-scoped queries and composite foreign keys; indistinguishable not-found behavior | Negative integration tests across every resource family |
+| Privilege escalation or role misconfiguration | Owner controls, write-offs, refunds, user administration | Default deny; separate action/approval permissions; owner-only ownership controls; explicit write-off permission | Role/permission matrix tests, including denied-by-default cases |
+| Malicious or mistaken staff action | Cash, stock, refunds, prices, supplier returns | Permission checks; reason capture; approval separation for designated actions; append-only audit history; immutable posted transactions | Authorization, approval-separation and audit-trace tests |
+| Lost, stolen or shared POS device | Offline queue and cached business data | Minimize cached data; server-side device suspension/revocation; require user session; visible unresolved queue recovery; no hardware-attestation claims | Device revocation, queue recovery and data-minimization tests |
+| Browser compromise or malicious script | Session context, local queue, cached catalog | HTTPS; restrictive CSP; output encoding; dependency review; avoid secrets in browser; minimize personal data in IndexedDB | CSP/security-header checks, dependency scanning and browser-storage inspection |
+| Offline replay, payload alteration or duplicate submission | Sales, receipts, inventory and cash records | Stable device-scoped operation IDs; server canonical hash; idempotency persistence; explicit conflict outcomes; server-authoritative rules | Same-payload replay, changed-payload conflict and concurrent sync tests |
+| Spoofed or duplicated payment/tax provider messages | Payment state, receipts and tax status | Provider authentication; server-side correlation; event deduplication; no client assertion of confirmation; retry-safe workers | Provider contract tests using approved sandbox fixtures; replay and signature-failure tests |
+| Concurrent operations or partial transaction failure | Inventory quantities/value, receipt sequences, financial records | Database transactions; row locks/version checks; atomic source and projection writes; outbox pattern; no process-local correctness assumptions | Concurrency, rollback, crash/retry and multi-instance tests |
+| Audit-log alteration or privileged misuse | Evidence and accountability | Restricted database privileges; append-only application behavior; separate privileged access; record actor, target, outcome and correlation ID | Ordinary-role mutation denial; privileged-access review; integrity checks |
+| Backup theft, key loss or incomplete restore | Entire business history and availability | Encryption in transit/at rest; separate key custody; least-privilege backup access; monitored backups; isolated restore tests | Restore evidence, access review and measured RPO/RTO |
+| Excessive collection, retention or export of personal data | Staff/customer privacy and legal compliance | Purpose limitation; minimization; role-scoped access; audited exports; documented retention/deletion; privacy review | Data inventory, export-access tests and approved retention schedule |
+| Dependency or deployment compromise | Application, credentials and production data | Pinned/reviewed dependencies; vulnerability scanning; separated environments; managed secrets; least-privilege runtime identities | Build/dependency reports, secret scanning and deployment review |
+| Service outage, worker failure or provider unavailability | POS availability, notifications, payment reconciliation | Durable local queue within approved scope; retry-safe workers; health checks; monitoring; documented recovery | Failure-injection, queue recovery, worker retry and restore exercises |
+
+### 13.1 Security invariants that must never be relaxed by the client
+
+- The browser cannot grant itself a permission, confirm an electronic payment, assign an official receipt number or declare stock available.
+- A client-supplied business identifier, device identifier or payload hash is not proof of authorization or integrity.
+- A retry cannot create a second business effect for the same idempotency identity.
+- An expired batch cannot be made saleable by offline state, cached catalog data or a stale client screen.
+- A posted inventory or financial source record is not edited in place; correction uses a linked, auditable reversal/recovery workflow.
+- A successful UI response is not evidence of a committed server transaction unless the server returns the durable operation result.
+
+### 13.2 Risk review and acceptance
+
+Before production, the owner and qualified reviewers must:
+1. Confirm deployment topology, hosting region, external processors and data flows.
+2. Assess likelihood and impact for each threat in the actual environment; record residual risk and accountable owner.
+3. Verify controls through code review, automated tests, security testing and operational exercises.
+4. Decide the still-open identity, device, offline, privacy, audit-retention, incident-response and backup-key policies listed in section 12.
+5. Record accepted exceptions, compensating controls, review date and the person authorized to accept each residual risk.
+
+A threat-register entry is not proof that its control has been implemented or tested. All unexecuted tests remain planned, not passed.
+
