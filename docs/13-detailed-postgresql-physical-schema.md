@@ -101,7 +101,7 @@
 ### `inventory_movements`
 - `id UUID PK`; `business_id UUID NOT NULL`; `shop_location_id UUID NOT NULL`; `product_id UUID NOT NULL`; `product_batch_id UUID NULL`; `movement_type TEXT CHECK IN ('receipt','sale','customer_return','adjustment_in','adjustment_out','transfer_in','transfer_out','reversal')`; `quantity_delta NUMERIC(19,4) NOT NULL CHECK <> 0`; `unit_cost_snapshot NUMERIC(19,4) NOT NULL CHECK >= 0`; `value_delta NUMERIC(19,4) NOT NULL`; `source_type VARCHAR(40) NOT NULL`; `source_id UUID NOT NULL`; `source_line_id UUID NULL`; `reverses_movement_id UUID NULL FK inventory_movements`; `occurred_at TIMESTAMPTZ NOT NULL`; `actor_user_id UUID NULL`; `reason TEXT NULL`.
 - Composite FKs scope product/location/batch. Indexes: `(business_id,shop_location_id,product_id,occurred_at)`, `(business_id,source_type,source_id)`.
-- Append-only; corrections add a linked reversal. Enforce no negative stock while locking the affected balance row in the same transaction.
+- Append-only; corrections add a linked reversal. Enforce no negative stock while locking the affected balance row in the same transaction. For a sale line allocated across multiple batches, create a distinct movement per batch allocation (and a separate movement for any permitted unbatched quantity); use `reason` to retain the authorized override reason where an override was used. The allocation movements and sale completion commit atomically.
 
 ### `inventory_adjustments`, `stocktakes`, `stocktake_items`
 - `inventory_adjustments(id,business_id,shop_location_id,product_id,product_batch_id,quantity_delta,reason,status,requested_by,approved_by,approved_at,posted_movement_id,created_at)`; status `pending|approved|rejected|posted|cancelled`; non-zero delta and non-empty reason required.
