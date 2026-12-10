@@ -89,7 +89,7 @@ The owner approved one moving weighted-average valuation pool per product/locati
 - Maintain batch quantities in separate quantity-only `inventory_batch_balances` rows. Batch rows do not hold independent average costs.
 - Where a movement references a batch, update the batch quantity projection and the product/location valuation projection in the same transaction.
 - Validate that batch quantities plus the explicitly recorded unbatched quantity reconcile to the product/location total; do not silently create or discard either quantity class.
-- Sale COGS uses the product/location average snapshot at posting. The physical batch depletion policy remains open; do not infer FIFO or FEFO.
+- Sale COGS uses the product/location average snapshot at posting. Physical sale allocation follows Hybrid FEFO: lock and re-read eligible batch balances, allocate earliest-expiring eligible batches first, then later-expiring batches as needed; use oldest-received-first for products without expiry dates. Exclude expired, quarantined, damaged and otherwise non-saleable stock. Authorized overrides require a reason and explicit selected allocation, and must pass the same eligibility and non-negative-stock checks. Batch allocation and the product/location quantity/valuation projection commit atomically. FEFO affects physical traceability, not the shared moving-average COGS calculation.
 
 ### Price-version concurrency
 - Serialize normal price creation per business/location/product using a database-backed lock or equivalent concurrency-safe mechanism.
