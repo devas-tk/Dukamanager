@@ -253,6 +253,18 @@ The following decisions remain approved:
 7. Update affected documents and record each decision with date, rationale and approver.
 8. Conduct final design-readiness review. Only then request separate implementation authorization.
 
+### DEC-014 — Early warnings for approaching batch expiry
+
+**Status:** **Approved feature direction — owner requested inclusion on 11 December 2026.**
+
+Provide configurable early-expiry warnings for expiry-tracked batches. Initial defaults are 30, 14 and 7 calendar days before expiry; authorized owner/manager users may configure the intervals. Alerts identify product, batch, remaining quantity, expiry date and days remaining, and appear in inventory/dashboard views and authorized-user notifications. Warning generation must be idempotent and must not produce duplicate alerts for the same batch and threshold.
+
+Warnings are informational only. They do not automatically discount or reprice products, change FEFO allocation, adjust stock, write off inventory or initiate supplier returns. Expired stock remains ineligible for sale under the approved Hybrid FEFO rules.
+
+**Still pending:** Final disposition of expired stock (including write-off and supplier-return approval), and detailed offline warning behavior. This approval covers early warnings only; it does not approve the proposed expired-stock financial/disposition policy.
+
+**Dependent work:** Add threshold configuration, idempotent alert generation, dashboard/notification presentation and acceptance tests. No application implementation or production migration is authorized by this decision.
+
 ## 6. Explicit project boundary
 
 This register is a review artifact. It does not change previously approved decisions and does not approve any pending option by recommendation alone.
