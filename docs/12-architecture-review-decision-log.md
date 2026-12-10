@@ -42,11 +42,12 @@ Owner approval of an architecture direction does not replace specialist or exter
 
 The following are engineering details to resolve before migrations and implementation:
 - Physical schema, exact columns, keys, indexes, delete behavior and constraints.
-- Batch-level inventory/costing behavior.
+- Product/location moving-average valuation with separate batch quantity/expiry traceability is approved. Batch depletion and expiry disposition remain open.
 - Unit conversion versioning and historical snapshots.
 - Landed-cost allocation rounding and remainder handling.
 - Discount and tax calculation/rounding order.
 - Exact API request/response schemas and state-transition contracts.
+- Versioned normal selling-price history, separate promotions, accepted receipt cost snapshots and immutable completed-sale price/cost snapshots (DEC-013 approved).
 - Idempotency scope, concurrency strategy and acceptance tests.
 
 ## Formal owner approval
