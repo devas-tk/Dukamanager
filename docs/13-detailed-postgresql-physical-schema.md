@@ -249,7 +249,7 @@ The following are intentionally not silently decided by this draft:
 - **Payment provider:** exact callback fields, provider account scoping, refund semantics, payload retention and reconciliation schedule require Daraja documentation and merchant onboarding validation.
 - **Offline operations:** queue expiration, stale price policy, device-loss handling and maximum unsynchronized duration require an explicit owner risk decision.
 - **Rounding:** landed-cost allocation, order discount allocation, tax calculation, cash change and refund rounding require a single deterministic calculation specification and acceptance tests.
-- **Batch depletion:** product/location moving-average valuation with separate batch traceability is approved. The physical batch depletion/expiry disposition policy remains open; do not infer FIFO or FEFO.
+- **Batch selection:** Hybrid FEFO is owner-approved. Detailed expiry-disposition workflows and offline batch-selection behavior remain open. Moving-average valuation remains product/location scoped; FEFO does not create batch-level costing.
 
 ## 11. Design acceptance checklist
 
