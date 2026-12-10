@@ -334,6 +334,6 @@ Response contains one durable result per operation:
 4. eTIMS/tax request/response schemas require confirmation of applicability and approved KRA integration route.
 5. Identity fields, session cookie/CSRF behavior, account recovery, audit retention and export policy require privacy/security review.
 6. **Financial model:** Phase 1 source-linked operational financial activity is owner-approved and must follow document 21; Phase 2 double-entry posting is deferred and requires separate owner authorization and accountant review.
-7. **Pricing:** normal price versioning and product/location moving-average costing are approved; promotion stacking/eligibility, batch depletion and offline stale-price acceptance remain open gates. Tax/refund rounding still requires qualified Kenya-specific validation.
+7. **Pricing and stock allocation:** normal price versioning, product/location moving-average costing and Hybrid FEFO batch selection are approved. Promotion stacking/eligibility, detailed expiry disposition, offline batch-selection behavior and offline stale-price acceptance remain open gates. Tax/refund rounding still requires qualified Kenya-specific validation.
 
 **Next design package:** security/privacy threat model, offline-device trust and recovery specification, then transaction/concurrency test matrix and OpenAPI consolidation. This draft does not authorize implementation or production migrations.
