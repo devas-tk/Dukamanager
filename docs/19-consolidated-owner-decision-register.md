@@ -57,7 +57,7 @@ The following decisions remain approved:
 
 **Owner-approved direction:** Product/location moving average with batch traceability. The inventory valuation balance is product/location scoped. Batch balances are quantity/traceability projections and reconcile to the product/location quantity. Inventory movements may retain batch references while using the shared product/location cost snapshot.
 
-**Still open:** The physical batch depletion policy (manual selection, FEFO where appropriate, or another documented rule), expiry disposition and any offline batch-selection behavior. These are not approved by selecting Option A and must not be inferred.
+**Still open:** The physical batch depletion policy (manual selection, FEFO where appropriate, or another documented rule), whether tracked and unbatched quantities may coexist, expiry disposition and any offline batch-selection behavior. These are not approved by selecting Option A and must not be inferred.
 
 **Dependent work:** Update the physical schema, calculation rules, API contracts and concurrency tests. See documents 13, 14, 15, 17 and 22.
 
