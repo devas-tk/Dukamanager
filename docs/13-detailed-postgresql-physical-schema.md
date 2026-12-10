@@ -266,4 +266,13 @@ The following are intentionally not silently decided by this draft:
 - [ ] Deletion rules preserve all financial, inventory, receipt and audit history.
 - [ ] Sensitive unresolved decisions are explicitly reviewed before implementation authorization.
 
+
+## Expiry monitoring and early-warning requirements
+
+For products configured for expiry tracking, the system must identify approaching expiry dates before batches become ineligible for sale. Provide configurable business-level warning intervals with initial defaults of **30, 14 and 7 calendar days** before the batch expiry date. The defaults are configuration values, not hard-coded policy; an authorized owner/manager may change them.
+
+Each warning must identify the product, batch, remaining quantity, expiry date, days remaining and shop location. Surface warnings in the inventory/dashboard views and through the notification mechanism to authorized users. Avoid duplicate notifications for the same batch and warning interval; retain enough state to avoid repeatedly creating the same alert while allowing a new alert when the batch quantity or warning stage materially changes.
+
+Warnings are informational. They must not automatically discount prices, change FEFO allocation, mark stock as sold, write off inventory or initiate supplier returns. Expired batches remain ineligible for sale under the approved Hybrid FEFO eligibility rules. Final expired-stock disposition (including write-off or supplier return) remains a separate pending owner decision requiring explicit approval.
+
 **Related design:** document 22 defines the approved pricing, purchase-cost history and sale-snapshot behavior. This draft remains subject to final design review; no migration is authorized.
