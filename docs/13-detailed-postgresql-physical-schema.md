@@ -249,7 +249,7 @@ The following are intentionally not silently decided by this draft:
 - **Payment provider:** exact callback fields, provider account scoping, refund semantics, payload retention and reconciliation schedule require Daraja documentation and merchant onboarding validation.
 - **Offline operations:** queue expiration, stale price policy, device-loss handling and maximum unsynchronized duration require an explicit owner risk decision.
 - **Rounding:** landed-cost allocation, order discount allocation, tax calculation, cash change and refund rounding require a single deterministic calculation specification and acceptance tests.
-- **Batch selection:** Hybrid FEFO is owner-approved. Detailed expiry-disposition workflows and offline batch-selection behavior remain open. Moving-average valuation remains product/location scoped; FEFO does not create batch-level costing.
+- **Batch selection and expired-stock disposition:** Hybrid FEFO and the expired-stock disposition policy (DEC-015) are owner-approved. Offline batch-selection and offline disposition behavior remain open. Moving-average valuation remains product/location scoped; FEFO does not create batch-level costing.
 
 ## 11. Design acceptance checklist
 
@@ -274,5 +274,13 @@ For products configured for expiry tracking, the system must identify approachin
 Each warning must identify the product, batch, remaining quantity, expiry date, days remaining and shop location. Surface warnings in the inventory/dashboard views and through the notification mechanism to authorized users. Avoid duplicate notifications for the same batch and warning interval; retain enough state to avoid repeatedly creating the same alert while allowing a new alert when the batch quantity or warning stage materially changes.
 
 Warnings are informational. They must not automatically discount prices, change FEFO allocation, mark stock as sold, write off inventory or initiate supplier returns. Expired batches remain ineligible for sale under the approved Hybrid FEFO eligibility rules. Final expired-stock disposition (including write-off or supplier return) remains a separate pending owner decision requiring explicit approval.
+
+## Approved expired-stock disposition (DEC-015)
+
+When a batch reaches its expiry date, it must be excluded from sale and retained visibly as quarantined/non-saleable stock pending manager review. The manager records the inspection and proposed disposition. If the supplier accepts a return, record a supplier-return transaction linked to the original goods receipt, batch and returned quantity. If stock is unrecoverable, require authorized approval and a recorded reason before writing it off.
+
+A completed disposition must create traceable inventory movements and update batch quantity, product/location quantity and inventory value consistently. Under the Phase 1 source-linked financial model, a write-off must also create the corresponding operational loss record. Preserve original purchase-cost, receipt and batch history; never rewrite historical receipts or completed sales. Supplier returns and write-offs must be idempotent and atomic with their local inventory/financial postings. Partial dispositions leave the remaining quantity visible and non-saleable. No expired stock may be silently deleted, restocked, sold or automatically written off.
+
+The disposition record must retain the original goods receipt reference, batch, quantity, inspection, disposition type, reason, approver, approval time, linked supplier-return/write-off transaction and resulting movement identifiers. Offline disposition is not supported by this approval and remains outside the offline POS workflow until separately designed and approved.
 
 **Related design:** document 22 defines the approved pricing, purchase-cost history and sale-snapshot behavior. This draft remains subject to final design review; no migration is authorized.
