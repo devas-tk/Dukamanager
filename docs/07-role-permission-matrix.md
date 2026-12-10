@@ -23,6 +23,9 @@
 | Manage products and categories | Yes | Yes | View |
 | Receive stock | Yes | Yes | If granted |
 | Approve stock adjustments | Yes | Yes, audited | No |
+| Inspect expired batches and record inspection | Yes | Yes, audited | No |
+| Propose/dispatch supplier returns for expired stock | Yes | Yes, permission-controlled and audited | No |
+| Approve expired-stock write-offs | Yes | No by default; owner may explicitly delegate | No |
 | Manage suppliers and purchases | Yes | Yes | No |
 | Process POS sales and cash payments | Yes | Yes | Yes |
 | View business-wide financial reports | Yes | Yes | Own shift / permitted views |
@@ -42,6 +45,7 @@ Use stable machine-readable keys, grouped by module:
 - `roles.read`, `roles.manage`
 - `products.read`, `products.create`, `products.update`, `products.archive`
 - `inventory.read`, `inventory.receive`, `inventory.adjust`, `inventory.approve_adjustment`
+- `inventory.expired_stock.inspect`, `inventory.expired_stock.supplier_return.propose`, `inventory.expired_stock.supplier_return.dispatch`, `inventory.expired_stock.write_off.approve`
 - `suppliers.read`, `suppliers.manage`
 - `purchases.read`, `purchases.create`, `purchases.approve`
 - `sales.read`, `sales.create`, `sales.void`
@@ -64,9 +68,11 @@ The owner approved that managers may:
 
 These manager actions must be permission-checked and audited. Owner-configured thresholds and limits should govern exceptional refunds, adjustments and discounts. The exact monetary/quantity thresholds remain a configuration decision to settle before implementation.
 
+For DEC-015 expired-stock handling, managers may inspect batches. Supplier-return proposal and dispatch permissions are separately checked and audited. Write-off approval is owner-only by default because it irreversibly reduces inventory value; the owner may explicitly delegate the dedicated `inventory.expired_stock.write_off.approve` permission after setting a control policy. Never infer write-off approval from the general `inventory.approve_adjustment` permission.
+
 Additional controls:
 1. Only an authorized owner may grant the owner role or change business ownership.
-2. Role changes, user deactivation, stock adjustments, sale voids, refunds, expense approvals, and settings changes must be audited.
+2. Role changes, user deactivation, stock adjustments, expired-stock inspections/dispositions, sale voids, refunds, expense approvals, and settings changes must be audited.
 3. A completed sale is not deleted. Corrections use a controlled return, refund, or reversal workflow.
 4. Cashier permissions must not bypass payment verification or stock-integrity rules.
 5. The initial release uses fixed built-in role bundles; custom roles can follow after the permission model is tested.
