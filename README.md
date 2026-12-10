@@ -36,12 +36,17 @@ Dukamanager is a general-retail shop management system for Kenya, designed for w
 - No negative stock at launch unless explicitly reconsidered and approved.
 
 ## Documentation
-1. `docs/01-requirements-specification.md`
-2. `docs/02-system-architecture.md`
-3. `docs/03-database-specification.md`
-4. `docs/04-api-specification.md`
-5. `docs/05-security-and-offline-pos.md`
-6. `docs/06-development-roadmap.md`
+1. [Requirements specification](docs/01-requirements-specification.md)
+2. [System architecture](docs/02-system-architecture.md)
+3. [Database specification](docs/03-database-specification.md)
+4. [API specification](docs/04-api-specification.md)
+5. [Security and offline POS](docs/05-security-and-offline-pos.md)
+6. [Development roadmap](docs/06-development-roadmap.md)
+7. [Role and permission matrix](docs/07-role-permission-matrix.md)
+8. [Entity relationship diagram](docs/08-entity-relationship-diagram.md)
+9. [Core data dictionary](docs/09-data-dictionary.md)
+10. [API contracts and workflows](docs/10-api-contracts-and-workflows.md)
+11. [Architecture decisions and sign-off](docs/11-architecture-decisions-and-signoff.md)
 
 ## Project status
-Architecture decisions consolidated; detailed review and owner sign-off remain required before implementation. Provider onboarding, legal/tax applicability, eTIMS route, and operational targets must be validated before production release.
+The proposed architecture package is now documented across eleven specification and planning documents. Detailed review and explicit owner sign-off remain required before implementation. Provider onboarding, legal/tax applicability, the eTIMS route, and operational targets must be validated before production release.
