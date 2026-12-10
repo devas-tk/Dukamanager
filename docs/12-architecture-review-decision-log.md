@@ -37,6 +37,16 @@ Owner approval of an architecture direction does not replace specialist or exter
 - Validate privacy notice, data-protection obligations, hosting location, retention schedule and access controls.
 - Validate backup/restore targets and offline recovery procedures through tests.
 - Finalize monetary rounding and allocation edge cases with accounting/tax review where appropriate.
+## Sensitive matters and validation boundaries
+
+Owner approval of an architecture direction does not replace specialist or external validation. The following remain open gates before production:
+- Confirm the business's applicable tax obligations, eTIMS requirement, receipt content and approved KRA integration route.
+- Validate Daraja merchant onboarding, supported payment/refund flows, callback authentication and reconciliation.
+- Validate privacy notice, data-protection obligations, hosting location, retention schedule and access controls.
+- Validate backup/restore targets and offline recovery procedures through tests.
+- Finalize monetary rounding and allocation edge cases with accounting/tax review where appropriate.
+- **DEC-016 approved:** owner-only POS device enrollment, replacement, suspension and revocation for the initial release. Detailed enrollment proofing, device limits, old-queue handling and recovery procedures remain open.
+
 
 ## Remaining technical design work
 
