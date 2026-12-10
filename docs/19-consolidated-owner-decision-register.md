@@ -53,11 +53,13 @@ The following decisions remain approved:
 
 ### DEC-002 — Batch costing and stock allocation
 
-**Status:** **Approved — Option A selected by the owner on 11 December 2026.** Maintain one moving weighted-average valuation pool per product/location. Track batch identity, quantity, expiry and disposition separately for traceability; do not maintain independent batch valuation pools.
+**Status:** **Approved — costing and physical batch-selection policies confirmed by the owner on 11 December 2026.** Maintain one moving weighted-average valuation pool per product/location, with batch identity, quantity, expiry and disposition tracked separately.
 
-**Owner-approved direction:** Product/location moving average with batch traceability. The inventory valuation balance is product/location scoped. Batch balances are quantity/traceability projections and reconcile to the product/location quantity. Inventory movements may retain batch references while using the shared product/location cost snapshot.
+**Owner-approved costing direction:** The inventory valuation balance is product/location scoped. Batch balances are quantity/traceability projections and reconcile to the product/location quantity. Inventory movements may retain batch references while using the shared product/location cost snapshot.
 
-**Still open:** The physical batch depletion policy (manual selection, FEFO where appropriate, or another documented rule), whether tracked and unbatched quantities may coexist, expiry disposition and any offline batch-selection behavior. These are not approved by selecting Option A and must not be inferred.
+**Owner-approved batch-selection policy — Hybrid FEFO:** The system automatically allocates sale quantities from the earliest-expiring eligible batch first (FEFO). If that batch cannot satisfy the full quantity, continue to the next eligible batch until the requested quantity is fulfilled or eligible stock is exhausted. Authorized staff may override the proposed allocation only by recording a reason and the selected batch allocation. Expired, damaged or quarantined stock is ineligible for sale. For products without expiry dates, use oldest-received-first as the default fallback. Batch selection controls physical stock traceability only; sale COGS continues to use the shared product/location moving-average cost snapshot.
+
+**Still open:** Whether tracked and explicitly unbatched quantities may coexist under all workflows, detailed expiry-disposition handling (including write-off/return workflows), and offline batch-selection behavior. The offline policy must not silently bypass FEFO, eligibility or override authorization.
 
 **Dependent work:** Update the physical schema, calculation rules, API contracts and concurrency tests. See documents 13, 14, 15, 17 and 22.
 
@@ -219,7 +221,7 @@ The following decisions remain approved:
 
 **Important implications:** A market selling-price change does not change inventory valuation. Moving average changes when accepted receipt value or an approved inventory-value adjustment is posted. Later price/cost changes never rewrite completed transactions or historical COGS. Margin displays may be informational estimates only.
 
-**Still open:** Promotion stacking/eligibility/approval, minimum margin or price floors, automatic repricing, offline stale-price acceptance, batch depletion policy and inventory impairment/write-down policy. No automatic price block or repricing is approved.
+**Still open:** Promotion stacking/eligibility/approval, minimum margin or price floors, automatic repricing, offline stale-price acceptance and inventory impairment/write-down policy. Batch selection is resolved by DEC-002. No automatic price block or repricing is approved.
 
 **Dependent work:** Documents 13, 14, 15, 17 and new document 22 define schema, calculations, API behavior, concurrency and acceptance criteria.
 
