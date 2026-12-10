@@ -62,7 +62,7 @@
 ## Transaction boundaries
 - Goods receipt acceptance, landed-cost allocation, inventory movement and weighted-average recalculation are atomic.
 - Sale completion, stock decrement, payment-state validation and official receipt allocation are atomic where applicable.
-- Refund approval, refund record and stock disposition use explicit state transitions and linked ledger entries.
+- Refund approval, refund record and stock disposition use explicit state transitions and linked source-linked financial activity records; these are not double-entry journal entries in Phase 1.
 - Offline replay is idempotent and stores the original result.
 - Stocktake adjustment posts only after approval and creates a movement; it does not overwrite the count history.
 - Cashier shift close calculates expected cash from recorded movements and stores the counted amount separately.
