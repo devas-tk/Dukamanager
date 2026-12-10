@@ -322,3 +322,18 @@ These are required tests; they are not reported as executed.
 - Simulate crashes during recovery acceptance and verify audit and business effects remain atomic and idempotent.
 - Mark an unverifiable operation unresolved and verify it remains visible with reason and evidence; verify no automatic deletion or recreation workflow.
 - Enroll a replacement device and verify it receives a new device identity and does not inherit the revoked device's status or trust.
+
+
+## Offline/server conflict-resolution acceptance scenarios (DEC-018)
+
+These scenarios are required; they have not been executed merely by being documented.
+
+- Submit an exact duplicate operation with identical stable identity and content; verify the original durable result is returned and no duplicate business effects occur.
+- Reuse an operation identity with changed content; verify rejection/quarantine and no mutation of the original record.
+- Submit stale offline sale, payment, refund and inventory operations that conflict with newer server state; verify no last-write-wins overwrite.
+- Verify server-side authorization and current business rules are re-evaluated during sync and conflict resolution.
+- Verify a manager can resolve only conflict categories explicitly granted to the manager role and cannot bypass payment verification, financial controls or security restrictions.
+- Verify elevated financial/security conflicts are escalated and cannot be approved through ordinary manager permissions.
+- Verify every review decision records evidence references, reviewer, reason, timestamp and outcome.
+- Inject failures during conflict resolution; verify atomic rollback/retry and no duplicate financial or inventory effects.
+- Verify corrections preserve original source records and use linked auditable actions.
