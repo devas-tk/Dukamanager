@@ -111,7 +111,7 @@ For batch-tracked products, maintain separate batch quantity balances with produ
 
 Each inventory movement may reference a batch for traceability and records the shared product/location cost snapshot applicable at posting. A sale allocates physical units using the owner-approved Hybrid FEFO policy: automatically select the earliest-expiring eligible batch first, continuing into later-expiring eligible batches when needed to fulfil the quantity. Authorized staff may override the proposed allocation only with a recorded reason and explicit selected-batch allocation. Expired, damaged and quarantined batches are excluded from sale allocation. For products configured without expiry tracking, oldest-received-first is the default fallback. A batch with a missing expiry date on a product configured for expiry tracking must not be silently treated as a no-expiry product; its sale eligibility requires explicit data-quality handling.
 
-Batch allocation is a physical traceability rule only. Sale COGS continues to use the product/location moving-average cost snapshot; FEFO does not create batch-specific valuation or FIFO costing. Detailed expiry disposition and offline batch-selection behavior remain open and must be separately specified before implementation.
+Batch allocation is a physical traceability rule only. Sale COGS continues to use the product/location moving-average cost snapshot; FEFO does not create batch-specific valuation or FIFO costing. Expired-stock disposition follows approved DEC-015; offline batch-selection and disposition behavior remain open and must be separately specified before implementation.
 
 ## 7. Completed-sale snapshots
 
