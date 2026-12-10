@@ -1,0 +1,252 @@
+# 19 — Consolidated Owner Decision Register and Design-Readiness Review
+
+**Status:** Milestone 2.7 decision register — review draft. This document consolidates unresolved decisions from documents 11–18. Recommendations are proposals for owner review, not approvals. Previously approved product and architecture decisions remain unchanged.
+
+## 1. Purpose and decision rules
+
+This register is the controlled place to resolve decisions that affect financial correctness, security, privacy, offline risk and production operation.
+
+Status meanings:
+- **Approved:** explicitly approved by the owner and recorded with a date.
+- **Proposed:** a recommended option awaiting owner decision.
+- **Pending external validation:** requires authoritative provider, regulator, legal, tax, accounting or operational evidence.
+- **Blocked:** dependent design, test or implementation work must not assume an answer.
+- **Deferred:** intentionally excluded from the first release.
+
+Routine technical defaults may be recommended for efficiency. Decisions involving financial controls, security, privacy, legal/tax compliance, personal data or irreversible actions require explicit owner approval. Silence, a general “continue”, or approval of another item does not approve a sensitive decision.
+
+## 2. Confirmed baseline — not reopened by this register
+
+The following decisions remain approved:
+- General retail; Kenya / KES; one shop location at launch.
+- Responsive Next.js/TypeScript PWA, ASP.NET Core API, PostgreSQL/EF Core and modular-monolith architecture.
+- Owner, manager and cashier/staff roles; approved manager permissions are recorded in documents 07, 11 and 12.
+- No customer credit sales.
+- Moving weighted-average inventory costing as the overall approved direction; exact batch costing pool remains open.
+- Cash and M-Pesa payment direction; Daraja onboarding and integration validation remain outstanding. Card payments deferred.
+- Offline-capable POS with a 24-hour synchronization target, durable queue, idempotency and conflict review; exact offline eligibility and recovery policy remain open.
+- No negative stock; stock changes must be traceable.
+- Purchase orders/direct purchases, accepted goods receipt, partial deliveries and eligible landed-cost allocation.
+- Configurable tax-inclusive/exclusive pricing and item-level tax snapshots; applicable tax/eTIMS route requires validation.
+- Server-issued sequential official receipt numbers; offline references are provisional.
+- Returns and refunds linked to original sale/payment; inspection before restocking.
+- Daily encrypted backups, 30-day retention, monthly restore tests and RPO/RTO targets of 24/4 hours, subject to evidence.
+- Architecture-first workflow; implementation and production migrations require separate explicit owner authorization.
+
+## 3. Priority owner decisions
+
+### DEC-001 — Financial ledger model
+
+**Status:** Proposed options; owner approval required.  
+**Why it matters:** Determines how sales, tender, refunds, supplier liabilities, inventory valuation, expenses and reports are posted and reconciled. It changes database structures, transaction boundaries, auditability and acceptance tests.
+
+| Option | Description | Advantages | Trade-offs |
+|---|---|---|---|
+| A. Source-linked operational financial records | Record immutable financial events linked to sales, payments, receipts, refunds and expenses; derive reports from those records and operational snapshots | Simpler initial implementation; directly traceable to source transactions | May be weaker for formal accounting controls, account reconciliation and future accounting integrations |
+| B. Double-entry journal and chart of accounts | Every financial posting creates balanced debit/credit journal lines, with period controls and reconciliation | Stronger accounting structure, audit trail and extensibility | More complex; requires an approved chart of accounts, posting rules, period controls and accounting review |
+
+**Recommendation for review:** Prefer option B if Dukamanager is intended to be a reliable business financial system rather than only a POS and operational reporting tool. Do not adopt it until a qualified Kenya accounting professional reviews the chart of accounts, tax treatment, posting rules and period-close requirements. Option A is viable only if the product scope explicitly limits itself to operational records and clearly avoids presenting them as a complete statutory accounting ledger.
+
+**Owner decision required:** Select A or B, or request a revised hybrid proposal. This is a sensitive financial-control decision and is not pre-approved.
+
+**Dependent work:** Physical schema finalization, atomic posting rules, financial reports, refund/tax reversal tests, reconciliation and migration design.
+
+### DEC-002 — Batch costing and stock allocation
+
+**Status:** Proposed options; owner approval required.  
+**Why it matters:** The system supports optional batch/expiry tracking, but the approved moving-average direction does not yet specify whether valuation is shared by product/location or isolated by batch.
+
+| Option | Description | Advantages | Trade-offs |
+|---|---|---|---|
+| A. Product/location moving average with batch traceability | Maintain one moving-average valuation pool per product/location; batches track expiry, lot identity and quantity | Simpler costing and accounting; aligns with conventional product-level moving average | Batch-level margin/cost reporting is limited; batch depletion policy still needs definition |
+| B. Independent batch costing | Track cost and valuation independently for each batch | Detailed batch profitability and traceability | More complex receipts, sales, returns, transfers and costing; may behave more like specific identification than one product-level average |
+
+**Recommendation for review:** Option A is the simpler launch design and most directly matches the approved moving weighted-average direction. Use batch/expiry data for traceability and an explicitly approved allocation rule, not as a separate valuation pool. Confirm this with the owner's accountant where batch valuation has financial or regulatory implications.
+
+**Owner decision required:** Select A or B and define batch selection/depletion policy (manual selection, FEFO where appropriate, or another documented rule). No batch-costing implementation should assume a policy before approval.
+
+**Dependent work:** Inventory uniqueness/locking keys, stock balance schema, sale/return costing, stocktake and concurrency tests.
+
+### DEC-003 — Offline POS risk policy
+
+**Status:** Proposed policy; explicit owner/security approval required.  
+**Why it matters:** A device may be disconnected while other devices or users change stock, prices, permissions or product status. The 24-hour queue is a target, not a guarantee that every offline sale can be accepted.
+
+**Proposed conservative launch profile for review:**
+- Permit offline capture only for cash sales on an enrolled, authorized device.
+- Do not allow offline M-Pesa confirmation, refunds, stock adjustments, supplier receipts, user/role changes, tax submissions or owner/manager configuration changes.
+- Treat local stock as a provisional availability view; the server must revalidate current stock on sync. A conflict must be surfaced for authorized review and must not silently oversell.
+- Preserve the original cashier-entered transaction and its device timestamp; server acceptance time and official receipt number remain separate.
+- Use stable operation IDs, payload hashes and same-key replay. A changed payload under an existing ID is rejected.
+- Show unsynchronized count, oldest queued age and clear device/network status to the operator.
+- Do not silently delete expired or rejected queue items. Preserve them for review/recovery under the approved retention policy.
+- Define a device revocation and lost-device process before enabling offline use in production.
+
+**Recommendation for review:** Start with this cash-only and restricted-command profile. It reduces exposure while the business validates real operating conditions. This is a risk-control proposal, not an approved policy.
+
+**Owner decision required:** Approve or amend offline transaction eligibility, stale price behavior, stock conflict resolution, queue expiry and lost-device recovery. Security review is required before production.
+
+**Dependent work:** POS sync state machine, device enrollment/revocation, privacy/security design and offline acceptance tests.
+
+### DEC-004 — Identity and account security policy
+
+**Status:** Proposed controls; explicit owner/security approval required.  
+**Why it matters:** The system contains financial and personal/business data and allows staff to initiate or approve consequential operations.
+
+**Options to decide:**
+- MFA: required for owner and managers, optional or policy-based for cashier accounts; or MFA for all users.
+- Session lifetime: select absolute lifetime, inactivity timeout, refresh rotation and concurrent-session policy.
+- Recovery: define owner account recovery, staff reset authority, identity verification and emergency access.
+- Device trust: define device enrollment, replacement, revocation, lost-device response and whether offline use is restricted to trusted devices.
+- Privileged actions: consider step-up authentication for sensitive actions such as changing roles, payment configuration, refunds above configured limits, exports and security settings.
+
+**Recommendation for review:** Require MFA for owner and manager accounts; use secure, revocable sessions with refresh rotation and inactivity expiry; require owner-controlled recovery for owner access; use enrolled devices for offline POS. Exact mechanisms, timeouts and recovery steps must be reviewed against the selected identity provider and threat model.
+
+**Owner decision required:** Approve the MFA scope, session policy, recovery authority and trusted-device rules. Do not silently enable an account-recovery mechanism that could transfer owner control.
+
+**Dependent work:** Identity schema, session endpoints, permissions, security tests and operational recovery runbooks.
+
+### DEC-005 — Privacy, personal data and hosting
+
+**Status:** Pending owner and qualified legal/privacy validation.  
+**Why it matters:** The product may process owner/staff identity data, optional customer contact details, supplier contacts, payment references, device metadata and audit records.
+
+**Required decisions/evidence:**
+- Data inventory: exact personal data collected, purpose, access roles and whether each field is necessary.
+- Customer profiles: retain the approved optional profile approach; avoid collecting data not needed for a business purpose.
+- Hosting: select hosting provider and region after assessing availability, security, support, data location and applicable Kenya data-protection obligations.
+- Privacy notice: explain purposes, recipients/processors, retention and rights using qualified review.
+- Processor agreements: assess hosting, messaging, payment and other service providers.
+- Retention: define schedules by data category, including customer/staff records, payment references, audit logs, device records, backups and tax/financial records.
+- Data subject requests: define identity verification, access/correction handling, lawful deletion or restriction where applicable, and preservation of records that must legally be retained.
+- Exports: define who can export personal/financial information, what is included, and how exports are audited and protected.
+
+**Recommendation for review:** Minimize personal data by default, restrict access by role, encrypt data in transit and at rest where supported, audit exports, and avoid selecting a hosting region until the data-protection and processor assessment is complete.
+
+**Owner decision required:** Approve the data inventory, hosting choice, privacy notice, retention schedule and export policy after qualified Kenya privacy/legal review. No legal compliance claim is made by this design.
+
+**Dependent work:** Data dictionary, schema retention fields, access control, audit, backups, deployment and release acceptance.
+
+### DEC-006 — Manager approval thresholds and separation of duties
+
+**Status:** Sensitive owner configuration; exact values not approved.  
+**Why it matters:** Managers have approved authority to create staff accounts, approve refunds, approve stock adjustments and view business-wide reports. Exact monetary, quantity and exceptional-action limits remain undefined.
+
+**Required threshold categories:**
+- Maximum refund amount a manager may approve without owner escalation.
+- Maximum stock adjustment quantity/value and any product-specific exceptions.
+- Maximum cashier discount and manager exception limit.
+- Expense approval limits and whether expense entry and approval must be separated.
+- Whether the initiating user may approve their own refund, adjustment or expense.
+- When owner approval or a second approver is mandatory.
+
+**Recommendation for review:** Use configurable per-business limits, audit every approval, require a reason for exceptions and prevent self-approval for high-risk actions where practical. Start with conservative limits selected by the owner after considering shop transaction values. No monetary or quantity values are prefilled or assumed.
+
+**Owner decision required:** Set limits, self-approval rules and escalation paths. These are financial-control decisions and require explicit approval.
+
+**Dependent work:** Permission policies, schema settings, API contracts, audit events and authorization tests.
+
+### DEC-007 — Retention, idempotency and audit periods
+
+**Status:** Proposed technical approach; privacy/legal validation required.  
+**Why it matters:** Duplicate protection and auditability require retaining operation identifiers and event history, while personal-data retention must not be indefinite without a justified basis.
+
+**Recommendation for review:**
+- Retain posted financial, receipt and inventory history according to applicable legal/accounting requirements.
+- Retain idempotency records for at least the full supported client retry/replay window and any longer operational dispute window approved by the owner.
+- Retain audit records according to a documented risk and legal schedule, with restricted access and tamper-evident controls.
+- Separate personal data from operational event metadata where feasible; avoid copying full sensitive payloads into audit or outbox records.
+- Define archival, anonymization and deletion behavior per record category, including backups and derived exports.
+
+**Owner decision required:** Approve retention durations only after Kenya-specific legal/accounting and privacy review. No duration beyond the already approved backup retention is assumed here.
+
+**Dependent work:** Schema partitioning/archival, idempotency cleanup, audit access, privacy requests and operational procedures.
+
+### DEC-008 — Tax, eTIMS and statutory receipts
+
+**Status:** Pending external validation.  
+**Required evidence:** Confirm business tax obligations, registration status, applicable eTIMS requirement, approved integration route, required receipt content, numbering/cancellation/reprint rules, tax categories and treatment of refunds/discounts.
+
+**Recommendation for review:** Keep a provider-neutral tax adapter and configurable tax snapshots, but do not invent statutory fields, submit live tax records or claim compliance until the business's route is confirmed by KRA or a qualified Kenya tax professional.
+
+**Owner decision required:** Confirm business facts and authorize the chosen integration route only after specialist validation.
+
+**Dependent work:** Tax schema, receipt contract, provider adapter, tax reversal rules and release tests.
+
+### DEC-009 — Daraja payment and refund integration
+
+**Status:** Pending provider validation and merchant onboarding.  
+**Required evidence:** Merchant account/product eligibility, supported payment and refund/reversal flows, callback authenticity and correlation, status-query/reconciliation behavior, sandbox evidence, settlement and dispute handling.
+
+**Recommendation for review:** Keep payment initiation, confirmation, refund and reconciliation as distinct durable states. Use sandbox/simulator tests before production. Do not treat screenshots or client assertions as payment proof.
+
+**Owner decision required:** Confirm the merchant account, supported product/flows, operational reconciliation ownership and refund policy after Safaricom onboarding.
+
+**Dependent work:** Payment state machine, webhook contract, provider adapter, secrets handling and production monitoring.
+
+### DEC-010 — Operational recovery and service objectives
+
+**Status:** Targets approved; evidence and operational ownership pending.  
+**Existing targets:** daily encrypted backups, 30-day backup retention, monthly restore tests, RPO 24 hours and RTO 4 hours.
+
+**Recommendation for review:** Retain these targets as provisional acceptance objectives. Assign named operational responsibility, define backup region/key custody, alerting, restore authorization, restore-point verification and documented recovery steps. Measure RPO/RTO in repeatable restore drills before claiming they are achieved.
+
+**Owner decision required:** Approve operational owner, backup region/key custody and any revised objectives after hosting and cost assessment.
+
+**Dependent work:** Deployment architecture, backup automation, monitoring, incident response and release readiness.
+
+### DEC-011 — Rounding, tax reversals and partial refunds
+
+**Status:** Technical rules drafted; accounting/tax validation pending for unresolved treatments.  
+**Required review:** Verify calculation order and residual allocation for landed costs, order discounts, tax-inclusive/exclusive pricing, partial returns, tax reversals and provider refund amounts.
+
+**Recommendation for review:** Use decimal arithmetic only, deterministic documented rounding, immutable original transaction snapshots and linked reversal records. Reconcile every allocated total to its source amount. Have the final examples reviewed by the accountant/tax specialist before production.
+
+**Owner decision required:** Approve final examples and accounting treatment after qualified review.
+
+**Dependent work:** Calculation implementation, API examples, ledger postings and calculation acceptance tests.
+
+### DEC-012 — Performance, service limits and operational thresholds
+
+**Status:** Proposed engineering defaults; measurement required.  
+**Recommendation for review:** Establish measurable targets for core POS actions, report response times, sync backlog, worker lag, database lock waits, error rates and supported concurrent devices after an expected shop workload is estimated. Load-test the real PostgreSQL and API deployment shape; do not choose production thresholds from guesswork.
+
+**Routine technical default proposed:** Use bounded request sizes, pagination, bounded retries, short database transactions, structured correlation IDs and health/readiness endpoints. These are engineering safeguards, not sensitive business-policy approvals.
+
+**Owner decision required:** Confirm expected workload, service hours, alert recipients and acceptable downtime after deployment and cost review.
+
+**Dependent work:** Load profile, infrastructure sizing, monitoring and release acceptance.
+
+## 4. Design-readiness checklist
+
+| Design area | Current status | Exit evidence required |
+|---|---|---|
+| Requirements and product scope | Approved baseline | Traceability complete |
+| Logical architecture | Approved baseline | No unresolved architecture-level contradiction |
+| Physical PostgreSQL schema | Drafted | Resolve dependent DEC items; review constraints/indexes/delete rules |
+| Calculation and rounding | Drafted | Accountant/tax review of unresolved cases |
+| API contracts and state transitions | Drafted | OpenAPI generated and validated after implementation exists |
+| Security/privacy/offline design | Review draft | DEC-003, 004, 005, 007 decisions and threat/privacy review |
+| Transaction/concurrency design | Drafted | Ledger and batch-costing decisions; concurrency tests later executed |
+| Test strategy | Drafted | Traceability mapped to actual test cases and execution evidence later |
+| Daraja | Direction approved | Merchant/provider validation and sandbox evidence |
+| KRA/eTIMS | Direction approved | Applicability and approved route confirmed |
+| Backup/recovery | Targets approved | Restore drill and measured RPO/RTO |
+| Implementation authorization | Not granted | Separate explicit owner authorization after design review |
+
+## 5. Proposed sequence to close the design
+
+1. Owner reviews DEC-001 and DEC-002 because they affect schema, posting and costing.
+2. Owner/security review DEC-003 and DEC-004 before finalizing device and identity behavior.
+3. Qualified privacy/legal review informs DEC-005 and DEC-007.
+4. Owner sets DEC-006 limits after reviewing real operating needs.
+5. Provider and qualified tax/accounting validation inform DEC-008, DEC-009 and DEC-011.
+6. Complete DEC-010 and DEC-012 with hosting, operational ownership and measured workload.
+7. Update affected documents and record each decision with date, rationale and approver.
+8. Conduct final design-readiness review. Only then request separate implementation authorization.
+
+## 6. Explicit project boundary
+
+This register is a review artifact. It does not change previously approved decisions and does not approve any pending option by recommendation alone.
+
+**No implementation authorization:** no application feature code, production database migrations, live provider requests, live tax submissions, production device enrollment or deployment is authorized by this document. Such work requires completed detailed design review and separate explicit owner authorization. Production release additionally requires the relevant provider, KRA/tax, privacy/legal, security and operational validations.
