@@ -92,7 +92,7 @@ The owner approved one moving weighted-average pool per product/location (DEC-00
 - Recalculate one product/location average using all accepted quantities and accepted inventory value in that pool.
 - Batch quantity balances are tracked separately and must reconcile to the product/location quantity.
 - Inventory movements may identify the physical batch while carrying the shared product/location cost snapshot.
-- Do not infer FIFO, FEFO or manual batch depletion from the costing decision. Batch selection and expiry disposition remain open policy decisions.
+- Physical sale allocation follows owner-approved Hybrid FEFO (earliest eligible expiry first), with reasoned authorized overrides and oldest-received-first fallback for products without expiry dates. This does not alter product/location moving-average COGS. Detailed expiry-disposition and offline batch-selection rules remain open.
 - Sale COGS uses the shared product/location cost snapshot at sale posting, not a batch-specific average.
 
 ### 3.2 Selling price and purchase-cost history
@@ -299,7 +299,7 @@ All figures are illustrative and not a tax/accounting ruling.
 
 ## 12. Decisions requiring explicit review before implementation
 
-1. **Batch depletion policy:** manual selection, FEFO where appropriate, or another documented rule; costing remains product/location moving average.
+1. **Batch selection:** Hybrid FEFO is owner-approved; detailed expiry-disposition and offline batch-selection behavior remain open. Costing remains product/location moving average.
 2. **Financial model (owner decision recorded):** Phase 1 uses source-linked operational financial activity records under document 21. The future double-entry journal and chart of accounts are deferred to Phase 2 and require separate owner authorization plus qualified Kenyan accountant review. Do not introduce debit/credit fields or account-code dependencies into Phase 1 calculations.
 3. **Tax rounding:** currency scale, rounding mode, per-line/component/document calculation order, tax-inclusive decomposition and partial-return treatment require Kenya-specific professional validation and the approved eTIMS route.
 4. **Discount and refund rounding:** confirm the residual distribution and partial-return proration policy.
