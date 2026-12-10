@@ -1,6 +1,6 @@
 # Architecture Decision Register and Owner Sign-off
 
-**Status:** Architecture review decisions recorded; final consolidated owner sign-off remains pending. This document is not evidence of regulatory certification.
+**Status:** Architecture baseline formally approved by the owner on 11 December 2026 for detailed technical design. External validation and engineering gates remain before implementation/production. This document is not evidence of regulatory certification.
 
 ## 1. Accepted product direction
 
@@ -102,4 +102,8 @@ These must be validated before production launch; owner approval of the product 
 | Tax and eTIMS direction | Approved as architecture direction; KRA route validation outstanding | Pending |
 | Security, offline and recovery | Baseline approved; technical tests outstanding | Pending |
 
-**Implementation and production migrations remain gated on explicit final owner sign-off. Architecture approval does not establish regulatory compliance or production readiness.**
+**Formal owner decision — 11 December 2026:** The owner approved the architecture baseline and authorized progression to detailed technical design. This is conditional architecture approval, not authorization to begin application implementation or production database migrations.
+
+**Next authorized phase:** Detailed technical design, including physical schema, exact API contracts, rounding/allocation rules, threat/privacy review, offline recovery design, and test/acceptance criteria.
+
+**Implementation gate:** Application implementation and production migrations remain prohibited until the detailed technical design is reviewed and separately authorized by the owner. Daraja, KRA/eTIMS, legal/tax, privacy and operational validation gates remain mandatory before production release. Architecture approval does not establish regulatory compliance or production readiness.
