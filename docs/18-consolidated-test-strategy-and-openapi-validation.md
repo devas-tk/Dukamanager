@@ -235,7 +235,7 @@ Blocked and not-run tests must never be reported as passed. Unit-test success al
 
 ## 9. Decisions that block final assertions
 
-1. Financial ledger model and posting/reconciliation invariants.
+1. **Phase 1 financial activity:** source-event identity, idempotency, immutable snapshots, reversal links, status/date-basis reporting and reconciliation invariants are selected by document 21 and must be tested. Phase 2 double-entry posting invariants remain deferred until separately authorized.
 2. Batch costing and batch stock-allocation policy.
 3. Offline eligibility, expiry, stale-data handling and lost-device recovery.
 4. Daraja onboarding, supported payment/refund flows and callback verification.
@@ -253,6 +253,6 @@ Tests affected by an unresolved decision remain blocked or provisional until the
 
 Milestone 2.6 establishes the consolidated test strategy, traceability catalogue, critical scenario inventory, CI gates and OpenAPI validation plan. It does not claim that the API exists, an OpenAPI file has been generated, tests have run, or external integrations have been validated.
 
-**Next design milestone:** prepare a consolidated owner decision register and design-readiness review, prioritizing the financial ledger, batch costing, offline-risk policy, and identity/privacy controls. Routine technical defaults may be recommended; sensitive decisions require explicit approval.
+**Next design milestone:** complete the remaining owner decisions and cross-document consistency review, prioritizing batch costing, offline-risk policy, identity security, privacy/hosting and external tax/payment validation. The staged financial model is approved; Phase 1 operational financial activity tests remain required, while Phase 2 accounting tests are deferred.
 
 **No implementation authorization:** this document does not authorize application code, production database migrations, live provider calls or deployment. Those require completed design review and separate explicit owner authorization.
