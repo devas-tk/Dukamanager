@@ -1,6 +1,6 @@
 # 19 — Consolidated Owner Decision Register and Design-Readiness Review
 
-**Status:** Milestone 2.7 decision register — review draft. This document consolidates unresolved decisions from documents 11–18. Recommendations are proposals for owner review, not approvals. Previously approved product and architecture decisions remain unchanged.
+**Status:** Owner decision register — updated 11 December 2026. DEC-001 has an approved architecture direction (Option B); all remaining recommendations retain their stated review/pending status. Previously approved product and architecture decisions remain unchanged.
 
 ## 1. Purpose and decision rules
 
@@ -37,7 +37,7 @@ The following decisions remain approved:
 
 ### DEC-001 — Financial ledger model
 
-**Status:** Proposed options; owner approval required.  
+**Status:** **Approved — Option B selected by the owner on 11 December 2026.** The system will use a double-entry journal and chart of accounts. Detailed account mappings, posting rules, tax treatment, opening balances and period-close controls remain subject to qualified Kenyan accountant review. See [Document 20 — Double-Entry Financial Ledger Architecture](20-double-entry-financial-ledger-architecture.md).  
 **Why it matters:** Determines how sales, tender, refunds, supplier liabilities, inventory valuation, expenses and reports are posted and reconciled. It changes database structures, transaction boundaries, auditability and acceptance tests.
 
 | Option | Description | Advantages | Trade-offs |
@@ -47,7 +47,7 @@ The following decisions remain approved:
 
 **Recommendation for review:** Prefer option B if Dukamanager is intended to be a reliable business financial system rather than only a POS and operational reporting tool. Do not adopt it until a qualified Kenya accounting professional reviews the chart of accounts, tax treatment, posting rules and period-close requirements. Option A is viable only if the product scope explicitly limits itself to operational records and clearly avoids presenting them as a complete statutory accounting ledger.
 
-**Owner decision required:** Select A or B, or request a revised hybrid proposal. This is a sensitive financial-control decision and is not pre-approved.
+**Owner decision recorded:** Option B — double-entry journal and chart of accounts. This approves the architecture direction only; it does not approve detailed accounting policy or statutory treatment.
 
 **Dependent work:** Physical schema finalization, atomic posting rules, financial reports, refund/tax reversal tests, reconciliation and migration design.
 
