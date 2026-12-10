@@ -1,12 +1,12 @@
-# 20 — Double-Entry Financial Ledger Architecture
+# 20 — Future Double-Entry Financial Ledger Target Architecture
 
-**Status:** Owner-selected architecture direction — double-entry ledger (Option B). Detailed accounting policy and chart of accounts remain subject to qualified Kenyan accountant review. This is a technical design specification, not accounting or tax advice.
+**Status:** Future Phase 2 target design — not part of the initial release. On 11 December 2026, the owner selected a staged approach: Phase 1 uses source-linked operational financial records (Option A); this document describes the possible future Option B extension. Any Phase 2 implementation and activation requires separate explicit owner authorization and qualified Kenyan accountant review. This is a technical design specification, not accounting or tax advice.
 
 ## 1. Decision record
 
-- **Decision:** Use a double-entry journal and chart of accounts rather than relying solely on operational financial records.
-- **Owner selection:** 11 December 2026.
-- **Scope:** The ledger is the authoritative accounting record for posted financial effects. Operational records (sales, payments, receipts, refunds, expenses, supplier invoices and inventory movements) remain the source documents and must link to their resulting journal entries.
+- **Future target:** Add a double-entry journal and chart of accounts as a Phase 2 accounting capability.
+- **Owner's current decision:** Option A operational financial records for Phase 1; Option B is deferred and requires a later authorization.
+- **Future scope:** If activated, the journal will be an accounting projection of operational source events. Sales, payments, receipts, refunds, expenses, supplier invoices and inventory movements remain the originating source documents.
 - **Not decided by this selection:** Exact chart-of-accounts codes/names, statutory reporting basis, tax account treatment, opening balances, fiscal-year/period-close policy, and accountant-specific posting rules.
 - **External review:** A qualified Kenyan accountant must review and approve the chart of accounts, posting matrix, tax treatment, opening balances and period-close process before production financial use.
 
@@ -211,6 +211,6 @@ The following remain open despite selection of the double-entry model:
 
 **Production gate:** Do not represent the ledger as accountant-approved, tax-compliant or production-ready until these matters are reviewed and signed off by the appropriate qualified professionals and tested against the actual business workflow.
 
-## 11. Implementation boundary
+## 11. Phase 2 boundary
 
-This document advances detailed technical design only. It does not authorize application code, database migrations, opening-balance import, live payment/tax integration or deployment. Those require completion of the detailed design review and separate explicit owner authorization.
+This document is retained as a future target architecture only. It must not be interpreted as a requirement to build journal tables or debit/credit posting in the initial release. Phase 2 requires completion of the source-linked operational model, a migration/cutover design, accountant approval, reconciliation evidence and separate explicit owner authorization. It does not authorize application code, database migrations, opening-balance import, live payment/tax integration or deployment.
