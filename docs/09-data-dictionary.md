@@ -41,8 +41,10 @@ Use explicit precision and scale in EF Core mappings. Do not use floating-point 
 - `product_images`: image metadata and storage reference.
 - `inventory_balances`: total quantity, inventory value and moving weighted-average cost per product/location.
 - `inventory_batch_balances`: quantity-only batch traceability balances; no independent batch valuation. Batch and explicitly unbatched quantities reconcile to the total product/location quantity.
-- `inventory_movements`: append-only receipt, sale, return, adjustment and reversal entries.
+- `inventory_movements`: append-only receipt, sale, customer-return, supplier-return, expiry-write-off, adjustment and reversal entries.
+- `batch_expiry_dispositions`, `batch_expiry_disposition_actions`: inspection cases and immutable supplier-return/write-off action history for expired batches.
 - `inventory_adjustments`: reason, counted quantity/difference, approval and audit references.
+- Expired-stock disposition actions link the original goods receipt, batch, inspection, supplier acceptance or write-off approval, inventory movement and Phase 1 operational loss record.
 - `stocktakes`, `stocktake_items`: count sessions, counted quantities, variances and approval status.
 
 ### Purchasing and suppliers
