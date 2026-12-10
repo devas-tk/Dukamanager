@@ -187,3 +187,10 @@ This document does not decide:
 These require separate owner decisions or qualified Kenya-specific professional validation as applicable.
 
 **Implementation boundary:** This approved design does not authorize application code, database migrations, live price changes, production integrations or deployment. Those remain subject to final design review and separate implementation authorization.
+
+## Expiry monitoring and early warnings
+
+The inventory experience must provide early warnings for batches approaching expiry. Use configurable warning intervals, initially 30, 14 and 7 calendar days before the expiry date. Alerts show the product, batch, remaining quantity, expiry date and days remaining, and appear in inventory/dashboard views and authorized-user notifications.
+
+These warnings are informational only. They do not trigger automatic markdowns, promotions, FEFO overrides, stock write-offs or supplier returns. Hybrid FEFO continues to govern physical allocation, and expired batches remain ineligible for sale. Final expired-stock disposition and offline warning behavior remain separate design matters; no write-off or return workflow is approved by this warning feature.
+
