@@ -69,3 +69,6 @@ It does **not** authorize application implementation or production database migr
 ## Sign-off status
 
 The owner has approved the listed operating decisions and formally approved the architecture baseline for detailed technical design on 11 December 2026. Application implementation and production database migrations remain gated on completion/review of detailed technical design and separate owner authorization. External validation remains required before production release.
+
+
+- **DEC-017 approved:** lost/replaced/damaged POS device recovery requires prompt owner revocation, rejection of subsequent sync from the revoked device, preservation of already committed server transactions, owner-authorized review and duplicate checks before local queued operations can be accepted. Unverifiable operations remain explicitly unresolved; replacement devices receive independent identities. Detailed recovery mechanics remain open.
