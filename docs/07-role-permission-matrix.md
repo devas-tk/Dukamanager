@@ -1,6 +1,6 @@
 # Role and Permission Matrix
 
-**Status:** Proposed baseline — owner review required  
+**Status:** Owner-reviewed role baseline; detailed limits remain configurable.
 **Scope:** Single-location launch; roles are scoped to a business.
 
 ## 1. Authorization principles
@@ -17,17 +17,19 @@
 | Capability | Owner | Manager | Cashier / Staff |
 |---|---:|---:|---:|
 | View operational dashboard | Yes | Yes | Limited |
-| Manage business settings | Yes | No | No |
-| Manage users and role assignments | Yes | Limited, if delegated | No |
+| Manage business settings and integrations | Yes | No | No |
+| Create cashier/staff accounts | Yes | Yes | No |
+| Assign or change owner role | Yes, subject to ownership safeguards | No | No |
 | Manage products and categories | Yes | Yes | View |
-| Receive and adjust stock | Yes | Yes | Only if granted |
-| Create and manage suppliers / purchases | Yes | Yes | No |
+| Receive stock | Yes | Yes | If granted |
+| Approve stock adjustments | Yes | Yes, audited | No |
+| Manage suppliers and purchases | Yes | Yes | No |
 | Process POS sales and cash payments | Yes | Yes | Yes |
-| View all sales and reports | Yes | Yes | Own shift / permitted views |
-| Record expenses | Yes | Yes | No, unless delegated |
-| Process returns | Yes | Yes | Only within configured limits |
-| Approve exceptional adjustments | Yes | Delegated limits | No |
+| View business-wide financial reports | Yes | Yes | Own shift / permitted views |
+| Approve refunds | Yes | Yes, audited | No |
+| Process returns | Yes | Yes | Within configured limits |
 | Open and close own cashier shift | Yes | Yes | Yes |
+| Review shift discrepancies | Yes | Yes | No |
 | View audit history | Yes | Limited | No |
 | Configure payment / tax integrations | Yes | No | No |
 
@@ -52,14 +54,23 @@ Use stable machine-readable keys, grouped by module:
 - `settings.read`, `settings.manage`
 - `audit.read`
 
-## 4. High-risk controls
+## 4. High-risk controls and approved manager authority
 
+The owner approved that managers may:
+- Create cashier/staff accounts (not grant or transfer the owner role).
+- Approve refunds.
+- Approve stock adjustments.
+- View business-wide financial reports.
+
+These manager actions must be permission-checked and audited. Owner-configured thresholds and limits should govern exceptional refunds, adjustments and discounts. The exact monetary/quantity thresholds remain a configuration decision to settle before implementation.
+
+Additional controls:
 1. Only an authorized owner may grant the owner role or change business ownership.
 2. Role changes, user deactivation, stock adjustments, sale voids, refunds, expense approvals, and settings changes must be audited.
-3. A completed sale is not deleted. Corrections use a controlled void, return, or reversal workflow.
-4. Cashier permissions should be configurable by the owner, but must not bypass payment verification or stock-integrity rules.
-5. The initial release should use fixed built-in role bundles. Fine-grained custom roles can follow after the permission model is tested.
+3. A completed sale is not deleted. Corrections use a controlled return, refund, or reversal workflow.
+4. Cashier permissions must not bypass payment verification or stock-integrity rules.
+5. The initial release uses fixed built-in role bundles; custom roles can follow after the permission model is tested.
 
-## 5. Decisions requiring owner approval
+## 5. Review record
 
-Confirm whether managers may create users, approve refunds, approve stock adjustments, and view business-wide financial reports. Until confirmed, apply the more restrictive permission.
+The owner approved the four manager permissions listed above during the architecture review on 11 December 2026. Final overall architecture sign-off remains pending.
