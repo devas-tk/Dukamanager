@@ -279,6 +279,18 @@ The batch, original goods receipt, purchase cost, quantity history, inspection, 
 
 **Scope boundary:** This approval establishes the expired-stock disposition policy only. It does not authorize application implementation, production migrations, automatic accounting journal entries, or Phase 2 double-entry accounting. Detailed API/schema mechanics and acceptance tests must be completed in the design documents before separate implementation authorization. Offline disposition remains unavailable unless separately designed and approved.
 
+### DEC-016 — Owner-only POS device lifecycle control
+
+**Status:** **Approved — owner explicitly approved on 11 December 2026.**
+
+For the initial release, only the business owner may enroll, replace, suspend or revoke POS devices. Managers and cashiers may not perform these actions or independently restore a revoked device. Every device-lifecycle action must be recorded in the audit history with the acting owner, affected device, business/location scope, timestamp, outcome and reason where applicable.
+
+A device identifier is not authentication or proof of device integrity. Device use still requires a valid user session and server-side authorization. Suspended or revoked devices cannot submit new offline operations for acceptance. Unresolved queued data may be retained for controlled recovery where feasible, but must never be automatically trusted or accepted merely because it originated from a previously enrolled device.
+
+**Still open:** enrollment proofing, device naming, maximum active-device count, replacement handling for old queued records, re-enrollment after revocation, and the exact queue export/recovery process.
+
+**Scope boundary:** This approves the owner-only device lifecycle authority, not implementation, production enrollment, hardware attestation, a fixed device limit or a complete lost-device recovery procedure.
+
 ## 6. Explicit project boundary
 
 This register is a review artifact. It does not change previously approved decisions and does not approve any pending option by recommendation alone.
