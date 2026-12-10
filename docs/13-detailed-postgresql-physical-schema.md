@@ -158,9 +158,9 @@
 - Unique `(business_id,shop_location_id,name)`.
 
 ### `financial_transactions`
-- `id UUID PK`; `business_id UUID NOT NULL`; `shop_location_id UUID NOT NULL`; `transaction_type TEXT NOT NULL`; `source_type VARCHAR(40) NOT NULL`; `source_id UUID NOT NULL`; `account_id UUID NULL`; `amount NUMERIC(19,4) NOT NULL CHECK >= 0`; `currency_code CHAR(3) NOT NULL`; `direction TEXT CHECK IN ('debit','credit')`; `occurred_at TIMESTAMPTZ NOT NULL`; `reversal_of_id UUID NULL FK financial_transactions`; `created_at TIMESTAMPTZ NOT NULL`.
-- Indexes: `(business_id,occurred_at)`, `(business_id,source_type,source_id)`, `(account_id,occurred_at)`.
-- This is a source-linked financial activity ledger, not a substitute for a formally approved double-entry accounting design. Do not infer profit from cash movements.
+- `id UUID PK`; `business_id UUID NOT NULL`; `shop_location_id UUID NOT NULL`; `transaction_type TEXT NOT NULL`; `source_type VARCHAR(40) NOT NULL`; `source_id UUID NOT NULL`; `source_line_id UUID NULL`; `source_event_key VARCHAR(160) NOT NULL`; `idempotency_key VARCHAR(160) NOT NULL`; `account_id UUID NULL` (cash/bank/mobile-money operational account, not a chart-of-accounts code); `amount NUMERIC(19,4) NOT NULL CHECK >= 0`; `currency_code CHAR(3) NOT NULL`; `flow_direction TEXT CHECK IN ('inflow','outflow')`; `status TEXT NOT NULL`; `occurred_at TIMESTAMPTZ NOT NULL`; `recorded_at TIMESTAMPTZ NOT NULL`; `reversal_of_id UUID NULL FK financial_transactions`; `created_at TIMESTAMPTZ NOT NULL`.
+- Unique source-event/idempotency constraints scoped to business; indexes: `(business_id,occurred_at)`, `(business_id,source_type,source_id)`, `(business_id,source_event_key)`, `(account_id,occurred_at)`.
+- **Phase 1 source of truth:** this is a normalized, source-linked operational financial activity record, not a double-entry journal. `flow_direction` means cash/value inflow or outflow and must not be interpreted as debit/credit. A consistent state model and reversal rules are required. It supplements, and never replaces, originating sales/payment/receipt/expense/return documents. Do not infer profit from cash movements.
 
 ### `expense_categories`, `expenses`
 - Category: `id,business_id,name,is_active,created_at`; unique `(business_id,name)`.
@@ -223,7 +223,8 @@
 ## 10. Explicitly unresolved gates
 
 The following are intentionally not silently decided by this draft:
-- **Sensitive financial/accounting design:** whether `financial_transactions` remains an operational source-linked ledger or is replaced/extended with double-entry journal tables, chart of accounts and balancing constraints. This must be reviewed before implementing financial reports.
+- **Phase 1 financial model:** the owner approved source-linked operational financial records for the initial release. The final status transitions, idempotency scope, source-event schema, reporting date basis and reversal rules must be finalized and tested before implementation. See document 21.
+- **Future Phase 2 accounting:** chart of accounts, journal entries, debit/credit posting, accounting periods and migration/cutover are deferred. They require separate owner authorization and qualified Kenyan accountant review. Document 20 is a future target design, not a Phase 1 schema requirement.
 - **Tax/legal:** tax identifiers, tax codes, rounding, receipt content, eTIMS payload, retention and submission timing require qualified Kenya-specific validation and the approved KRA route.
 - **Privacy/security:** exact user identity policy, personal-data retention/deletion, device authentication, audit snapshot redaction, hosting region and incident response require a documented privacy/security review.
 - **Payment provider:** exact callback fields, provider account scoping, refund semantics, payload retention and reconciliation schedule require Daraja documentation and merchant onboarding validation.
