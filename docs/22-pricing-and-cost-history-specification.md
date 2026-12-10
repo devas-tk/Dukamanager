@@ -51,7 +51,7 @@ Each normal selling-price version must retain:
 
 A price edit creates a new version. It never overwrites the previous price value or effective period. The API must reject overlapping effective periods for the same product/location/normal-price type. A scheduled version may become active automatically at its effective time; activation must be deterministic and auditable.
 
-For the single-location launch, one normal selling price applies to each active product at that location. The schema retains location scope to support future multiple locations without changing the meaning of existing records.
+For the single-location launch, one normal selling price applies to each active product at that location. A product must have a valid current or scheduled initial price before it can be made available for POS sales. The schema retains location scope to support future multiple locations without changing the meaning of existing records.
 
 ### 3.2 Price changes and scheduling
 
@@ -68,7 +68,7 @@ No automatic price change is triggered merely because supplier cost changes. The
 
 ## 4. Promotions and temporary discounts
 
-Promotions are separate from normal price history. A promotion may define a temporary fixed or percentage discount, eligible products, location scope, start/end instants, status, and authorized creator.
+Promotions are separate from normal price history. A promotion may define a temporary percentage or fixed discount per base unit, eligible products, location scope, start/end instants, status, version and authorized creator. The physical model stores promotion headers separately from eligible-product rows.
 
 Promotion rules must not overwrite the normal selling price. The completed sale stores the normal price version, normal unit price, applied promotion identity/version where applicable, actual applied unit price after promotion, and discount allocation. Promotion discount is an audit component of the overall discount total and must not be deducted twice.
 
