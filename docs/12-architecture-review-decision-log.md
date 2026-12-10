@@ -72,3 +72,6 @@ The owner has approved the listed operating decisions and formally approved the 
 
 
 - **DEC-017 approved:** lost/replaced/damaged POS device recovery requires prompt owner revocation, rejection of subsequent sync from the revoked device, preservation of already committed server transactions, owner-authorized review and duplicate checks before local queued operations can be accepted. Unverifiable operations remain explicitly unresolved; replacement devices receive independent identities. Detailed recovery mechanics remain open.
+
+
+- **DEC-018 approved:** no silent last-write-wins for sales, payments or inventory; server state is authoritative; exact idempotent duplicates return their original result; altered-content replays and conflicting submissions are rejected or reviewed. Manager review is limited to authorized ordinary operational conflicts and cannot bypass financial/security controls. Resolution is evidence-backed, auditable and preserves original records. Detailed taxonomy and permissions remain open.
