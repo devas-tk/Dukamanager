@@ -83,7 +83,8 @@
 ### `product_batches`
 - `id UUID PK`; `business_id UUID NOT NULL`; `shop_location_id UUID NOT NULL`; `product_id UUID NOT NULL`; `batch_code VARCHAR(100) NOT NULL`; `expiry_date DATE NULL`; `received_at TIMESTAMPTZ NOT NULL`; `status TEXT CHECK IN ('active','quarantined','expired','depleted','closed')`; timestamps.
 - Composite FKs to location and product; unique `(business_id,shop_location_id,product_id,batch_code)`.
-- Index: `(business_id,shop_location_id,product_id,expiry_date)` where expiry is not null.
+- Index: `(business_id,shop_location_id,product_id,expiry_date)` where expiry is not null. FEFO lookup orders eligible saleable batches by `expiry_date ASC`, then `received_at ASC`, then stable `id ASC` as a deterministic tie-breaker. Products without expiry dates use `received_at ASC`, then `id ASC`, as the oldest-received-first fallback.
+- Sale allocation excludes batches whose status is not `active` and independently rejects `expiry_date < business-local sale date`. Quarantined, expired, depleted and closed batches are not sale-eligible. Damaged stock must be placed in a non-saleable disposition/status before allocation; quantity alone does not establish sale eligibility.
 
 ### `inventory_balances`
 - `id UUID PK`; `business_id UUID NOT NULL`; `shop_location_id UUID NOT NULL`; `product_id UUID NOT NULL`; `quantity_on_hand NUMERIC(19,4) NOT NULL CHECK >= 0`; `unbatched_quantity_on_hand NUMERIC(19,4) NOT NULL DEFAULT 0 CHECK >= 0`; `average_unit_cost NUMERIC(19,4) NOT NULL CHECK >= 0`; `inventory_value NUMERIC(19,4) NOT NULL CHECK >= 0`; `costing_method TEXT NOT NULL DEFAULT 'moving_weighted_average' CHECK = 'moving_weighted_average'`; `cost_calculation_version INTEGER NOT NULL CHECK > 0`; `row_version BIGINT NOT NULL DEFAULT 1`; `updated_at TIMESTAMPTZ NOT NULL`.
