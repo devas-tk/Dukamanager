@@ -296,3 +296,18 @@ A device identifier is not authentication or proof of device integrity. Device u
 This register is a review artifact. It does not change previously approved decisions and does not approve any pending option by recommendation alone.
 
 **No implementation authorization:** no application feature code, production database migrations, live provider requests, live tax submissions, production device enrollment or deployment is authorized by this document. Such work requires completed detailed design review and separate explicit owner authorization. Production release additionally requires the relevant provider, KRA/tax, privacy/legal, security and operational validations.
+
+
+### DEC-017 — Lost, replaced or damaged POS device recovery
+
+**Status:** **Approved — owner explicitly approved on 11 December 2026.**
+
+When a POS device is lost, stolen, replaced or damaged, the owner revokes it promptly. The server rejects new sync operations from that device. Transactions already durably received by the server remain preserved.
+
+Operations that exist only in the old device's local queue are not automatically accepted from a replacement device. Their recovery requires owner-authorized review and server-side duplicate/idempotency checks. Unverifiable or unrecoverable operations remain explicitly unresolved with an auditable reason; they must not be silently discarded or recreated as new transactions.
+
+A replacement device receives its own independent device identity and enrollment. It does not inherit the old device's identity or trust. Recovery must preserve original operation identity and evidence, enforce all current authorization/payment/inventory/receipt rules, and prevent duplicate business effects.
+
+**Still open:** recovery/export interface, proof of ownership of queued data, additional review roles, unresolved-record retention and customer/receipt handling for unrecoverable sales.
+
+**Scope boundary:** This approves the recovery principles only. It does not authorize implementation, automatic recovery, acceptance of unverified offline data or production device enrollment.
