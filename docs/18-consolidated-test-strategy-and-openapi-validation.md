@@ -1,0 +1,258 @@
+# 18 — Consolidated Test Strategy and OpenAPI Validation Plan
+
+**Status:** Milestone 2.6 design draft. This document defines planned verification and CI gates. It is not evidence that tests have run, that an OpenAPI document exists, or that implementation is authorized.
+
+## 1. Purpose and principles
+
+The strategy must demonstrate that Dukamanager preserves business, inventory, payment, security and recovery invariants under normal operation, retries, concurrency and connectivity failure.
+
+1. Test observable business outcomes as well as domain logic.
+2. Enforce critical invariants in application behavior and PostgreSQL constraints.
+3. Test authorization at the API boundary; hiding a UI control is not authorization.
+4. Use deterministic clocks, identifiers and fixtures.
+5. Use real PostgreSQL for database-specific behavior; an in-memory substitute cannot prove locks, constraints, transactions or migrations.
+6. Simulate external providers in CI. Use sandbox credentials only in an approved isolated environment.
+7. Distinguish planned tests, executed results and production operational evidence.
+8. Trace every approved requirement to test cases and recorded evidence.
+
+## 2. Test levels
+
+| Level | Scope | Required use |
+|---|---|---|
+| Static | Formatting, analyzers, type checks, dependency and secret scanning | Every pull request |
+| Unit | Calculations, validation, state transitions, permissions and domain rules | Every pull request |
+| Component | Application services, adapters, workers and sync decision logic | Every pull request |
+| Database integration | PostgreSQL constraints, transactions, locks, migrations, uniqueness and rollback | Pull request and scheduled CI |
+| API integration | HTTP contracts, authentication, authorization, errors, pagination and idempotency | Every pull request |
+| Contract | OpenAPI, JSON fixtures, provider adapters and event schemas | Every pull request once implemented |
+| Browser/PWA | POS, IndexedDB queue, reconnect and responsive workflows | Main branch and release candidate |
+| Security/privacy | Tenant isolation, privilege escalation, CSRF, sessions, logging and exports | Pull request smoke checks and deeper scheduled checks |
+| Concurrency/fault | Overselling, duplicate commands, callback replay, sequence allocation and worker crashes | Scheduled CI and release candidate |
+| Performance/recovery | Load, contention, backup restore, health and operational recovery | Before production and on a schedule |
+| Acceptance | Owner-visible business workflows | Owner review before implementation completion and release |
+
+## 3. Requirement traceability catalogue
+
+These stable planning IDs must be mapped to named automated or manual test cases.
+
+| Area | Trace IDs | Minimum outcome |
+|---|---|---|
+| Authentication and roles | AUTH-01–08 | Authentication, session lifecycle, role matrix, owner-role safeguards and deny-by-default |
+| Business isolation | TEN-01–05 | No cross-business access through IDs, filters, nested resources or payloads |
+| Catalog and units | CAT-01–06 | SKU/barcode uniqueness, unit conversion and immutable conversion snapshots |
+| Inventory | INV-01–12 | No negative stock, complete movements, approved adjustments and concurrency integrity |
+| Purchasing | PUR-01–09 | Partial receipts, accepted/rejected quantities, landed-cost allocation and weighted average |
+| POS and sales | POS-01–12 | Server totals, discounts, tax snapshots, payment completeness and receipt numbering |
+| Payments | PAY-01–10 | Pending M-Pesa, trusted verification, callback deduplication and timeout reconciliation |
+| Offline sync | OFF-01–12 | Durable queue, replay safety, payload mismatch conflicts and explicit review states |
+| Returns and refunds | RET-01–08 | Original-sale linkage, inspection, return quantity limits and refund state integrity |
+| Cashier shifts | SHIFT-01–07 | Opening float, persisted movements, expected close and discrepancy review |
+| Finance and reports | FIN-01–08 | Revenue, cash, COGS, purchases and expenses remain distinct and reconcile |
+| Tax and receipts | TAX-01–08 | Unique official numbers, provisional offline references and tax snapshots |
+| Audit and outbox | OPS-01–09 | Audit integrity, atomic outbox, idempotent consumers and dead-letter visibility |
+| Recovery | REC-01–06 | Backup integrity, restore evidence and measured RPO/RTO |
+
+Every requirement in the approved specifications must map to one or more trace IDs and test cases. A requirement is not verified without recorded evidence.
+
+## 4. Critical test scenarios
+
+### 4.1 Identity, permissions and tenant isolation
+- Unauthenticated protected requests return the documented error.
+- Test every role against allowed and denied actions in document 07.
+- Managers can create staff accounts but cannot grant or transfer the owner role.
+- Cashiers cannot approve refunds, stock adjustments, user administration or business-wide financial reports unless a separately approved permission permits it.
+- Changing business, shop, product, sale, supplier, receipt or shift identifiers never exposes another business's data.
+- Test object-level access for reads, writes, exports, nested resources and background-job status.
+- Test session rotation, revocation, expiry and CSRF after the identity policy is approved.
+- Logs and errors never disclose credentials, tokens, secrets or unnecessary personal data.
+
+### 4.2 Catalog, units and inventory
+- SKU/barcode uniqueness is enforced within the approved business scope.
+- Invalid, zero and negative unit-conversion factors are rejected.
+- Sales and receipts use stable conversion snapshots; later product edits do not rewrite posted history.
+- Two concurrent sales competing for the last units cannot both succeed.
+- Each posted stock change has an attributable movement in the same transaction.
+- Unaccepted receipt quantities never enter inventory.
+- Stocktake variance requires reason and approval; stale counts cannot overwrite newer movements.
+- Batch allocation and valuation tests remain blocked until batch-costing policy is approved.
+
+### 4.3 Purchasing and valuation
+- Partial delivery preserves ordered, received, accepted and rejected quantities separately.
+- Only accepted quantity affects stock and valuation.
+- Landed-cost allocations reconcile to the receipt total after deterministic rounding.
+- Concurrent receipts produce the same result as a valid serialized execution.
+- Supplier invoice settlement alone does not change stock quantity or average cost.
+- Test precision boundaries, tiny residuals, zero quantities and rounding remainders.
+- Batch-specific valuation remains blocked pending the costing-pool decision.
+
+### 4.4 Sales, tax and receipts
+- Server-calculated totals are authoritative; client-submitted totals cannot override them.
+- Proportional order discounts reconcile exactly to the order discount.
+- Tax-inclusive, tax-exclusive, exempt and zero-rated cases use approved fixtures.
+- Posted lines preserve unit, quantity, price, discount, tax and cost snapshots.
+- A completed sale requires the required confirmed tender amount.
+- Completed sales cannot be edited or hard-deleted; pre-completion voids retain reasons and audit events.
+- Concurrent official receipt issuance produces unique numbers.
+- Offline provisional references are never represented as official statutory receipt numbers.
+- Statutory receipt and cancellation tests remain provisional until the KRA/eTIMS route is confirmed.
+
+### 4.5 M-Pesa and provider workflows
+- Initiation creates a pending attempt and cannot itself complete a sale.
+- Invalid authenticity evidence, wrong amount/currency, unknown reference or wrong merchant scope cannot confirm payment.
+- Duplicate provider events produce one durable outcome and one payment confirmation.
+- Timeout/lost response remains pending or unknown and is reconciled before another charge.
+- Refund/reversal has its own state and idempotency identity; original payment history remains intact.
+- CI uses provider simulators or approved sandbox fixtures, never production credentials or live-money transactions.
+
+### 4.6 Offline POS
+- Queued operations survive refresh and supported network interruptions.
+- Same operation ID and same canonical payload returns the original outcome without duplication.
+- Same ID with a changed payload returns a conflict and creates no second effect.
+- Stale price, insufficient stock, inactive product, revoked device and expired queue return explicit states/reason codes.
+- Client never silently edits submitted values or treats pending M-Pesa as confirmed.
+- Duplicate tabs and concurrent sync attempts do not duplicate operations.
+- Queue expiry, offline eligibility and lost-device recovery remain blocked pending owner/security approval.
+
+### 4.7 Returns, refunds and shifts
+- Concurrent returns cannot exceed original sold quantity.
+- Inspection disposition controls restocking; damaged/write-off items do not increase saleable stock.
+- Accepted resaleable returns use the original cost snapshot.
+- Refund approvals follow role/limit rules and provider confirmation where required.
+- Expected shift cash is calculated from persisted movements, not client totals.
+- Shift close serializes with cash movements; repeated close returns the original outcome or a clear conflict.
+- Manager review adds a decision without overwriting the original count.
+
+### 4.8 Transactions, idempotency and outbox
+- Inject failures before commit and prove all related records roll back.
+- Simulate commit success followed by response loss; same-key retry returns the original result.
+- Same idempotency key with a changed canonical payload is rejected.
+- Concurrent first balance creation cannot create duplicate scoped balances.
+- Outbox insertion is atomic with its business transaction.
+- Simulate publish success followed by worker crash; consumer deduplication prevents duplicate effects.
+- Dead-lettered events remain visible and require authorized recovery.
+- Execute all 16 concurrency/fault scenarios listed in document 17 as named tests.
+
+## 5. OpenAPI validation plan
+
+### 5.1 Contract source of truth
+- Maintain a versioned OpenAPI 3.x document generated from or checked against ASP.NET Core API metadata.
+- Generation must be deterministic for the same source revision and configuration.
+- The release contract describes implemented release routes only. Representative routes in document 10 are not proof that endpoints exist.
+- Do not invent Daraja or eTIMS schemas; use the approved provider documentation and integration route.
+
+### 5.2 Required operation metadata
+Every implemented operation must describe:
+- HTTP method and versioned path.
+- Authentication scheme and required permission.
+- Path, query and header parameters, including pagination and idempotency headers.
+- Request schema, required fields, formats, bounds and validation.
+- Success and error status codes with response schemas.
+- Stable error code, correlation ID and safe field-level errors.
+- Idempotency, concurrency and state-transition preconditions.
+- Sensitive-data classification and fields that must never be returned.
+- Examples for success, validation failure, permission denial, conflict and pending-provider outcomes.
+
+### 5.3 Schema conventions
+- UUID resource identifiers.
+- ISO 8601 date-time values with UTC offsets; server timestamps are authoritative.
+- Money as decimal strings, consistent with document 10; precision and scale must be explicit.
+- Bounded quantities and rates using approved decimal precision.
+- Documented enums, pagination limits and stable ordering.
+- Explicit distinction between omitted, null and empty values for PATCH.
+- Consistent error envelope.
+- No password hashes, session secrets, provider credentials, raw authentication tokens or stack traces in responses.
+
+### 5.4 Automated OpenAPI CI gates
+1. Generate the contract from the built API.
+2. Validate it against the selected OpenAPI version/schema.
+3. Fail on duplicate operation IDs, unresolved references, invalid schemas or undocumented response types.
+4. Compare against the reviewed baseline and require review for breaking changes.
+5. Validate API integration fixtures against request/response schemas.
+6. Verify protected operations declare authentication and authorization metadata.
+7. Ensure every implemented route is documented and every documented release route is intentionally implemented.
+8. Publish the validated contract as a versioned build artifact.
+9. Generate client SDKs only from the validated contract and test them against the API.
+10. Report validation as passed only after generation and all checks execute successfully.
+
+### 5.5 Compatibility policy
+Additive optional fields and endpoints may be compatible but still require review. Removing or renaming fields, changing types, formats, validation, enum meaning, status codes, idempotency or state behavior is potentially breaking. Breaking changes require an API versioning and migration plan. Snapshot diffs support review but do not prove semantic compatibility.
+
+## 6. Test data and environments
+
+- Use synthetic businesses, users, products, suppliers, sales and payment events.
+- Never copy real customer or employee data into test environments.
+- Seed multiple isolated businesses and the owner/manager/cashier role matrix.
+- Use deterministic tax, currency, timezone, rounding and provider fixtures.
+- Use isolated PostgreSQL databases/schemas and apply the real migration chain.
+- Reset test data without bypassing the constraints under test.
+- Control browser IndexedDB and service-worker state for offline tests.
+- Keep sandbox credentials in an approved secret store; simulators are preferred for ordinary CI.
+- Separate local, CI, provider sandbox, staging and production environments.
+- Record dependency versions, migration version, application commit and test run identifier.
+
+## 7. CI and release gates
+
+### Pull request
+- Formatting, compiler/type checks and static analyzers.
+- Unit and component tests.
+- PostgreSQL integration tests for changed modules and critical invariants.
+- API authorization and tenant-isolation smoke tests.
+- OpenAPI generation/schema validation once the API exists.
+- Dependency and secret scanning.
+- Whitespace/diff validation.
+
+### Main branch and scheduled CI
+- Full suite and migration-from-empty-database test.
+- Browser online/offline workflows.
+- Full permission matrix and tenant-isolation suite.
+- Concurrency and fault-injection tests.
+- Provider simulator contracts.
+- Deeper security checks and performance trend tests.
+
+### Release candidate
+- Critical/high defects resolved or explicitly risk-accepted by the owner.
+- Acceptance scenarios signed off.
+- OpenAPI reviewed and published.
+- Daraja onboarding/sandbox and callback validation complete for enabled features.
+- KRA/eTIMS route and statutory receipt requirements confirmed.
+- Privacy, hosting, retention, access and incident-response decisions approved.
+- Backup restore drill completed with measured RPO/RTO.
+- Monitoring, alerts, support ownership and recovery runbooks exercised.
+- Migration and recovery plan reviewed.
+- Separate owner authorization to implement and separate production-release approval recorded.
+
+## 8. Evidence and result reporting
+
+Every execution record must include test ID, trace ID, objective, expected invariant, environment/dependency versions, application commit, migration version, result, evidence reference, defect/severity and reviewer/date for manual checks.
+
+Use only these statuses:
+- **Passed:** executed and met its assertion.
+- **Failed:** executed and did not meet its assertion.
+- **Blocked:** could not run because a decision, dependency or environment is unavailable.
+- **Not run:** planned but not executed.
+
+Blocked and not-run tests must never be reported as passed. Unit-test success alone does not establish production readiness.
+
+## 9. Decisions that block final assertions
+
+1. Financial ledger model and posting/reconciliation invariants.
+2. Batch costing and batch stock-allocation policy.
+3. Offline eligibility, expiry, stale-data handling and lost-device recovery.
+4. Daraja onboarding, supported payment/refund flows and callback verification.
+5. KRA obligations, eTIMS applicability, approved route and statutory receipt/cancellation rules.
+6. MFA, session duration, inactivity, concurrent sessions and account recovery.
+7. Privacy data inventory, lawful basis, notices, retention/deletion, hosting region and processor terms.
+8. Idempotency/audit retention and archive/deletion behavior.
+9. Owner-configured monetary/quantity approval thresholds.
+10. Performance targets, load profile, alert thresholds and operational ownership.
+11. Rounding and accounting treatment for partial refunds, tax reversals and residual allocations.
+
+Tests affected by an unresolved decision remain blocked or provisional until the owner and relevant qualified external party approve the policy.
+
+## 10. Milestone outcome and next gate
+
+Milestone 2.6 establishes the consolidated test strategy, traceability catalogue, critical scenario inventory, CI gates and OpenAPI validation plan. It does not claim that the API exists, an OpenAPI file has been generated, tests have run, or external integrations have been validated.
+
+**Next design milestone:** prepare a consolidated owner decision register and design-readiness review, prioritizing the financial ledger, batch costing, offline-risk policy, and identity/privacy controls. Routine technical defaults may be recommended; sensitive decisions require explicit approval.
+
+**No implementation authorization:** this document does not authorize application code, production database migrations, live provider calls or deployment. Those require completed design review and separate explicit owner authorization.
