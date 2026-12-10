@@ -37,6 +37,7 @@ Dukamanager is a general-retail shop management system for Kenya, designed for w
 - Cash may be recorded by authorized staff; M-Pesa is not confirmed until trusted provider verification succeeds.
 - Offline M-Pesa records remain pending until verified online.
 - Revenue, cash received, purchases, cost of goods sold and operating expenses remain distinct.
+- Financial ledger direction: owner selected a double-entry journal and chart of accounts; detailed accounting rules require qualified Kenyan accountant review.
 - No negative stock at launch.
 
 ## Documentation
@@ -58,7 +59,8 @@ Dukamanager is a general-retail shop management system for Kenya, designed for w
 16. [Security, privacy and offline-device design — review draft](docs/16-security-privacy-and-offline-device-design.md)
 17. [Transaction integrity and concurrency specification — draft](docs/17-transaction-integrity-and-concurrency-specification.md)
 18. [Consolidated test strategy and OpenAPI validation plan — draft](docs/18-consolidated-test-strategy-and-openapi-validation.md)
-19. [Consolidated owner decision register — review draft](docs/19-consolidated-owner-decision-register.md)
+19. [Consolidated owner decision register](docs/19-consolidated-owner-decision-register.md)
+20. [Double-entry financial ledger architecture — accountant review pending](docs/20-double-entry-financial-ledger-architecture.md)
 
 ## Project status
-The owner formally approved the architecture baseline on 11 December 2026 and authorized progression to detailed technical design. The detailed PostgreSQL physical schema draft is recorded in document 13, and the calculation/rounding draft is recorded in document 14. Exact API contracts and state transitions are now drafted in document 15. Security/privacy review, offline recovery design, transaction/concurrency acceptance tests and OpenAPI consolidation remain to be completed. Application implementation and production database migrations remain gated on completion and separate owner authorization of the implementation-ready technical design. Daraja, KRA/eTIMS and other external validations remain production-release gates.
+The owner formally approved the architecture baseline on 11 December 2026 and authorized progression to detailed technical design. The owner selected the double-entry ledger direction (Option B); the detailed ledger architecture is documented in document 20 and remains subject to qualified accountant review. The detailed PostgreSQL physical schema draft is recorded in document 13, and the calculation/rounding draft is recorded in document 14. Exact API contracts and state transitions are now drafted in document 15. Security/privacy review, offline recovery design, transaction/concurrency acceptance tests and OpenAPI consolidation remain to be completed. Application implementation and production database migrations remain gated on completion and separate owner authorization of the implementation-ready technical design. Daraja, KRA/eTIMS and other external validations remain production-release gates.
