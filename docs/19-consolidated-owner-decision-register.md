@@ -311,3 +311,16 @@ A replacement device receives its own independent device identity and enrollment
 **Still open:** recovery/export interface, proof of ownership of queued data, additional review roles, unresolved-record retention and customer/receipt handling for unrecoverable sales.
 
 **Scope boundary:** This approves the recovery principles only. It does not authorize implementation, automatic recovery, acceptance of unverified offline data or production device enrollment.
+
+
+### DEC-018 — Offline/server transaction conflict resolution
+
+**Status:** **Approved — owner explicitly approved on 11 December 2026.**
+
+The system must not use silent last-write-wins for sales, payments or inventory. The server is authoritative for accepted business state. Exact duplicate submissions with the same stable operation identity and unchanged content return their original durable result. Altered-content replays and conflicts against authoritative state are rejected or held for controlled review; they never overwrite accepted server records.
+
+Managers may review ordinary operational conflicts only within explicitly granted permissions. They cannot bypass payment verification, financial-integrity or security controls. Elevated financial/security conflicts require appropriate elevated authorization. Every resolution preserves evidence and records reviewer, decision, reason, timestamp and outcome; completed source records are corrected through linked auditable actions, not edited in place.
+
+**Still open:** conflict taxonomy, detailed permission boundaries, review/escalation workflow, time limits, customer handling and offline messaging.
+
+**Scope boundary:** This approves the conflict-resolution principles, not an unrestricted manager override, a finalized permission matrix or implementation authorization.
