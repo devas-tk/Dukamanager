@@ -33,11 +33,14 @@ Use explicit precision and scale in EF Core mappings. Do not use floating-point 
 ### Catalog and inventory
 - `categories`: business-scoped product classification.
 - `units_of_measure`: controlled unit definitions and conversion metadata.
-- `products`: SKU/barcode, name, category, base unit, selling price, reorder threshold, tracking settings and active status.
+- `products`: SKU/barcode, name, category, base unit, reorder threshold, tracking settings and active status; current normal price is resolved from price history.
+- `product_price_versions`: immutable effective-dated normal selling prices, including scheduled changes and audit reasons.
+- `promotions`, `promotion_products`: separate temporary promotion definitions and eligible-product links; stacking/eligibility rules remain open.
 - `product_unit_conversions`: fixed, approved conversions between a product's purchase/sale units and its base inventory unit.
 - `product_batches`: optional batch/lot identifier, expiry date and product/location association where batch tracking is enabled.
 - `product_images`: image metadata and storage reference.
-- `inventory_balances`: current quantity and moving weighted-average cost per location/product (and batch where batch-level tracking is enabled).
+- `inventory_balances`: total quantity, inventory value and moving weighted-average cost per product/location.
+- `inventory_batch_balances`: quantity-only batch traceability balances; no independent batch valuation.
 - `inventory_movements`: append-only receipt, sale, return, adjustment and reversal entries.
 - `inventory_adjustments`: reason, counted quantity/difference, approval and audit references.
 - `stocktakes`, `stocktake_items`: count sessions, counted quantities, variances and approval status.
@@ -74,7 +77,7 @@ Use explicit precision and scale in EF Core mappings. Do not use floating-point 
 ## 3. Required constraints and indexes
 
 - Unique product SKU and non-empty barcode within the agreed business scope.
-- Unique inventory balance for the applicable business/location/product (and batch dimension where required).
+- Exactly one valuation balance per business/location/product; separate optional batch quantity balances reconcile to that pool.
 - Non-negative inventory quantity; negative stock prohibited at launch.
 - Non-negative amounts and quantities where the business meaning requires it.
 - Unique provider event ID within provider/account scope.
@@ -100,7 +103,8 @@ The owner approved the following logical rules:
 - Eligible freight, delivery and handling costs are included in inventory cost and allocated proportionally by received line purchase value.
 - Order-level discounts are allocated proportionally by each line's pre-discount value; original and allocated values are retained.
 - Tax-inclusive or tax-exclusive pricing is configurable; tax is snapshotted per sale line, including applicable exempt/zero-rated treatment.
-- Batch numbers and expiry dates are optional product tracking capabilities.
+- Batch numbers and expiry dates are optional product tracking capabilities; product/location moving-average costing with batch traceability is approved, while batch depletion policy remains open.
+- Normal selling-price history is versioned and effective-dated; accepted receipt cost history and completed-sale price/cost snapshots are immutable.
 - Products have a base inventory unit; approved conversion factors support purchasing and selling in alternate units.
 - Stocktakes compare physical counts to recorded quantities; discrepancies require a reason and authorized approval.
 - Low-stock thresholds are configurable; replenishment suggestions do not automatically create purchase orders.
@@ -108,4 +112,4 @@ The owner approved the following logical rules:
 
 ## 6. Remaining physical-schema work
 
-The logical decisions above are approved, but implementation planning must still define exact columns, foreign keys, delete behavior, indexes, precision, batch-level costing behavior, unit-conversion versioning, landed-cost rounding/remainders, discount/tax rounding order, data retention schedules and migration constraints. These are technical design tasks, not unresolved owner product choices.
+The logical decisions above are approved, but implementation planning must still define exact columns, foreign keys, delete behavior, indexes, precision, batch depletion policy, effective-dated price constraints, unit-conversion versioning, landed-cost rounding/remainders, discount/tax rounding order, data retention schedules and migration constraints. These are technical design tasks, not unresolved owner product choices.
