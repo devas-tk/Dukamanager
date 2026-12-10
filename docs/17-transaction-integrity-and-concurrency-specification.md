@@ -247,3 +247,14 @@ Alert thresholds and operational ownership are to be set during deployment desig
 - Expiry status and sale eligibility remain enforced transactionally at sale completion; a warning is never a substitute for the server-side expiry check.
 - Expired-stock disposition must follow DEC-015: sale-ineligible quarantine, manager inspection, linked supplier return where accepted, or authorized reasoned write-off with consistent inventory and Phase 1 operational financial postings. No silent deletion or automatic write-off.
 
+
+## Lost-device queue recovery integrity (DEC-017)
+
+- Revocation blocks new sync acceptance from the revoked device; it does not delete operations already committed on the server.
+- Every offline operation is bound to its original business, shop, device and stable operation/idempotency identity. A replacement device must use its own identity and cannot impersonate the revoked device.
+- Recovery of locally queued operations requires owner-authorized review and server-side validation of business scope, operation identity, payload integrity, state-transition eligibility and duplicate effects.
+- Exact replay of an already committed operation returns its original durable outcome; altered content under the same idempotency identity is rejected as a conflict.
+- Recovery must never bypass current authorization, payment verification, stock/expiry rules, receipt sequencing or transaction invariants.
+- Unverifiable or unrecoverable operations remain explicitly unresolved with an auditable status and reason. They must not be silently discarded or recreated as new transactions.
+- Recovery acceptance, rejection or unresolved classification must be persisted atomically with its audit evidence. A crash/retry must not produce a second sale, payment, stock movement or receipt.
+- Replacement-device enrollment is independent of recovery review and does not confer trust on data imported from the old device.
