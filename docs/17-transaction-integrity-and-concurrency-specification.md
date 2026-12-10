@@ -81,15 +81,23 @@ For stocktake/adjustment:
 - Approval and posting must verify the balance version or reconcile the approved delta against the latest balance under lock.
 - Do not replace a current balance with a stale count result without a documented adjustment calculation and approval.
 
-## 5. Costing pool and batch dependency
+## 5. Approved costing pool, batch traceability and price concurrency
 
-The formula in document 14 requires one defined costing pool. The choice between product/location moving average with batches as traceability dimensions and independent batch costing remains unresolved.
+The owner approved one moving weighted-average valuation pool per product/location, with batch quantity/expiry traceability separate from valuation (DEC-002).
 
-Until the owner approves that decision:
-- Do not assume FIFO, FEFO or batch-specific weighted-average valuation.
-- Keep batch traceability separate from the valuation calculation.
-- Design lock keys and uniqueness constraints so the eventual costing pool can be implemented without silently mixing costs.
-- Record the selected costing basis and calculation version on posted transactions after approval.
+- Lock the single `inventory_balances` row for the business/location/product before receipt, sale, return or value adjustment calculations.
+- Maintain batch quantities in separate quantity-only `inventory_batch_balances` rows. Batch rows do not hold independent average costs.
+- Where a movement references a batch, update the batch quantity projection and the product/location valuation projection in the same transaction.
+- Validate that tracked batch quantities reconcile to the product/location quantity; do not silently create or discard unbatched quantity.
+- Sale COGS uses the product/location average snapshot at posting. The physical batch depletion policy remains open; do not infer FIFO or FEFO.
+
+### Price-version concurrency
+- Serialize normal price creation per business/location/product using a database-backed lock or equivalent concurrency-safe mechanism.
+- Under that lock, validate that the proposed effective period does not overlap another normal price version.
+- Use idempotency keys and expected version checks; concurrent conflicting price changes return a conflict rather than creating ambiguous current prices.
+- Sale completion resolves the effective price version on the server and snapshots its ID/version and price with the completed sale.
+- A stale client-displayed price/version produces an explicit conflict. Never silently reprice an in-progress or replayed offline sale.
+- Price history and accepted goods-receipt cost history are append-only; corrections use explicit audited state transitions, not updates to historical amounts.
 
 ## 6. Receipt numbering concurrency
 
@@ -184,7 +192,8 @@ Alert thresholds and operational ownership are to be set during deployment desig
 ## 13. Required concurrency and fault-injection tests
 
 1. Two concurrent sales for the last available unit: exactly one succeeds.
-2. Concurrent receipts for the same product: accepted quantities and weighted-average cost reconcile correctly.
+2. Concurrent receipts for the same product/location, including different batches: accepted quantities and the single weighted-average pool reconcile correctly.
+3. Concurrent price changes for the same product/location: no overlapping effective normal prices can commit.
 3. Concurrent first receipts for a product with no balance row: exactly one scoped balance row exists.
 4. Concurrent sale and receipt: final quantity/value equals a valid serial business outcome and never becomes negative.
 5. Concurrent returns against the same original line: accepted total never exceeds sold quantity.
