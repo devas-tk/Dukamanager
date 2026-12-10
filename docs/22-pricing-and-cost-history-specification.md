@@ -179,7 +179,7 @@ Do not present estimated margin as realized profit. Do not use current price or 
 This document does not decide:
 - promotion stacking, eligibility and approval policy;
 - minimum margin, price floor or automatic repricing;
-- detailed expiry-disposition workflows and offline batch-selection behavior;
+- detailed offline batch-selection and offline expired-stock disposition behavior;
 - offline sale eligibility and stale-price acceptance window;
 - inventory impairment/write-down policy;
 - statutory tax treatment or price display requirements.
@@ -192,5 +192,5 @@ These require separate owner decisions or qualified Kenya-specific professional 
 
 The inventory experience must provide early warnings for batches approaching expiry. Use configurable warning intervals, initially 30, 14 and 7 calendar days before the expiry date. Alerts show the product, batch, remaining quantity, expiry date and days remaining, and appear in inventory/dashboard views and authorized-user notifications.
 
-These warnings are informational only. They do not trigger automatic markdowns, promotions, FEFO overrides, stock write-offs or supplier returns. Hybrid FEFO continues to govern physical allocation, and expired batches remain ineligible for sale. Final expired-stock disposition and offline warning behavior remain separate design matters; no write-off or return workflow is approved by this warning feature.
+These warnings are informational only. They do not trigger automatic markdowns, promotions, FEFO overrides, stock write-offs or supplier returns. Hybrid FEFO continues to govern physical allocation, and expired batches remain ineligible for sale. Once expired, batches follow the separately approved DEC-015 disposition policy: quarantine and manager inspection, linked supplier return where accepted, or authorized reasoned write-off. Offline warning and disposition behavior remain outside the approved scope.
 
