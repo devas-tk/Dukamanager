@@ -1,0 +1,196 @@
+# 16 — Security, Privacy and Offline Device Design (Review Draft)
+
+**Status:** Milestone 2.4 design draft. This extends documents 02, 05, 07, 13 and 15. It proposes engineering controls; it is not a legal compliance opinion, penetration-test result, production security certification or authorization to implement. Explicit owner-review gates remain unresolved.
+
+## 1. Security objectives and trust boundaries
+
+1. Protect shop accounts, sales, stock, payment state, receipts and reports from unauthorized access or alteration.
+2. Enforce business isolation on every server-side read and write.
+3. Treat browsers, local storage, device clocks, client totals and network messages as untrusted.
+4. Preserve transaction integrity during retries, concurrent activity, offline operation and recovery.
+5. Collect and expose only personal data required for a defined operational purpose.
+6. Make sensitive actions attributable, reviewable and resistant to silent alteration.
+
+Trust boundaries:
+- Browser/PWA: untrusted presentation and local queue; no authoritative prices, stock, permissions or payment confirmation.
+- API: authenticated application boundary; validates identity, business scope, permissions and domain rules.
+- PostgreSQL: authoritative durable business state; tenant-scoped relationships and transactional writes.
+- Payment/tax providers: external dependencies; messages are untrusted until authenticated, correlated and validated.
+- Background workers: server-side identities with narrowly scoped permissions; retry-safe and observable.
+- Backup storage: separate security boundary; encrypted, access-restricted and restore-tested.
+
+## 2. Identity, sessions and account controls
+
+Required controls:
+- Store only password hashes produced by a modern configurable password-hashing algorithm; never store or log plaintext passwords.
+- Use generic login failure messages to reduce account enumeration.
+- Rate-limit login and recovery attempts; avoid easy permanent account-lockout denial of service.
+- Use Secure, HttpOnly cookies with an appropriate SameSite policy. Cookie scope and cross-origin behavior must be explicitly configured.
+- Protect state-changing cookie-authenticated requests against CSRF. CORS is not a substitute for CSRF protection.
+- Rotate session identifiers after authentication and privilege changes. Revoke sessions on logout, account disablement, password reset and confirmed compromise.
+- Store only hashes of opaque session tokens server-side. Never put session tokens in URLs, localStorage, IndexedDB, logs or analytics.
+- Require reauthentication for sensitive account/security changes.
+- Enforce owner-controlled owner-role assignment. Managers may create staff accounts as approved, but cannot grant or transfer ownership.
+- The API independently checks every permission on every request; UI permission checks are presentation only.
+
+Security review gates: session lifetime, inactivity timeout, concurrent-session limits, password reset proofing, MFA requirement, recovery contact verification and emergency account recovery need explicit owner/security review before implementation. Do not assume a specific lifetime or recovery channel.
+
+## 3. Authorization and business isolation
+
+- Default deny. Every protected endpoint maps to explicit permission keys.
+- Derive active business and user from the authenticated server-side session, never from a request body or query parameter.
+- Scope database access by authenticated business_id and operational records by authorized shop_location_id.
+- Use composite foreign keys and unique constraints for tenant-owned relationships so one business cannot reference another business's records.
+- Apply tenant scope in repository/query patterns and verify with negative integration tests. A guessed UUID must not disclose whether another business's record exists.
+- Background jobs and provider callbacks resolve business scope using trusted server-side mappings, not untrusted client-supplied IDs.
+- Follow document 07 for owner, manager and cashier capabilities.
+- Separate permission to perform an action from permission to approve or reverse it.
+- Where practical, require a different approver from the requester for sensitive adjustments; exact exceptions and thresholds remain owner decisions.
+
+## 4. Device enrollment and trust model
+
+Proposed lifecycle: pending_enrollment → active → suspended → revoked.
+
+- Each POS browser installation receives a server-issued device record after an authorized enrollment flow.
+- Device identity is an identifier, not proof of trust. Requests still require a valid user session and permission.
+- Device records are business- and location-scoped and carry status, creation time, last-seen time, app/schema compatibility and revocation metadata.
+- A device cannot self-enroll into another business or elevate its permissions.
+- Revoked/suspended devices cannot submit new offline operations for acceptance. Queued data may be retained locally for controlled recovery where feasible, but is not automatically trusted.
+- Device lifecycle actions are audited. The server supports an owner-controlled view of active devices and a revoke action.
+- Do not store long-lived provider secrets, reusable passwords or privileged API keys in the browser.
+- Browser device identifiers can be copied or cleared and are not equivalent to hardware-backed attestation. The PWA must not claim otherwise.
+
+Owner decisions required: enrollment method, whether manager enrollment is permitted, maximum active devices, device naming, replacement approval and whether re-enrollment requires owner confirmation. Owner-only enrollment is the conservative proposed default until explicitly approved.
+
+## 5. Offline PWA data and queue protection
+
+### Data minimization
+- Cache only the minimum catalog, prices, unit conversions and operational configuration needed for offline POS.
+- Do not cache financial reports, audit history, user administration data, provider credentials or unnecessary customer personal information.
+- Avoid retaining customer identity/contact details in queued sale payloads unless operationally necessary and specifically approved.
+- Separate static PWA assets from authenticated business data caches.
+
+### Local queue behavior
+- IndexedDB holds durable queued operation records with stable operation UUID, device ID, schema version, creation time, canonical payload hash, sync state and last sync result.
+- The server recomputes canonical hashes; it never trusts a client-provided hash as proof of integrity.
+- Queue states: queued, syncing, accepted, review_required, rejected, retryable_failure and expired_pending_review.
+- Do not silently delete expired, rejected or conflicted transactions. Present them for controlled resolution and preserve server-side records of received attempts.
+- A network timeout is an unknown outcome, not a failure. Retry with the same operation identity and payload.
+- Same identity and same canonical payload returns the original result. Same identity with changed content is a conflict.
+- The UI distinguishes locally queued, server received, accepted, rejected and review-required. A local receipt reference is provisional until server acceptance.
+- Offline M-Pesa remains pending until provider verification. A screenshot, SMS typed by a cashier or local UI state is not provider confirmation.
+- Offline sales cannot bypass negative-stock prohibition, approved discount rules or the explicit offline acceptance policy.
+
+### Browser compromise and local data
+IndexedDB and browser caches are accessible to the local browser profile and may be exposed if the device/account is compromised. Browser-side encryption with a key stored in the same browser does not by itself protect against an attacker controlling that browser. Do not promise secure erasure from SSD/browser backups. Device loss and local queue recovery require an approved operational policy.
+
+## 6. Synchronization and conflict handling
+
+1. Authenticate user and validate active device and business scope.
+2. Validate operation schema version and size limits.
+3. Recompute canonical payload hash.
+4. Check idempotency identity and return an existing durable outcome if already processed.
+5. Validate current permissions, shift status, product state, stock, price and server-side business rules.
+6. Persist accepted, rejected or review-required outcome durably and atomically with any business effects.
+7. Return one result per operation, including stable reason code and server resource identifier where applicable.
+8. Keep retryable infrastructure failures distinct from permanent business rejection.
+
+Conflict reason codes should include:
+- DEVICE_REVOKED
+- USER_ACCESS_REVOKED
+- SHIFT_NOT_OPEN
+- PRODUCT_INACTIVE
+- PRICE_CHANGED
+- INSUFFICIENT_STOCK
+- IDEMPOTENCY_KEY_REUSED
+- SCHEMA_VERSION_UNSUPPORTED
+- OPERATION_EXPIRED_REVIEW
+- BUSINESS_RULE_VIOLATION
+
+The 24-hour queue target is not an unconditional acceptance guarantee. Exact expiry behavior, allowed offline transaction types, price-change resolution, stock conflict handling and manager override authority remain explicit owner review gates.
+
+## 7. Application, API and infrastructure safeguards
+
+- Require HTTPS in deployed environments; redirect or reject insecure requests.
+- Apply secure response headers, a restrictive Content Security Policy, clickjacking protection, MIME sniffing protection and appropriate referrer policy.
+- Validate and normalize inputs; use parameterized database access and output encoding. Avoid unsafe dynamic SQL and unsafe HTML rendering.
+- Enforce request body, batch size, pagination and upload limits.
+- Rate-limit authentication, sensitive commands, report exports and provider-facing endpoints.
+- Validate file type/size and scan uploaded content before serving; store uploads outside executable web roots.
+- Keep secrets in a managed secret store or deployment secret mechanism. Do not commit secrets or place them in frontend environment variables.
+- Separate development, test and production credentials and data.
+- Use least-privilege database accounts and worker identities. Application runtime should not have schema-owner privileges.
+- Apply dependency updates and vulnerability scanning; pin and review dependencies.
+- Restrict administrative access to infrastructure and production data; record privileged operations.
+- Do not expose detailed exceptions, SQL statements, tokens, personal data or provider secrets to clients.
+
+## 8. Audit, logs and monitoring
+
+Audit high-impact events including login/security events and session revocation; user creation, deactivation and role changes; device enrollment/suspension/revocation; product price and business setting changes; stock receipt, adjustment and stocktake variance resolution; sale void/reversal, refund approval and payment reconciliation; receipt allocation and tax submission status; cash movements, shift close and discrepancy review; report exports and privileged data access.
+
+Audit records should capture actor, business, action, target, timestamp, correlation ID, outcome and a minimized before/after summary where appropriate. Never record passwords, session tokens, full payment credentials or provider secrets. Protect audit records from ordinary application-user modification; use append-only application behavior and restricted database privileges. Tamper-evidence and retention mechanisms require further design.
+
+Use structured logs and correlation IDs. Monitor repeated authentication failures, unusual permission denials, device revocations, provider callback failures, repeated sync conflicts, backup failures and restore-test failures.
+
+## 9. Backups, recovery and incident response
+
+Existing baseline targets:
+- Daily encrypted database backups.
+- 30-day retention target.
+- Monthly restore test.
+- RPO target 24 hours.
+- RTO target 4 hours.
+
+Controls:
+- Encrypt backups in transit and at rest; keep keys separate from backup data.
+- Restrict backup read/delete permissions and audit access.
+- Include database, required configuration and documented recovery dependencies; never include plaintext secrets in backup exports.
+- Monitor backup completion and test restoration into an isolated environment.
+- Record restore duration, recovered timestamp, integrity checks and unresolved gaps.
+- Define incident roles, escalation contacts, evidence preservation, containment, recovery and post-incident review before production.
+
+Targets are not achieved until restore tests demonstrate them. Retention duration, backup location/region, key custody, incident notification criteria and recovery priorities require privacy/legal/owner review.
+
+## 10. Privacy engineering requirements
+
+- Define the purpose and lawful basis for each category of personal data before production collection.
+- Collect only data needed for sales, staff access, supplier operations, receipts and legally required records.
+- Document data categories, access roles, processors/providers, retention purpose and deletion/archival behavior.
+- Do not use production personal data in development or test environments unless appropriately minimized and protected.
+- Restrict exports and audit them; provide access only to roles with a legitimate operational need.
+- Provide a process for handling access/correction/deletion requests where applicable, while preserving records that must legally or operationally remain.
+- Review cross-border hosting, provider processing, data-subject notices and breach response against applicable Kenyan requirements before launch.
+
+This document does not determine legal basis, statutory retention periods, data residency or notification deadlines. Those require qualified Kenya-specific privacy/legal review.
+
+## 11. Security and offline acceptance tests
+
+- A user from business A cannot read, update, export or reference business B records by changing IDs or request fields.
+- Cashier cannot access owner-only settings, staff role assignment, refund approval or business-wide reports unless explicitly granted.
+- Manager cannot grant owner role or change ownership.
+- Revoked sessions fail according to the approved revocation model.
+- CSRF protections reject unauthorized cross-site state-changing requests.
+- Tokens and secrets are absent from browser storage, URLs, logs and error responses.
+- Suspended/revoked device sync is rejected with a stable reason code.
+- Same offline operation replay returns the original result; modified payload under same identity conflicts.
+- Stale price, insufficient stock, closed shift and unsupported schema version produce visible review/rejection outcomes.
+- Offline M-Pesa never transitions to confirmed without verified provider evidence.
+- Queue items are not silently discarded after expiry or network failure.
+- Concurrent sync and sale attempts cannot oversell stock or allocate duplicate official receipt numbers.
+- Audit records exist for defined high-impact actions and cannot be edited through ordinary application permissions.
+- Backup restore tests meet measured RPO/RTO targets and verify restored data integrity.
+- Logs and exports do not disclose unnecessary personal data or secrets.
+
+## 12. Explicit owner/security review gates
+
+These are not approved merely by inclusion in this draft:
+
+1. **Device trust:** enrollment authority, device limits, owner confirmation, device replacement and revocation/recovery workflow.
+2. **Offline risk:** exact 24-hour expiry behavior, which transactions may be accepted offline, stale-price handling, stock conflict resolution and lost-device queue handling.
+3. **Identity:** MFA requirement, session duration, inactivity timeout, concurrent sessions, password recovery and emergency account recovery.
+4. **Privacy:** personal-data inventory, lawful basis, privacy notice, retention periods, deletion/archival process, hosting region and provider data processing.
+5. **Audit:** retention, tamper-evidence, privileged access and export oversight.
+6. **Incident response:** severity thresholds, responsible contacts, evidence handling and notification process.
+7. **Backup operations:** storage region, encryption key custody, retention, restore authority and tested recovery procedures.
+
+**No implementation authorization:** This review draft does not authorize code changes, production configuration, database migrations, live device enrollment or production deployment. Those remain subject to completion of technical design, explicit owner review of sensitive gates and separate implementation authorization.
