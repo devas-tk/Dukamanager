@@ -53,6 +53,7 @@ Dukamanager is a general-retail shop management system for Kenya, designed for w
 11. [Architecture decisions and sign-off](docs/11-architecture-decisions-and-signoff.md)
 12. [Architecture review decision log](docs/12-architecture-review-decision-log.md)
 13. [Detailed PostgreSQL physical schema — draft](docs/13-detailed-postgresql-physical-schema.md)
+14. [Calculation and rounding specification — draft](docs/14-calculation-and-rounding-specification.md)
 
 ## Project status
-The owner formally approved the architecture baseline on 11 December 2026 and authorized progression to detailed technical design. The detailed PostgreSQL physical schema draft is now recorded in document 13. Exact calculation/rounding rules, API payload contracts, security/privacy review, offline recovery design and technical acceptance tests remain to be completed. Application implementation and production database migrations remain gated on completion and separate owner authorization of the implementation-ready technical design. Daraja, KRA/eTIMS and other external validations remain production-release gates.
+The owner formally approved the architecture baseline on 11 December 2026 and authorized progression to detailed technical design. The detailed PostgreSQL physical schema draft is recorded in document 13, and the calculation/rounding draft is recorded in document 14. Exact API payload contracts, security/privacy review, offline recovery design and technical acceptance tests remain to be completed. Application implementation and production database migrations remain gated on completion and separate owner authorization of the implementation-ready technical design. Daraja, KRA/eTIMS and other external validations remain production-release gates.
