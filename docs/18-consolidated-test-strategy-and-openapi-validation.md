@@ -256,7 +256,7 @@ Tests affected by an unresolved decision remain blocked or provisional until the
 
 Milestone 2.6 establishes the consolidated test strategy, traceability catalogue, critical scenario inventory, CI gates and OpenAPI validation plan. It does not claim that the API exists, an OpenAPI file has been generated, tests have run, or external integrations have been validated.
 
-**Next design milestone:** complete the remaining owner decisions and cross-document consistency review, prioritizing batch depletion, pricing/promotion edge cases, offline-risk policy, identity security, privacy/hosting and external tax/payment validation. The staged financial model is approved; Phase 1 operational financial activity tests remain required, while Phase 2 accounting tests are deferred.
+**Next design milestone:** complete the remaining owner decisions and cross-document consistency review, prioritizing pricing/promotion edge cases, offline-risk policy, identity security, privacy/hosting and external tax/payment validation. The staged financial model is approved; Phase 1 operational financial activity tests remain required, while Phase 2 accounting tests are deferred. Expired-stock disposition mechanics and tests must follow DEC-015.
 
 **No implementation authorization:** this document does not authorize application code, production database migrations, live provider calls or deployment. Those require completed design review and separate explicit owner authorization.
 
@@ -270,5 +270,10 @@ Milestone 2.6 establishes the consolidated test strategy, traceability catalogue
 - Depleted or closed batches do not generate misleading available-stock warnings.
 - Warnings do not alter prices, stock quantities, valuation, FEFO allocation or sale eligibility.
 - Sale completion still rejects expired batches even if an alert was not generated or delivered.
-- Expired-stock disposition cannot be performed until the separate owner policy is approved and implemented.
+- Expired batches remain visible and quarantined pending manager inspection.
+- Supplier-return records reference the original receipt and batch, preserving original purchase history.
+- Write-offs require an authorized approver and reason; inventory quantities/value and Phase 1 operational loss records reconcile atomically.
+- Partial disposition leaves remaining quantity visible and non-saleable.
+- Replayed or concurrent disposition requests cannot duplicate stock or financial effects.
+- No disposition path silently deletes stock or automatically writes it off.
 
