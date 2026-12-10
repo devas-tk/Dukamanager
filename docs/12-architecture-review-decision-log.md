@@ -1,0 +1,54 @@
+# 12 — Architecture Review Decision Log
+
+**Project:** Dukamanager  
+**Review date:** 11 December 2026  
+**Status:** Owner decisions recorded; consolidated final sign-off pending.
+
+This log records the owner's approvals during the architecture review. It supplements, and does not replace, the requirements, database, API, role and architecture specifications.
+
+## Approved decisions
+
+| # | Area | Approved decision |
+|---:|---|---|
+| 1 | Manager permissions | Managers may create cashier/staff accounts, approve refunds, approve stock adjustments and view business-wide financial reports. Owner-role assignment remains owner-controlled. |
+| 2 | Landed costs | Eligible freight, delivery and handling costs are included in inventory cost and allocated proportionally by accepted receipt line purchase value. |
+| 3 | Discounts and voids | Cashier discounts are subject to owner-configured limits; managers approve exceptions. Completed sales cannot be edited/deleted. Pre-completion voids require a reason. Refunds reference the original sale. |
+| 4 | Tax and eTIMS | Configurable tax rates and tax-inclusive/exclusive pricing; item-level tax snapshots; exempt/zero-rated treatment where applicable. eTIMS planned subject to KRA applicability and approved route. |
+| 5 | Payments | Cash and M-Pesa supported; Daraja is the integration direction. Provider verification, reconciliation, idempotency and explicit payment states are required. |
+| 6 | Offline POS | Durable IndexedDB queue, automatic synchronization, stable IDs, duplicate protection, conflict review and provisional offline references. Offline electronic payments remain pending until verified. |
+| 7 | Security and recovery | HTTPS, protected sessions, API-enforced permissions, audit logs, daily encrypted backups, 30-day retention, monthly restore tests, RPO 24-hour and RTO 4-hour targets. |
+| 8 | Batch/expiry | Optional batch numbers and expiry dates supported for applicable products. |
+| 9 | Units | Configurable units and conversion factors; each product has a base inventory unit. |
+| 10 | Refund methods | Cash refunds and supported M-Pesa refund/reversal flows; all linked to original sale/payment. Provider refunds remain pending until verified. |
+| 11 | Customer/supplier records | Customer profiles optional; supplier records and purchase history supported; no customer credit; collect only necessary personal data. |
+| 12 | Retention | Preserve posted financial and stock history; use linked reversals; archive inactive customer/supplier records; legal retention/privacy rules govern retention; authorized exports supported. |
+| 13 | Tax price display | Tax-inclusive/exclusive pricing configurable; preserve item-level tax calculations and show final customer amount clearly. |
+| 14 | Order discount allocation | Allocate order-level discount proportionally by each line's pre-discount value and preserve original/allocated values. |
+| 15 | Low stock | Configurable minimum stock thresholds, alerts and informational reorder suggestions; no automatic purchase orders. |
+| 16 | Stocktaking | Physical counts compared with system balances; discrepancies require reasons and authorized approval; full audit history retained. |
+| 17 | Purchasing | Purchase orders and direct purchases supported; stock added only on accepted goods receipt; partial deliveries; ordered/received/accepted/rejected quantities; supplier invoices and settlements tracked separately. |
+| 18 | Financial reports | Daily/weekly/monthly sales, gross/operating profit, COGS, inventory valuation, cash flow/payment summaries, expenses, supplier purchases, refunds/discounts, shift reconciliation, low-stock and stock-movement reports. |
+
+## Sensitive matters and validation boundaries
+
+Owner approval of an architecture direction does not replace specialist or external validation. The following remain open gates before production:
+- Confirm the business's applicable tax obligations, eTIMS requirement, receipt content and approved KRA integration route.
+- Validate Daraja merchant onboarding, supported payment/refund flows, callback authentication and reconciliation.
+- Validate privacy notice, data-protection obligations, hosting location, retention schedule and access controls.
+- Validate backup/restore targets and offline recovery procedures through tests.
+- Finalize monetary rounding and allocation edge cases with accounting/tax review where appropriate.
+
+## Remaining technical design work
+
+The following are engineering details to resolve before migrations and implementation:
+- Physical schema, exact columns, keys, indexes, delete behavior and constraints.
+- Batch-level inventory/costing behavior.
+- Unit conversion versioning and historical snapshots.
+- Landed-cost allocation rounding and remainder handling.
+- Discount and tax calculation/rounding order.
+- Exact API request/response schemas and state-transition contracts.
+- Idempotency scope, concurrency strategy and acceptance tests.
+
+## Sign-off status
+
+The owner has approved the listed operating decisions in the review conversation. This is not yet the final consolidated approval of the complete architecture package. Implementation and production database migrations remain gated on the owner's explicit final sign-off after the remaining technical and external validation items have been presented.
