@@ -70,7 +70,7 @@ No automatic price change is triggered merely because supplier cost changes. The
 
 Promotions are separate from normal price history. A promotion may define a temporary fixed or percentage discount, eligible products, location scope, start/end instants, status, and authorized creator.
 
-Promotion rules must not overwrite the normal selling price. The completed sale stores the normal price version, applied promotion identity/version where applicable, actual unit price charged, and discount allocation.
+Promotion rules must not overwrite the normal selling price. The completed sale stores the normal price version, normal unit price, applied promotion identity/version where applicable, actual applied unit price after promotion, and discount allocation. Promotion discount is an audit component of the overall discount total and must not be deducted twice.
 
 The following remain explicit design gates before promotion implementation:
 - whether promotions can be combined with line or order discounts;
@@ -121,8 +121,8 @@ At sale completion, each sale line must preserve at minimum:
 - normal selling-price version ID and version number;
 - normal unit price snapshot;
 - applied promotion ID/version and promotion discount snapshot, if any;
-- actual unit price charged;
-- line discount and allocated order discount;
+- actual applied unit price charged after promotion and before line/order discounts;
+- promotion discount amount (also included within the overall discount total, not subtracted a second time), line discount and allocated order discount;
 - tax code, rate, treatment, tax amount and tax calculation version;
 - product/location moving-average cost snapshot and costing calculation version;
 - base-unit quantity and COGS amount;
