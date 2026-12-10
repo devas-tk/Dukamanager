@@ -40,7 +40,7 @@ Use explicit precision and scale in EF Core mappings. Do not use floating-point 
 - `product_batches`: optional batch/lot identifier, expiry date and product/location association where batch tracking is enabled.
 - `product_images`: image metadata and storage reference.
 - `inventory_balances`: total quantity, inventory value and moving weighted-average cost per product/location.
-- `inventory_batch_balances`: quantity-only batch traceability balances; no independent batch valuation.
+- `inventory_batch_balances`: quantity-only batch traceability balances; no independent batch valuation. Batch and explicitly unbatched quantities reconcile to the total product/location quantity.
 - `inventory_movements`: append-only receipt, sale, return, adjustment and reversal entries.
 - `inventory_adjustments`: reason, counted quantity/difference, approval and audit references.
 - `stocktakes`, `stocktake_items`: count sessions, counted quantities, variances and approval status.
