@@ -34,9 +34,9 @@ Option A is not to be represented as a full double-entry accounting system or as
 ### 3.1 Source-of-truth records
 
 The operational modules remain authoritative for their own events:
-- Sales and sale lines: sale price, quantity, discount/tax snapshots, sale state and official/provisional receipt references.
+- Sales and sale lines: normal price-version ID, normal and actual charged price snapshots, promotion/discount/tax snapshots, quantity, product/location cost snapshot and calculation versions, sale state and official/provisional receipt references.
 - Sale payments: tender type, amount, currency, provider reference, confirmation/settlement state and timestamps.
-- Supplier purchase orders and goods receipts: ordered, delivered, accepted/rejected quantities, accepted cost and landed-cost allocations.
+- Supplier purchase orders and goods receipts: ordered, delivered, accepted/rejected quantities, immutable supplier unit-price history, accepted cost, currency and landed-cost allocations.
 - Supplier invoices and supplier payments: supplier liability documents and settlement events, kept distinct from goods receipt and inventory receipt.
 - Expenses: category, amount, occurrence date, payee/reference, payment state, approval and settlement details.
 - Returns/refunds: original sale/payment links, accepted quantities, disposition, refund request and confirmed refund state.
@@ -105,6 +105,8 @@ These are design requirements for the first implementation, not optional cleanup
 3. Preserve the original source event, amount, currency, effective date, tax/cost/discount snapshots and reversal chain.
 4. Store source type, source ID, source line ID and correlation ID in a consistent shape.
 5. Keep business and shop-location dimensions explicit and tenant-safe.
+6. Preserve immutable effective-dated normal price versions and the exact price/promotion version used by each completed sale.
+7. Preserve accepted supplier receipt cost components and product/location moving-average calculation versions; later price/cost changes must not rewrite history.
 6. Keep payment provider references and settlement events distinct from sale IDs.
 7. Maintain a versioned event/posting contract so future journal mapping rules can be introduced without rewriting source history.
 8. Do not put account-code assumptions or debit/credit pseudo-fields into Phase 1 records.
