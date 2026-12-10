@@ -6,7 +6,8 @@ Dukamanager is a general-retail shop management system for Kenya, designed for w
 - Business type: general retail; launch footprint: one shop.
 - Users: owner, manager and staff; managers may create staff accounts, approve refunds and stock adjustments, and view business-wide financial reports.
 - Platform: responsive web/mobile application.
-- Inventory costing: moving weighted-average cost, including eligible landed costs allocated proportionally on accepted receipts.
+- Inventory costing: one moving weighted-average pool per product/shop location; batch quantities and expiry remain separate traceability dimensions.
+- Pricing: immutable, effective-dated normal selling-price versions with scheduled changes; temporary promotions remain separate. Accepted supplier receipt costs and completed-sale price/discount/tax/cost snapshots are preserved.
 - Customer credit sales: not supported.
 - Inventory: no negative stock; optional batch/expiry tracking; configurable units with a base inventory unit and conversion factors; stocktakes and reasoned/approved adjustments.
 - POS: supports offline operation with a 24-hour synchronization queue target; conflicts require review.
@@ -30,7 +31,8 @@ Dukamanager is a general-retail shop management system for Kenya, designed for w
 - External integrations: provider adapters; credentials remain server-side.
 
 ## Core financial and inventory rules
-- Moving weighted-average cost is recalculated on accepted receipts.
+- Moving weighted-average cost is recalculated on accepted receipts in the product/location pool.
+- Selling-price changes do not change inventory valuation; price versions are effective-dated and historical sale snapshots are immutable.
 - Eligible landed costs are included in accepted inventory valuation.
 - Historical sale cost, price, discount and tax snapshots are immutable.
 - Completed sales require full confirmed payment.
@@ -62,6 +64,7 @@ Dukamanager is a general-retail shop management system for Kenya, designed for w
 19. [Consolidated owner decision register](docs/19-consolidated-owner-decision-register.md)
 20. [Future double-entry financial ledger target architecture — Phase 2](docs/20-double-entry-financial-ledger-architecture.md)
 21. [Staged operational financial records and double-entry migration architecture](docs/21-staged-financial-records-and-double-entry-migration-architecture.md)
+22. [Product pricing and cost history specification](docs/22-pricing-and-cost-history-specification.md)
 
 ## Project status
-The owner formally approved the architecture baseline on 11 December 2026 and authorized progression to detailed technical design. The owner selected a staged financial model: source-linked operational records for Phase 1, with a future migration path to double-entry accounting in Phase 2. The Phase 1 design is documented in document 21; document 20 describes the deferred Phase 2 target and requires separate authorization and qualified accountant review. The detailed PostgreSQL physical schema draft is recorded in document 13, and the calculation/rounding draft is recorded in document 14. Exact API contracts and state transitions are now drafted in document 15. Security/privacy review, offline recovery design, transaction/concurrency acceptance tests and OpenAPI consolidation remain to be completed. Application implementation and production database migrations remain gated on completion and separate owner authorization of the implementation-ready technical design. Daraja, KRA/eTIMS and other external validations remain production-release gates.
+The owner formally approved the architecture baseline on 11 December 2026 and authorized progression to detailed technical design. The owner selected a staged financial model: source-linked operational records for Phase 1, with a future migration path to double-entry accounting in Phase 2. The Phase 1 design is documented in document 21; document 20 describes the deferred Phase 2 target and requires separate authorization and qualified accountant review. The detailed PostgreSQL physical schema draft is recorded in document 13, the calculation/rounding draft in document 14, exact API contracts in document 15, and the approved pricing/cost-history design in document 22. The owner approved product/location moving-average costing with batch traceability (DEC-002) and effective-dated selling-price history with immutable transaction snapshots (DEC-013). Exact API contracts and state transitions are now drafted in document 15. Security/privacy review, offline recovery design, transaction/concurrency acceptance tests and OpenAPI consolidation remain to be completed. Application implementation and production database migrations remain gated on completion and separate owner authorization of the implementation-ready technical design. Daraja, KRA/eTIMS and other external validations remain production-release gates.
