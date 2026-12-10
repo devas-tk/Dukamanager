@@ -49,19 +49,20 @@ Security review gates: session lifetime, inactivity timeout, concurrent-session 
 
 ## 4. Device enrollment and trust model
 
+**Owner-approved launch control (DEC-016):** Only the business owner may enroll, replace, suspend or revoke a POS device. Managers and cashiers cannot perform these device-lifecycle actions or restore a revoked device. Every action must record the acting owner, device, business/location scope, timestamp, reason where applicable and outcome in the audit history.
+
 Proposed lifecycle: pending_enrollment → active → suspended → revoked.
 
-- Each POS browser installation receives a server-issued device record after an authorized enrollment flow.
+- Each POS browser installation receives a server-issued device record after an owner-authorized enrollment flow.
 - Device identity is an identifier, not proof of trust. Requests still require a valid user session and permission.
 - Device records are business- and location-scoped and carry status, creation time, last-seen time, app/schema compatibility and revocation metadata.
 - A device cannot self-enroll into another business or elevate its permissions.
-- Revoked/suspended devices cannot submit new offline operations for acceptance. Queued data may be retained locally for controlled recovery where feasible, but is not automatically trusted.
-- Device lifecycle actions are audited. The server supports an owner-controlled view of active devices and a revoke action.
+- Revoked/suspended devices cannot submit new offline operations for acceptance. Queued data may be retained locally for controlled recovery where feasible, but is not automatically trusted or accepted.
+- Device lifecycle actions are audited. The owner has an authorized view of active devices and can enroll, replace, suspend or revoke them.
 - Do not store long-lived provider secrets, reusable passwords or privileged API keys in the browser.
 - Browser device identifiers can be copied or cleared and are not equivalent to hardware-backed attestation. The PWA must not claim otherwise.
 
-Owner decisions required: enrollment method, whether manager enrollment is permitted, maximum active devices, device naming, replacement approval and whether re-enrollment requires owner confirmation. Owner-only enrollment is the conservative proposed default until explicitly approved.
-
+**Still open:** enrollment proofing details, device naming, maximum active-device count, device replacement handling for old queued records, re-enrollment after revocation, and exact queue export/recovery process. Owner-only control is approved; these implementation details are not implied to be approved.
 ## 5. Offline PWA data and queue protection
 
 ### Data minimization
