@@ -59,9 +59,9 @@ The following decisions remain approved:
 
 **Owner-approved batch-selection policy — Hybrid FEFO:** The system automatically allocates sale quantities from the earliest-expiring eligible batch first (FEFO). If that batch cannot satisfy the full quantity, continue to the next eligible batch until the requested quantity is fulfilled or eligible stock is exhausted. Authorized staff may override the proposed allocation only by recording a reason and the selected batch allocation. Expired, damaged or quarantined stock is ineligible for sale. For products without expiry dates, use oldest-received-first as the default fallback. Batch selection controls physical stock traceability only; sale COGS continues to use the shared product/location moving-average cost snapshot.
 
-**Still open:** Whether tracked and explicitly unbatched quantities may coexist under all workflows, detailed expiry-disposition handling (including write-off/return workflows), and offline batch-selection behavior. The offline policy must not silently bypass FEFO, eligibility or override authorization.
+**Still open:** Detailed offline batch-selection and offline expiry-disposition behavior. Tracked and explicitly unbatched quantities must reconcile under all workflows. The offline policy must not silently bypass FEFO, eligibility or override authorization.
 
-**Dependent work:** Update the physical schema, calculation rules, API contracts and concurrency tests. See documents 13, 14, 15, 17 and 22.
+**Dependent work:** Maintain the physical schema, calculation rules, API contracts and concurrency tests. The online expired-stock disposition workflow is defined by DEC-015 in documents 13, 15 and 17; offline behavior remains open. See documents 13, 14, 15, 17 and 22.
 
 ### DEC-003 — Offline POS risk policy
 
