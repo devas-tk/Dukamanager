@@ -6,7 +6,7 @@ Dukamanager is a general-retail shop management system for Kenya, designed for w
 - Business type: general retail; launch footprint: one shop.
 - Users: owner, manager and staff; managers may create staff accounts, approve refunds and stock adjustments, and view business-wide financial reports.
 - Platform: responsive web/mobile application.
-- Inventory costing: one moving weighted-average pool per product/shop location; batch quantities and expiry remain separate traceability dimensions.
+- Inventory costing: one moving weighted-average pool per product/shop location; batch quantities and expiry remain separate traceability dimensions. Physical sale allocation uses Hybrid FEFO, with reasoned authorized overrides and oldest-received-first fallback for products without expiry dates.
 - Pricing: immutable, effective-dated normal selling-price versions with scheduled changes; temporary promotions remain separate. Accepted supplier receipt costs and completed-sale price/discount/tax/cost snapshots are preserved.
 - Customer credit sales: not supported.
 - Inventory: no negative stock; optional batch/expiry tracking; configurable units with a base inventory unit and conversion factors; stocktakes and reasoned/approved adjustments.
