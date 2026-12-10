@@ -54,4 +54,4 @@ Dukamanager is a general-retail shop management system for Kenya, designed for w
 12. [Architecture review decision log](docs/12-architecture-review-decision-log.md)
 
 ## Project status
-The architecture package has been reviewed with the owner and the approved operating decisions are recorded. Final consolidated owner sign-off remains pending. Physical schema design, exact API payload contracts, technical tests and external provider/KRA validation remain outstanding before implementation or production release.
+The owner formally approved the architecture baseline on 11 December 2026 and authorized progression to detailed technical design. Application implementation and production database migrations remain gated on completion and separate owner authorization of the implementation-ready technical design. Physical schema, exact API contracts, rounding rules, security/privacy review, offline recovery design and technical acceptance tests remain to be completed. Daraja, KRA/eTIMS and other external validations remain production-release gates.
