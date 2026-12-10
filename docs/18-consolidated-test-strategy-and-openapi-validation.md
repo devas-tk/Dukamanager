@@ -125,6 +125,8 @@ Every requirement in the approved specifications must map to one or more trace I
 - Partial and concurrent disposition actions cannot exceed the remaining batch quantity; residual stock remains quarantined and non-saleable.
 - Duplicate idempotent requests do not duplicate movement, value reduction, loss record, audit event or outbox event.
 - Supplier credit is not inferred from supplier acceptance; any credit/settlement is recorded separately.
+- Managers can inspect expired batches only with the inspection permission; supplier-return proposal/dispatch is separately permission-checked; write-off approval is owner-only by default and is never inherited from generic stock-adjustment approval.
+- A supplier acceptance quantity greater than zero and no greater than the proposal is persisted; only that accepted quantity may be dispatched, and any unaccepted remainder stays quarantined.
 - Accepted resaleable returns use the original cost snapshot.
 - Refund approvals follow role/limit rules and provider confirmation where required.
 - Expected shift cash is calculated from persisted movements, not client totals.
