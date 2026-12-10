@@ -81,7 +81,7 @@
 - Historical purchase/sale lines copy conversion factor, unit and conversion version; later conversion edits never rewrite history.
 
 ### `product_batches`
-- `id UUID PK`; `business_id UUID NOT NULL`; `shop_location_id UUID NOT NULL`; `product_id UUID NOT NULL`; `batch_code VARCHAR(100) NOT NULL`; `expiry_date DATE NULL`; `received_at TIMESTAMPTZ NOT NULL`; `status TEXT CHECK IN ('active','quarantined','expired','depleted','closed')`; timestamps.
+- `id UUID PK`; `business_id UUID NOT NULL`; `shop_location_id UUID NOT NULL`; `product_id UUID NOT NULL`; `batch_code VARCHAR(100) NOT NULL`; `expiry_date DATE NULL`; `received_at TIMESTAMPTZ NOT NULL`; `status TEXT CHECK IN ('active','quarantined','damaged','expired','depleted','closed')`; timestamps.
 - Composite FKs to location and product; unique `(business_id,shop_location_id,product_id,batch_code)`.
 - Index: `(business_id,shop_location_id,product_id,expiry_date)` where expiry is not null. FEFO lookup orders eligible saleable batches by `expiry_date ASC`, then `received_at ASC`, then stable `id ASC` as a deterministic tie-breaker. Products without expiry dates use `received_at ASC`, then `id ASC`, as the oldest-received-first fallback.
 - Sale allocation excludes batches whose status is not `active` and independently rejects `expiry_date < business-local sale date`. Quarantined, expired, depleted and closed batches are not sale-eligible. Damaged stock must be placed in a non-saleable disposition/status before allocation; quantity alone does not establish sale eligibility.
