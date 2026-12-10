@@ -1,0 +1,213 @@
+# 17 — Transaction Integrity and Concurrency Specification (Design Draft)
+
+**Status:** Milestone 2.5 engineering design draft. This document defines proposed consistency, locking, retry and recovery rules across documents 10, 13, 14 and 15. It is not an implementation migration, a selected accounting-ledger design or authorization to deploy production changes.
+
+## 1. Consistency principles
+
+1. PostgreSQL is the authoritative source for posted business state.
+2. A business operation either commits all required database effects or commits none.
+3. Every stock change has a source document and an append-only inventory movement.
+4. Posted sales, payments, receipts, refunds, stock movements and audit history are not silently edited or deleted.
+5. A retry must not create a second business effect.
+6. Concurrent commands must not oversell stock, over-return a sale line, double-allocate a receipt number or inconsistently close a shift.
+7. External calls are not part of a database transaction. Persist intent first, call the provider outside the transaction, then persist verified results.
+8. Browser state, client timestamps, totals, stock and payment claims are never authoritative.
+
+## 2. Transaction boundary catalogue
+
+| Command | Atomic database effects |
+|---|---|
+| Complete cash sale | Sale state, sale-line snapshots, confirmed cash tender, stock balance changes, inventory movements, official receipt allocation, idempotency outcome, audit record and outbox events. |
+| Initiate M-Pesa | Payment attempt and provider-request intent, idempotency outcome and durable worker/outbox record. Sale remains pending; initiation alone does not complete sale or decrement stock. |
+| Confirm M-Pesa | Verified provider event, payment confirmation, sale completion effects when fully funded, stock movements and receipt allocation as applicable, idempotency outcome and outbox event. |
+| Accept goods receipt | Receipt state, accepted quantities, landed-cost allocations, weighted-average balance updates, inventory movements, idempotency outcome, audit record and outbox events. |
+| Post inventory adjustment | Approval state, balance update, inventory movement, idempotency outcome and audit record. |
+| Approve return / restock | Return approval, accepted disposition, stock restoration at original cost snapshot, inventory movement and audit record. |
+| Process refund | Refund instruction/status linked to original payment; external confirmation is recorded separately. Financial posting details depend on the unresolved ledger decision. |
+| Close cashier shift | Closing state, expected-cash snapshot, counted cash, variance and audit record. |
+| Offline sync operation | Durable operation identity/hash and outcome in the same transaction as any accepted business effect. |
+
+This table defines logical atomicity. Exact financial posting rows depend on the financial-ledger design, which remains an explicit owner-review decision.
+
+## 3. PostgreSQL transaction and isolation strategy
+
+### Baseline
+- Use explicit EF Core database transactions for multi-record commands.
+- Use PostgreSQL constraints as the final invariant enforcement layer; application validation alone is insufficient.
+- Proposed default: READ COMMITTED with explicit row locks and constraints for known aggregates. Use stronger isolation only where a documented invariant cannot be safely enforced with locks and constraints.
+- Treat serialization failures, deadlocks and transient connection loss as retryable only when the command is idempotent and the outcome is known or can be safely recovered.
+- Keep transactions short. Do not make HTTP calls to Daraja, KRA, email or other external services while holding database locks.
+- Use UTC timestamps and database-authoritative posting times; client timestamps are informational only.
+- Every transaction must be scoped to the authenticated business and location and must re-check permissions at command execution.
+
+### Locking pattern
+- Lock affected rows with SELECT FOR UPDATE before computing and applying stock, returnable quantity, shift or receipt-sequence changes.
+- For a new inventory balance row, use a unique scoped key plus an insert-on-conflict/re-read pattern so concurrent first-time receipts cannot create duplicate balances.
+- Where one command touches multiple products/batches, acquire locks in deterministic order: business, location, product UUID, batch UUID.
+- After acquiring locks, re-read authoritative values and validate the command again.
+- Use row-version/ETag checks for mutable master data. A stale version returns a conflict; never overwrite a newer edit silently.
+- Do not rely on an in-memory mutex or a single API instance for correctness; multiple application instances must remain safe.
+
+### Retry policy
+- Retry only recognized transient database failures, with bounded attempts and backoff.
+- Re-run the complete command transaction from the beginning after a confirmed rollback.
+- Do not retry validation, permission, stock, state-transition or idempotency conflicts.
+- If connection loss occurs during commit and the client cannot know whether commit succeeded, resolve by querying the durable idempotency record using the same key before attempting any new command.
+- Exhausted retries return a retryable error with correlation ID; the client reuses the same idempotency key.
+
+## 4. Inventory concurrency and no-negative-stock guarantee
+
+For each sale:
+1. Validate business/location scope and product/unit status.
+2. Resolve the applicable stock pool and conversion snapshot.
+3. Lock applicable inventory balance rows in deterministic order.
+4. Re-read quantity and validate sufficient available stock.
+5. Compute base-unit quantity and immutable cost snapshot.
+6. Apply decrement and append the corresponding inventory movement in the same transaction.
+7. Enforce a database constraint that posted on-hand quantity cannot be negative.
+8. Commit sale and all associated effects atomically.
+
+For simultaneous sales competing for the last units, only a transaction that can satisfy the locked/current balance may commit. A losing transaction receives an explicit insufficient-stock conflict. Do not allow a negative balance and repair it later.
+
+For goods receipt:
+- Lock the same stock pool before calculating weighted-average cost.
+- Re-read quantity and inventory value after lock acquisition.
+- Add only accepted base quantity and accepted fully allocated cost.
+- Update balance and append receipt movement atomically.
+- Supplier invoice payment does not change stock quantity or average cost.
+
+For stocktake/adjustment:
+- Preserve the count snapshot and variance.
+- Approval and posting must verify the balance version or reconcile the approved delta against the latest balance under lock.
+- Do not replace a current balance with a stale count result without a documented adjustment calculation and approval.
+
+## 5. Costing pool and batch dependency
+
+The formula in document 14 requires one defined costing pool. The choice between product/location moving average with batches as traceability dimensions and independent batch costing remains unresolved.
+
+Until the owner approves that decision:
+- Do not assume FIFO, FEFO or batch-specific weighted-average valuation.
+- Keep batch traceability separate from the valuation calculation.
+- Design lock keys and uniqueness constraints so the eventual costing pool can be implemented without silently mixing costs.
+- Record the selected costing basis and calculation version on posted transactions after approval.
+
+## 6. Receipt numbering concurrency
+
+- Allocate official receipt numbers only on the server as part of the accepted sale-completion transaction.
+- Serialize allocation per business/receipt series using a locked sequence row or equivalent database-safe mechanism.
+- Never accept an official receipt number from the browser.
+- A committed/issued receipt number is immutable and never reused.
+- Gaps are permitted and must be explainable; do not renumber later receipts to fill a gap.
+- If a transaction rolls back before the receipt is committed/issued, that number was not issued. If a number has been committed and exposed, preserve its audit trail even if the sale is later reversed.
+- Offline receipt references remain provisional and do not consume the official sequence until server acceptance.
+- Test concurrent issuance across multiple API instances and transaction rollback behavior.
+- Statutory numbering, cancellation and reprint rules remain subject to validation against the approved Kenya tax/eTIMS route.
+
+## 7. Idempotency and durable command outcomes
+
+For each retryable command, persist authenticated business scope, actor/device scope where relevant, operation/route, idempotency key or client operation ID, canonical request hash and schema version, processing status, final result reference, timestamps and correlation ID.
+
+Rules:
+- Enforce a unique database constraint over the documented idempotency scope.
+- Create the idempotency record and business effects in the same transaction wherever the command is synchronous.
+- Same key and same canonical request returns the original durable outcome.
+- Same key and different canonical request returns a conflict and must not execute.
+- For long-running provider workflows, persist a pending command outcome and process it through a durable worker; status queries return persisted state.
+- Do not treat an HTTP timeout as proof that a command failed.
+- Idempotency retention must cover the supported retry/replay window and applicable audit needs; exact retention remains a review gate.
+
+## 8. Payment and provider event consistency
+
+- Create a pending internal payment attempt before initiating an external provider request.
+- Persist an outbox/provider-request intent in the same transaction; a worker performs the external call after commit.
+- Store provider event identity and payload digest; verify authenticity and correlate merchant/account, amount, currency, reference and expected payment attempt before confirmation.
+- Enforce uniqueness for provider event/transaction identifiers in the relevant provider-account scope.
+- A duplicate verified callback returns the original outcome and cannot confirm twice or create duplicate tender.
+- An invalid, unmatched or amount-mismatched callback is quarantined/reviewed and does not confirm payment.
+- A pending M-Pesa attempt never completes the sale.
+- Provider timeout is an unknown outcome. Reconcile/query using a supported provider mechanism before initiating a second charge.
+- Provider refund/reversal requests use a separate durable state machine and idempotency identity; do not overwrite original payment confirmation.
+- Exact Daraja callback verification and reconciliation mechanics remain subject to provider documentation and merchant onboarding.
+
+## 9. Returns, refunds and shift concurrency
+
+### Returns
+- Lock the original sale line or dedicated returnable-quantity aggregate before checking cumulative accepted return quantity.
+- Compute remaining returnable quantity from posted original quantity minus previously accepted returns.
+- Reject a concurrent return that would exceed remaining quantity.
+- Restock accepted resaleable quantity using the original sale cost snapshot and append a linked movement atomically.
+- Damaged/write-off/no-stock-effect disposition must not increase saleable stock.
+- Refund execution is separately linked to original tender and follows provider confirmation where electronic.
+
+### Cashier shifts
+- Lock the shift row before accepting cash movements or closing.
+- Reject new shift movements once closing begins, except a separately authorized correction workflow.
+- Calculate expected cash from persisted movements while the shift is locked.
+- Persist counted amount, expected amount and variance as distinct values.
+- A second close request returns the original close result or a state conflict; it cannot create a second close.
+- Manager review records an additional decision and cannot overwrite the original count.
+
+## 10. Transactional outbox and background work
+
+- Insert outbox events in the same database transaction as the business state change they describe.
+- Publish only after commit. Consumers must be idempotent because delivery can be repeated.
+- Claim pending outbox rows with database-safe locking (for example, skip-locked claiming) and a bounded lease.
+- A worker crash after publish but before marking published can cause redelivery; consumers must deduplicate by stable event ID.
+- Record attempt count, next availability, last safe error code and dead-letter status. Do not store secrets or sensitive provider payloads in error fields.
+- Dead-lettering must be visible and recoverable through an authorized operational procedure; never silently discard events.
+- Worker processing must be bounded, observable and safe across multiple worker instances.
+- External side effects use durable intent, idempotency and reconciliation rather than a database transaction held open across the network.
+
+## 11. Failure and recovery matrix
+
+| Failure point | Required behavior |
+|---|---|
+| Before transaction begins | No business effect; client may retry with same key. |
+| During validation | No business effect; return stable validation/business error. |
+| During transaction before commit | Roll back all database effects; same key may safely retry. |
+| Commit succeeds but response is lost | Client retries same key; server returns original committed outcome. |
+| Database deadlock/serialization abort | Retry complete transaction within bounded policy and same idempotency identity. |
+| Provider request times out | Keep payment/provider operation pending or unknown; reconcile before another charge. |
+| Provider callback repeats | Return stored event outcome; no duplicate tender or sale completion. |
+| Outbox publish succeeds but acknowledgement persistence fails | Event may be delivered again; consumer deduplicates by event ID. |
+| Device disconnects during sync | Query/replay same operation ID and payload; never create a new sale identity. |
+| Process crashes during receipt acceptance | Transaction commits wholly or rolls back wholly; no partial inventory posting. |
+
+## 12. Observability and operational safeguards
+
+For each command record correlation ID, operation type, aggregate/resource IDs, outcome, elapsed time and safe error code. Avoid logging personal data, tokens, payment secrets or full provider payloads.
+
+Monitor deadlocks, lock wait and transaction duration; stock conflict rates; idempotency replay and payload mismatch counts; provider pending duration and reconciliation backlog; outbox oldest-pending age, retries and dead-letter count; receipt allocation conflicts and unexplained gaps; offline sync backlog and conflicts; failed shift closes and return-quantity conflicts.
+
+Alert thresholds and operational ownership are to be set during deployment design.
+
+## 13. Required concurrency and fault-injection tests
+
+1. Two concurrent sales for the last available unit: exactly one succeeds.
+2. Concurrent receipts for the same product: accepted quantities and weighted-average cost reconcile correctly.
+3. Concurrent first receipts for a product with no balance row: exactly one scoped balance row exists.
+4. Concurrent sale and receipt: final quantity/value equals a valid serial business outcome and never becomes negative.
+5. Concurrent returns against the same original line: accepted total never exceeds sold quantity.
+6. Concurrent receipt-number allocation: every committed receipt number is unique within its series.
+7. Rollback during sale: no orphan payment, movement, receipt or outbox event.
+8. Lost response after commit: same idempotency key returns original sale without duplication.
+9. Same key with altered payload: conflict and no second effect.
+10. Duplicate provider callback: one provider event outcome and one payment confirmation.
+11. Provider timeout: no blind duplicate charge; reconciliation remains available.
+12. Worker crash after event publish: redelivery is harmless to idempotent consumer.
+13. Concurrent shift movement and close: movement is either included before close or rejected after closing begins.
+14. Concurrent stocktake approval and sale: stale count cannot overwrite a newer stock movement.
+15. Multi-instance execution: correctness does not depend on process-local locks.
+16. Tenant isolation: cross-business identifiers cannot be used to lock or mutate another business's rows.
+
+## 14. Unresolved decisions and implementation gates
+
+1. **Financial ledger:** source-linked operational financial transactions versus a full double-entry journal and chart of accounts. This changes atomic posting requirements and reports; requires explicit owner review.
+2. **Batch costing:** product/location average with batch traceability versus per-batch costing. Requires explicit owner decision.
+3. **Offline risk policy:** which sale types may be accepted offline, queue expiry, stale price/stock conflict and device-loss recovery. Requires explicit owner/security approval.
+4. **Receipt semantics:** statutory numbering, cancellation and reprint rules must be validated for the approved Kenya tax/eTIMS route.
+5. **Tax and refund accounting:** partial returns, tax reversals, rounding and provider refund semantics require qualified Kenya-specific validation.
+6. **Idempotency/audit retention:** exact durations and deletion/archive behavior require privacy/legal and owner review.
+7. **Operational thresholds:** deadlock retry count, lock timeout, worker concurrency, alert thresholds and recovery objectives require load testing and deployment planning.
+
+**No implementation authorization:** This design draft does not authorize application code changes, production database migrations, provider calls or deployment. The next design step is a consolidated test strategy and OpenAPI contract validation plan, followed by owner review of unresolved financial, batch-costing, privacy and offline-risk decisions.
