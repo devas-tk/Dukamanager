@@ -15,7 +15,7 @@ Review the complete architecture package as one consistent baseline:
 
 ## Gate 1 — Detailed technical design (current)
 Complete and review the implementation-ready design package:
-- Physical PostgreSQL schema: columns, constraints, indexes, foreign keys and delete behavior.
+- Physical PostgreSQL schema: columns, constraints, indexes, foreign keys and delete behavior (draft started in [13 — Physical Database Design](13-physical-database-design.md)).
 - Exact API request/response contracts, validation, errors and state transitions.
 - Monetary, tax, discount and landed-cost rounding/remainder rules.
 - Batch-level inventory costing and unit-conversion history behavior.
