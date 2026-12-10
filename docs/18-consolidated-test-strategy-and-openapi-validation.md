@@ -285,3 +285,23 @@ Milestone 2.6 establishes the consolidated test strategy, traceability catalogue
 - Replayed or concurrent disposition requests cannot duplicate stock or financial effects.
 - No disposition path silently deletes stock or automatically writes it off.
 
+## Security threat-model verification scenarios
+
+These scenarios trace the preliminary threat register in document 16 to required test evidence. They are planned acceptance tests; no execution is implied.
+
+- **Authentication/session:** invalid credentials do not reveal account existence; throttling is applied; logout, password reset, account disablement and confirmed compromise revoke applicable sessions under the approved session policy.
+- **Tenant isolation:** for each business-owned endpoint, substitute identifiers belonging to another business and verify no read, mutation, export or existence disclosure.
+- **Authorization:** test every permission positively and negatively; verify owner-role assignment remains owner-controlled and expired-stock write-off approval is denied unless the dedicated permission is explicitly granted.
+- **Approval separation:** where the approved workflow requires independent approval, verify the requester cannot approve their own action; verify rejected actions create no stock or financial effect.
+- **Device compromise:** suspend/revoke a device and verify new sync submissions are rejected; preserve unresolved local/server queue evidence for controlled recovery without accepting untrusted operations.
+- **Browser exposure:** inspect browser storage, URLs, logs and error responses to confirm that passwords, session tokens, provider secrets and unnecessary personal data are absent.
+- **CSRF and browser policy:** state-changing cookie-authenticated requests without valid anti-CSRF evidence are rejected; deployed responses include reviewed security headers and CSP.
+- **Idempotency and tampering:** identical offline operation replay returns its original durable outcome; altered payload under the same identity conflicts; client-supplied hashes are independently recomputed.
+- **Provider-message integrity:** invalid authenticity evidence, mismatched payment details and duplicate provider event identifiers cannot create a confirmed payment or duplicate financial effect.
+- **Atomicity and concurrency:** inject failures around stock, valuation, receipt, payment, audit and outbox writes; verify rollback or durable retry behavior leaves no partial business effect.
+- **Audit protection:** ordinary application roles cannot edit or delete audit records; sensitive operations record actor, target, timestamp, outcome and correlation ID without storing secrets.
+- **Backup and recovery:** verify backup encryption/access restrictions and perform isolated restore exercises; record actual recovery point, elapsed restore time and integrity checks.
+- **Privacy and exports:** verify report/export access by role, business scope and audit event; validate retention/deletion behavior only after the owner and qualified privacy/legal reviewer approve the schedule.
+- **Dependency and deployment controls:** run dependency/vulnerability and secret-scanning checks in CI; confirm production runtime identities do not hold schema-owner privileges.
+
+A scenario is **Blocked** if its required policy, test environment, provider fixture or reviewer approval is unavailable. Never convert a design requirement into a Passed result without recorded execution evidence.
