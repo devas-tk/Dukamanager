@@ -52,6 +52,7 @@ Dukamanager is a general-retail shop management system for Kenya, designed for w
 10. [API contracts and workflows](docs/10-api-contracts-and-workflows.md)
 11. [Architecture decisions and sign-off](docs/11-architecture-decisions-and-signoff.md)
 12. [Architecture review decision log](docs/12-architecture-review-decision-log.md)
+13. [Physical database design — draft](docs/13-physical-database-design.md)
 
 ## Project status
-The owner formally approved the architecture baseline on 11 December 2026 and authorized progression to detailed technical design. Application implementation and production database migrations remain gated on completion and separate owner authorization of the implementation-ready technical design. Physical schema, exact API contracts, rounding rules, security/privacy review, offline recovery design and technical acceptance tests remain to be completed. Daraja, KRA/eTIMS and other external validations remain production-release gates.
+The owner formally approved the architecture baseline on 11 December 2026 and authorized progression to detailed technical design. Application implementation and production database migrations remain gated on completion and separate owner authorization of the implementation-ready technical design. Physical database design has started in document 13. Exact API contracts, rounding rules, security/privacy review, offline recovery design and technical acceptance tests remain to be completed. Daraja, KRA/eTIMS and other external validations remain production-release gates.
