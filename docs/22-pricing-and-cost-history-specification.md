@@ -109,9 +109,9 @@ For each product/location, maintain:
 
 For batch-tracked products, maintain separate batch quantity balances with product/location/batch identity and expiry/disposition data. Batch balances plus the product/location balance's explicitly recorded unbatched quantity must equal total product/location quantity. Batch rows do not hold independent average costs and do not create separate valuation pools.
 
-Each inventory movement may reference a batch for traceability and records the shared product/location cost snapshot applicable at posting. A sale may allocate physical units to batches under a separately approved stock-depletion policy, but the cost snapshot remains the product/location moving average.
+Each inventory movement may reference a batch for traceability and records the shared product/location cost snapshot applicable at posting. A sale allocates physical units using the owner-approved Hybrid FEFO policy: automatically select the earliest-expiring eligible batch first, continuing into later-expiring eligible batches when needed to fulfil the quantity. Authorized staff may override the proposed allocation only with a recorded reason and explicit selected-batch allocation. Expired, damaged and quarantined batches are excluded from sale allocation. For products without expiry dates, oldest-received-first is the default fallback.
 
-The precise batch selection policy (manual selection, FEFO where appropriate, or another rule) remains open. Expiry handling and stock disposition must not be inferred from the costing method.
+Batch allocation is a physical traceability rule only. Sale COGS continues to use the product/location moving-average cost snapshot; FEFO does not create batch-specific valuation or FIFO costing. Detailed expiry disposition and offline batch-selection behavior remain open and must be separately specified before implementation.
 
 ## 7. Completed-sale snapshots
 
