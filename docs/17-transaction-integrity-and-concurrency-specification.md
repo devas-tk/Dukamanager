@@ -23,11 +23,11 @@
 | Accept goods receipt | Receipt state, accepted quantities, landed-cost allocations, weighted-average balance updates, inventory movements, idempotency outcome, audit record and outbox events. |
 | Post inventory adjustment | Approval state, balance update, inventory movement, idempotency outcome and audit record. |
 | Approve return / restock | Return approval, accepted disposition, stock restoration at original cost snapshot, inventory movement and audit record. |
-| Process refund | Refund instruction/status linked to original payment; external confirmation is recorded separately. Financial posting details depend on the unresolved ledger decision. |
+| Process refund | Refund instruction/status linked to original payment; external confirmation is recorded separately. Accepted local state changes and their source-linked operational financial activity record commit atomically where both are local writes. No double-entry journal posting occurs in Phase 1. |
 | Close cashier shift | Closing state, expected-cash snapshot, counted cash, variance and audit record. |
 | Offline sync operation | Durable operation identity/hash and outcome in the same transaction as any accepted business effect. |
 
-This table defines logical atomicity. Exact financial posting rows depend on the financial-ledger design, which remains an explicit owner-review decision.
+This table defines logical atomicity. In Phase 1, the relevant financial effect is a source-linked operational financial activity record as specified in document 21. Double-entry journal rows are deferred to Phase 2.
 
 ## 3. PostgreSQL transaction and isolation strategy
 
