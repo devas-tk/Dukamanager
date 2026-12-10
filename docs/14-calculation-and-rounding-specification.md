@@ -86,12 +86,27 @@ Example:
 - New stock: 20 units; new value KSh 2,200; new average cost KSh 110.
 - Sale of 3 units at that cost snapshot records COGS of KSh 330 before any final currency presentation rounding.
 
-### 3.1 Costing pool and batches — unresolved
-The owner-approved direction is moving weighted-average costing, with optional batch/expiry tracking. It remains necessary to choose whether:
-- weighted average is maintained per product/location and batches are quantity/traceability dimensions only; or
-- weighted average is maintained independently per product/location/batch.
+### 3.1 Approved costing pool and batch traceability
+The owner approved one moving weighted-average pool per product/location (DEC-002, 11 December 2026). Batch IDs, quantities, expiry and disposition are separate traceability dimensions and do not create separate valuation pools.
 
-This affects valuation, sale allocation, expiry handling and reports. No batch costing basis is silently selected by this draft. It requires explicit owner review before implementation.
+- Recalculate one product/location average using all accepted quantities and accepted inventory value in that pool.
+- Batch quantity balances are tracked separately and must reconcile to the product/location quantity.
+- Inventory movements may identify the physical batch while carrying the shared product/location cost snapshot.
+- Do not infer FIFO, FEFO or manual batch depletion from the costing decision. Batch selection and expiry disposition remain open policy decisions.
+- Sale COGS uses the shared product/location cost snapshot at sale posting, not a batch-specific average.
+
+### 3.2 Selling price and purchase-cost history
+Normal selling price is independent of supplier purchase cost and inventory valuation. A price change alone never changes inventory value or historical COGS.
+
+- Each normal selling-price change creates an immutable, effective-dated version scoped to product/location. Future changes may be scheduled; effective periods must not overlap.
+- Temporary promotions remain separate from normal price versions. Promotion stacking and eligibility are not yet approved.
+- Each accepted goods-receipt line preserves supplier unit price, currency, conversion snapshot, line discount, accepted quantity, eligible landed-cost allocation, final accepted inventory value and effective accepted cost per base unit.
+- Recalculate weighted average only when accepted receipt value/quantity or an approved inventory value adjustment is posted.
+- At sale completion, snapshot the normal price version, normal price, applied promotion (if any), actual charged price, discount/tax values, product/location cost snapshot and calculation versions.
+- Later supplier costs, normal prices, promotions or tax configuration must not mutate completed sale snapshots.
+- Margin shown during price maintenance is an estimate. Automatic repricing, price floors, minimum-margin blocks and inventory write-down rules are not approved.
+
+See document 22 for the full pricing and cost-history contract.
 
 ## 4. Eligible landed-cost allocation
 
@@ -248,7 +263,13 @@ All figures are illustrative and not a tax/accounting ruling.
 ## 11. Calculation acceptance tests
 
 ### Inventory and purchasing
-- Receipt weighted average is correct for empty and non-empty stock.
+- Receipt weighted average is correct for empty and non-empty product/location pools.
+- Multiple batches for one product/location contribute to one shared moving-average pool.
+- Batch quantities reconcile to the product/location quantity and do not carry separate valuation.
+- Selling-price edits do not change inventory valuation or historical COGS.
+- Accepted receipt cost history remains immutable after later supplier price changes.
+- Completed sale price, promotion, discount, tax and cost snapshots remain immutable after later master-data changes.
+- Scheduled normal price versions do not overlap and stale displayed prices produce an explicit conflict.
 - Rejected quantity is excluded from stock and valuation.
 - Receipt with eligible landed costs reconciles allocations exactly to source cost.
 - Zero allocation basis with positive landed cost is rejected for review.
@@ -278,7 +299,7 @@ All figures are illustrative and not a tax/accounting ruling.
 
 ## 12. Decisions requiring explicit review before implementation
 
-1. **Batch costing basis:** weighted average per product/location or independently per batch.
+1. **Batch depletion policy:** manual selection, FEFO where appropriate, or another documented rule; costing remains product/location moving average.
 2. **Financial model (owner decision recorded):** Phase 1 uses source-linked operational financial activity records under document 21. The future double-entry journal and chart of accounts are deferred to Phase 2 and require separate owner authorization plus qualified Kenyan accountant review. Do not introduce debit/credit fields or account-code dependencies into Phase 1 calculations.
 3. **Tax rounding:** currency scale, rounding mode, per-line/component/document calculation order, tax-inclusive decomposition and partial-return treatment require Kenya-specific professional validation and the approved eTIMS route.
 4. **Discount and refund rounding:** confirm the residual distribution and partial-return proration policy.
