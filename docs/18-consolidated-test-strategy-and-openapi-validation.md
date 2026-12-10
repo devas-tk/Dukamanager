@@ -74,7 +74,7 @@ Every requirement in the approved specifications must map to one or more trace I
 - Each posted stock change has an attributable movement in the same transaction.
 - Unaccepted receipt quantities never enter inventory.
 - Stocktake variance requires reason and approval; stale counts cannot overwrite newer movements.
-- Batch quantity balances reconcile to one product/location valuation pool; batch depletion-order tests remain blocked until the physical batch-selection policy is approved.
+- Batch quantity balances plus explicitly unbatched quantity reconcile to one product/location valuation pool; batch depletion-order tests remain blocked until the physical batch-selection policy is approved.
 - Effective-dated price versions do not overlap; concurrent price changes return explicit conflicts.
 
 ### 4.3 Purchasing and valuation
