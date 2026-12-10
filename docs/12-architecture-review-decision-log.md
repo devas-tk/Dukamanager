@@ -2,7 +2,7 @@
 
 **Project:** Dukamanager  
 **Review date:** 11 December 2026  
-**Status:** Owner decisions recorded; consolidated final sign-off pending.
+**Status:** Architecture baseline formally approved by the owner on 11 December 2026 for detailed technical design; implementation remains gated.
 
 This log records the owner's approvals during the architecture review. It supplements, and does not replace, the requirements, database, API, role and architecture specifications.
 
@@ -49,6 +49,12 @@ The following are engineering details to resolve before migrations and implement
 - Exact API request/response schemas and state-transition contracts.
 - Idempotency scope, concurrency strategy and acceptance tests.
 
+## Formal owner approval
+
+On 11 December 2026, the owner explicitly approved the Dukamanager architecture baseline and authorized the project to proceed to detailed technical design. This approval covers the reviewed requirements, operating decisions, logical architecture, logical data model, role/permission baseline and documented workflows.
+
+It does **not** authorize application implementation or production database migrations. Those require a separate owner authorization after detailed technical design has been completed and reviewed. External provider, KRA/tax, privacy, security and operational validation remain production-release gates.
+
 ## Sign-off status
 
-The owner has approved the listed operating decisions in the review conversation. This is not yet the final consolidated approval of the complete architecture package. Implementation and production database migrations remain gated on the owner's explicit final sign-off after the remaining technical and external validation items have been presented.
+The owner has approved the listed operating decisions and formally approved the architecture baseline for detailed technical design on 11 December 2026. Application implementation and production database migrations remain gated on completion/review of detailed technical design and separate owner authorization. External validation remains required before production release.
