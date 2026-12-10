@@ -74,7 +74,8 @@ Every requirement in the approved specifications must map to one or more trace I
 - Each posted stock change has an attributable movement in the same transaction.
 - Unaccepted receipt quantities never enter inventory.
 - Stocktake variance requires reason and approval; stale counts cannot overwrite newer movements.
-- Batch allocation and valuation tests remain blocked until batch-costing policy is approved.
+- Batch quantity balances reconcile to one product/location valuation pool; batch depletion-order tests remain blocked until the physical batch-selection policy is approved.
+- Effective-dated price versions do not overlap; concurrent price changes return explicit conflicts.
 
 ### 4.3 Purchasing and valuation
 - Partial delivery preserves ordered, received, accepted and rejected quantities separately.
@@ -83,13 +84,15 @@ Every requirement in the approved specifications must map to one or more trace I
 - Concurrent receipts produce the same result as a valid serialized execution.
 - Supplier invoice settlement alone does not change stock quantity or average cost.
 - Test precision boundaries, tiny residuals, zero quantities and rounding remainders.
-- Batch-specific valuation remains blocked pending the costing-pool decision.
+- Multiple batches contribute to one product/location weighted-average pool; accepted receipt cost snapshots remain immutable after later supplier price changes.
 
 ### 4.4 Sales, tax and receipts
 - Server-calculated totals are authoritative; client-submitted totals cannot override them.
 - Proportional order discounts reconcile exactly to the order discount.
 - Tax-inclusive, tax-exclusive, exempt and zero-rated cases use approved fixtures.
-- Posted lines preserve unit, quantity, price, discount, tax and cost snapshots.
+- Posted lines preserve unit, quantity, normal price-version ID, applied price/promotion, discount, tax, product/location cost snapshot and calculation versions.
+- Later price, promotion, tax or supplier-cost changes never rewrite completed-sale snapshots.
+- Promotion discount is counted once within the overall discount allocation.
 - A completed sale requires the required confirmed tender amount.
 - Completed sales cannot be edited or hard-deleted; pre-completion voids retain reasons and audit events.
 - Concurrent official receipt issuance produces unique numbers.
@@ -236,7 +239,7 @@ Blocked and not-run tests must never be reported as passed. Unit-test success al
 ## 9. Decisions that block final assertions
 
 1. **Phase 1 financial activity:** source-event identity, idempotency, immutable snapshots, reversal links, status/date-basis reporting and reconciliation invariants are selected by document 21 and must be tested. Phase 2 double-entry posting invariants remain deferred until separately authorized.
-2. Batch costing and batch stock-allocation policy.
+2. Physical batch depletion/expiry-disposition policy; product/location moving-average valuation with batch traceability is approved.
 3. Offline eligibility, expiry, stale-data handling and lost-device recovery.
 4. Daraja onboarding, supported payment/refund flows and callback verification.
 5. KRA obligations, eTIMS applicability, approved route and statutory receipt/cancellation rules.
@@ -253,6 +256,6 @@ Tests affected by an unresolved decision remain blocked or provisional until the
 
 Milestone 2.6 establishes the consolidated test strategy, traceability catalogue, critical scenario inventory, CI gates and OpenAPI validation plan. It does not claim that the API exists, an OpenAPI file has been generated, tests have run, or external integrations have been validated.
 
-**Next design milestone:** complete the remaining owner decisions and cross-document consistency review, prioritizing batch costing, offline-risk policy, identity security, privacy/hosting and external tax/payment validation. The staged financial model is approved; Phase 1 operational financial activity tests remain required, while Phase 2 accounting tests are deferred.
+**Next design milestone:** complete the remaining owner decisions and cross-document consistency review, prioritizing batch depletion, pricing/promotion edge cases, offline-risk policy, identity security, privacy/hosting and external tax/payment validation. The staged financial model is approved; Phase 1 operational financial activity tests remain required, while Phase 2 accounting tests are deferred.
 
 **No implementation authorization:** this document does not authorize application code, production database migrations, live provider calls or deployment. Those require completed design review and separate explicit owner authorization.
