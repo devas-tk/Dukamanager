@@ -202,7 +202,7 @@ Alert thresholds and operational ownership are to be set during deployment desig
 
 ## 14. Unresolved decisions and implementation gates
 
-1. **Financial ledger:** source-linked operational financial transactions versus a full double-entry journal and chart of accounts. This changes atomic posting requirements and reports; requires explicit owner review.
+1. **Financial model:** Phase 1 source-linked operational financial activity is owner-approved. Operational source state and its normalized financial activity must commit atomically where both are local writes, with stable source-event identity, idempotency and linked reversals. Future Phase 2 double-entry journal posting is deferred and requires separate owner authorization plus accountant review; see documents 20 and 21.
 2. **Batch costing:** product/location average with batch traceability versus per-batch costing. Requires explicit owner decision.
 3. **Offline risk policy:** which sale types may be accepted offline, queue expiry, stale price/stock conflict and device-loss recovery. Requires explicit owner/security approval.
 4. **Receipt semantics:** statutory numbering, cancellation and reprint rules must be validated for the approved Kenya tax/eTIMS route.
@@ -210,4 +210,4 @@ Alert thresholds and operational ownership are to be set during deployment desig
 6. **Idempotency/audit retention:** exact durations and deletion/archive behavior require privacy/legal and owner review.
 7. **Operational thresholds:** deadlock retry count, lock timeout, worker concurrency, alert thresholds and recovery objectives require load testing and deployment planning.
 
-**No implementation authorization:** This design draft does not authorize application code changes, production database migrations, provider calls or deployment. The next design step is a consolidated test strategy and OpenAPI contract validation plan, followed by owner review of unresolved financial, batch-costing, privacy and offline-risk decisions.
+**No implementation authorization:** This design draft does not authorize application code changes, production database migrations, provider calls or deployment. Phase 1 financial records must follow document 21. Double-entry journal implementation is deferred to Phase 2 and is not implied by this specification. The next design work remains subject to owner review of unresolved batch-costing, privacy and offline-risk decisions.
