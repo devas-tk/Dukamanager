@@ -14,7 +14,7 @@
 `businesses`, `shop_locations`, `business_settings`, `users`, `roles`, `permissions`, `user_roles`, `role_permissions`, `user_sessions`.
 
 ### Catalog and inventory
-`categories`, `units_of_measure`, `products`, `product_unit_conversions`, `product_images`, `product_batches`, `inventory_balances`, `inventory_movements`, `inventory_adjustments`, `stocktakes`, `stocktake_items`.
+`categories`, `units_of_measure`, `products`, `product_price_versions`, `product_unit_conversions`, `product_images`, `product_batches`, `inventory_balances`, `inventory_batch_balances`, `inventory_movements`, `inventory_adjustments`, `stocktakes`, `stocktake_items`.
 
 ### Suppliers and purchasing
 `suppliers`, `purchase_orders`, `purchase_order_items`, `goods_receipts`, `goods_receipt_items`, `landed_cost_allocations`, `supplier_invoices` (or invoice metadata linked to receipts), `supplier_payments`.
@@ -29,11 +29,15 @@
 `pos_devices`, `offline_sync_records`, `tax_submissions`, `audit_logs`, `notifications`.
 
 ## Important fields and invariants
-- `inventory_balances`: business, shop, product, optional batch dimension, quantity, average unit cost, version; unique per applicable business/shop/product/batch scope.
+- `inventory_balances`: one business/shop/product valuation pool with total quantity, inventory value and moving-average unit cost; no batch dimension.
+- `inventory_batch_balances`: optional quantity-only business/shop/product/batch traceability balances; no independent batch valuation.
+- `product_price_versions`: immutable, effective-dated normal selling-price history, including scheduled changes, actor and reason.
 - `inventory_movements`: movement type, quantity delta, unit-cost snapshot, source document, actor and timestamp.
-- `products`: base inventory unit, reorder threshold, optional batch/expiry tracking policy.
+- `products`: base inventory unit, reorder threshold, optional batch/expiry tracking policy; current normal price is resolved from effective price history rather than a mutable product price field.
 - `product_unit_conversions`: product, source unit, base unit, conversion factor, effective/version metadata; historical sale/purchase lines retain the conversion snapshot used.
-- `product_batches`: product, location, batch/lot number, optional expiry date, received quantity and disposition; batch tracking is enabled only for selected products.
+- `product_batches`: product, location, batch/lot number, optional expiry date and disposition; batch tracking is enabled only for selected products.
+- `goods_receipt_items`: immutable supplier unit-price, discount, accepted quantity, eligible landed-cost and final accepted-cost snapshots.
+- `sales_items`: immutable normal price version, promotion/discount/tax and product/location cost snapshots.
 - `stocktakes` / `stocktake_items`: count session, assigned counter, system quantity snapshot, physical count, variance, reason and approval status.
 - `landed_cost_allocations`: source receipt/cost, eligible cost category, allocation basis, allocated amount and rounding/remainder record.
 - `sales`: status, payment status, totals, tax snapshot, provisional offline ID, official receipt number and timestamps.
@@ -48,7 +52,7 @@
 
 ## Constraints
 - Unique SKU/barcode within a business where present.
-- One inventory balance per business/shop/product and batch scope.
+- One inventory valuation balance per business/shop/product; optional separate quantity-only batch balances reconcile to that pool.
 - No negative available stock at launch.
 - Quantities and monetary values satisfy domain-specific checks.
 - Unit conversion factors must be positive; conversion history is retained.
@@ -71,4 +75,4 @@
 Revenue, payment receipts, purchases, COGS and operating expenses are separate facts. COGS derives from immutable sale-line cost snapshots. Do not calculate profit by subtracting all purchases from sales.
 
 ## Physical design items for implementation planning
-Define exact columns, keys, indexes, delete behavior, batch-level cost behavior, unit conversion versioning, landed-cost rounding/remainder rules, discount/tax rounding order, supplier invoice representation and retention constraints before migrations. Product and workflow directions have been reviewed; these are detailed engineering decisions.
+Define exact columns, keys, indexes, delete behavior, batch depletion policy, effective-dated price constraints, unit conversion versioning, landed-cost rounding/remainder rules, discount/tax rounding order, supplier invoice representation and retention constraints before migrations. Product and workflow directions have been reviewed; these are detailed engineering decisions.
