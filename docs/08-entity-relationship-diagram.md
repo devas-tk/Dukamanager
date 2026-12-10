@@ -61,7 +61,7 @@ erDiagram
 ## Relationship and integrity notes
 
 - Business-owned records carry `business_id`; location-dependent operational records also carry `shop_location_id`.
-- A product has exactly one inventory valuation balance per business/location. Optional batch quantity balances are separate traceability projections and do not hold independent costs.
+- A product has exactly one inventory valuation balance per business/location. Optional batch quantity balances are separate traceability projections and do not hold independent costs; batch and explicitly unbatched quantities reconcile to the total.
 - Inventory movements are the traceable ledger of stock changes. The balance is a controlled current-state projection.
 - Batch tracking is optional per product; where enabled, batch quantity balances, receipts, movements and sales retain batch identity and expiry context as appropriate. Batch depletion policy remains open.
 - Normal selling prices are immutable effective-dated product/location versions. Promotions are separate records and do not overwrite normal prices; promotion stacking and eligibility remain open.
