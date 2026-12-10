@@ -42,7 +42,7 @@ Owner approval of an architecture direction does not replace specialist or exter
 
 The following are engineering details to resolve before migrations and implementation:
 - Physical schema, exact columns, keys, indexes, delete behavior and constraints.
-- Product/location moving-average valuation with separate batch quantity/expiry traceability is approved. Batch depletion and expiry disposition remain open.
+- Product/location moving-average valuation with separate batch quantity/expiry traceability and Hybrid FEFO physical sale allocation are approved. Authorized overrides require a reason; products without expiry dates use oldest-received-first. Detailed expiry disposition and offline batch-selection behavior remain open.
 - Unit conversion versioning and historical snapshots.
 - Landed-cost allocation rounding and remainder handling.
 - Discount and tax calculation/rounding order.
