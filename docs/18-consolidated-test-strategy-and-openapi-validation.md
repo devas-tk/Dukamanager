@@ -289,6 +289,7 @@ Milestone 2.6 establishes the consolidated test strategy, traceability catalogue
 
 These scenarios trace the preliminary threat register in document 16 to required test evidence. They are planned acceptance tests; no execution is implied.
 
+- **Device lifecycle authority (DEC-016):** owner can enroll, replace, suspend and revoke devices; manager and cashier attempts are denied; revoked devices cannot sync new operations; each lifecycle action is auditable.
 - **Authentication/session:** invalid credentials do not reveal account existence; throttling is applied; logout, password reset, account disablement and confirmed compromise revoke applicable sessions under the approved session policy.
 - **Tenant isolation:** for each business-owned endpoint, substitute identifiers belonging to another business and verify no read, mutation, export or existence disclosure.
 - **Authorization:** test every permission positively and negatively; verify owner-role assignment remains owner-controlled and expired-stock write-off approval is denied unless the dedicated permission is explicitly granted.
