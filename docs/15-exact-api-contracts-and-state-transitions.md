@@ -197,6 +197,24 @@ Contract notes:
 - Cumulative accepted quantity is checked under transaction lock. A return cannot exceed the unreturned quantity of the original sale line.
 - M-Pesa refund/reversal behavior is not finalized until the provider-supported flow is verified.
 
+## 6A. Expired-batch inspection and disposition (DEC-015)
+
+These endpoints are online-only. They require authenticated business/location scope, server-side permission checks and an `Idempotency-Key` on every mutating command. Client-supplied business IDs are never trusted.
+
+- `GET /inventory/batches/{batchId}/expiry-disposition`: returns batch status, original goods receipt/line, current non-saleable quantity, prior actions, inspection state and remaining quantity eligible for disposition.
+- `POST /inventory/batches/{batchId}/expiry-inspections`: manager records inspection outcome, notes and condition; creates or updates the case. Inspection does not reduce quantity or valuation. Response `201` or existing case on idempotent replay.
+- `POST /expiry-disposition-cases/{caseId}/supplier-returns`: records a proposed supplier return with quantity, reason and supplier reference; status `awaiting_supplier_acceptance`. Does not reduce inventory.
+- `POST /expiry-disposition-actions/{actionId}/supplier-acceptance`: records supplier acceptance reference/evidence and accepted quantity; status `supplier_accepted`. Does not reduce inventory until dispatch.
+- `POST /expiry-disposition-actions/{actionId}/dispatch`: confirms physical handover/dispatch, then atomically posts the negative supplier-return movement and updates quantity/value projections. Supplier credit/settlement is recorded separately if and when supported evidence exists.
+- `POST /expiry-disposition-cases/{caseId}/write-offs`: creates a write-off proposal with quantity and mandatory reason; status `pending_approval`.
+- `POST /expiry-disposition-actions/{actionId}/approve-write-off`: requires dedicated `inventory.expired_stock.write_off.approve` permission, records approver/time and status `approved`. Permission assignment is owner-controlled; do not assume every manager has it until the owner configures the role matrix.
+- `POST /expiry-disposition-actions/{actionId}/post-write-off`: revalidates approval and remaining quantity under lock, then atomically posts the negative inventory movement, updates batch/product-location quantity and value, and creates the linked Phase 1 operational loss record.
+- `POST /expiry-disposition-actions/{actionId}/reject`: records actor and reason; does not change stock. The batch remains quarantined pending a new authorized action or closure with a documented no-action outcome.
+
+Case states: `pending_inspection -> under_review -> awaiting_supplier_decision|awaiting_action -> partially_disposed|completed|closed_no_action`. Action states: supplier return `proposed -> awaiting_supplier_acceptance -> supplier_accepted -> dispatched -> posted`; write-off `proposed -> pending_approval -> approved -> posted`. Rejection/cancellation are terminal for that action; create a new action rather than rewriting a rejected one. A posted action is immutable; corrections require a linked reversal/recovery workflow and must not silently restore expired stock to saleable status.
+
+A batch remains non-saleable throughout inspection, supplier acceptance and write-off approval. A supplier-return movement occurs only on physical dispatch; a write-off movement occurs only on authorized posting. Partial actions preserve the remaining non-saleable quantity. These endpoints are not available through offline POS sync.
+
 ## 7. POS offline synchronization
 
 ### `POST /pos/sync`
@@ -258,6 +276,7 @@ Response contains one durable result per operation:
 - `POST /users`, `PATCH /users/{id}`, `PUT /users/{id}/roles`: owner/manager according to the approved role matrix; owner-role assignment remains owner-controlled.
 - `GET /roles`, `GET /permissions`: return allowed role and permission catalogue.
 - Every command checks permission server-side and business scope. UI hiding is not authorization.
+- Expired-stock inspection requires `inventory.expired_stock.inspect`; supplier-return proposal/dispatch requires the corresponding supplier-return permissions; write-off approval requires dedicated `inventory.expired_stock.write_off.approve`. The owner controls assignment of these sensitive permissions. Until explicitly configured, write-off approval is owner-only by default.
 - Manager permissions previously approved include staff account creation, refund approval, stock-adjustment approval and business-wide financial report access.
 - Sensitive owner-controlled changes (owner assignment, security policy, provider credentials, retention/export settings) require owner-only permissions and audit records.
 
