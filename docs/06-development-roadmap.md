@@ -2,18 +2,15 @@
 
 ## Gate 0 — Architecture review and approval (current)
 Review the complete architecture package as one consistent baseline:
-- `README.md` and requirements, architecture, database, API, security/offline and roadmap specifications.
-- Role-permission matrix (`docs/07-role-permission-matrix.md`).
-- Logical ERD (`docs/08-entity-relationship-diagram.md`).
-- Core data dictionary (`docs/09-data-dictionary.md`).
-- API contracts and critical workflows (`docs/10-api-contracts-and-workflows.md`).
-- Decision register and owner sign-off record (`docs/11-architecture-decisions-and-signoff.md`).
-- Validate M-Pesa Daraja merchant onboarding, supported payment flows and callback requirements.
+- Requirements, architecture, database, API, security/offline and roadmap specifications.
+- Role-permission matrix, logical ERD, data dictionary, API contracts and decision register.
+- Owner-reviewed decisions now recorded: manager permissions; landed-cost and discount allocation; tax/pricing configuration; batch/expiry tracking; unit conversions; returns/refunds; stocktakes; low-stock alerts; supplier purchasing/receiving; reporting; security and recovery.
+- Validate M-Pesa Daraja merchant onboarding, supported payment/refund flows and callback requirements.
 - Confirm KRA tax obligations, eTIMS applicability and approved integration route.
 - Confirm receipt issuance rules and legally required receipt content.
-- Validate offline queue expiry, device recovery and conflict procedures.
-- Approve backup/recovery targets and restore-test plan.
-- Resolve open data-model decisions, including landed-cost and discount allocation.
+- Finalize detailed rounding, batch-costing, unit-conversion and offline recovery behavior.
+- Validate backup/recovery targets and restore-test plan.
+- Obtain explicit consolidated owner sign-off.
 - No application implementation or production migrations before explicit owner sign-off.
 
 ## Gate 1 — Engineering foundation
@@ -23,16 +20,16 @@ Repository conventions, environments, CI, configuration/secrets, logging, health
 Authentication, sessions, owner/manager/staff roles, authorization policies, business settings and audit foundation.
 
 ## Gate 3 — Catalog and inventory
-Products, categories, units, inventory balances/movements, weighted-average costing, adjustments and low-stock visibility.
+Products, categories, base/alternate units, optional batches/expiry, inventory balances/movements, weighted-average costing, stocktakes, adjustments and low-stock visibility.
 
 ## Gate 4 — Suppliers and purchasing
-Suppliers, purchase orders, goods receipts, atomic stock receipt and average-cost updates.
+Suppliers, purchase orders, direct purchases, goods receipts, partial deliveries, landed-cost allocation, atomic stock receipt and average-cost updates.
 
 ## Gate 5 — POS and cash sales
-Product lookup, cart, approved pricing/discount rules, cash payment, sale completion, server-issued receipts and cashier shifts.
+Product lookup, cart, approved pricing/discount rules, tax calculation, cash payment, sale completion, server-issued receipts and cashier shifts.
 
 ## Gate 6 — M-Pesa
-Daraja adapter, merchant onboarding, payment initiation, callback verification, idempotency, reconciliation and failure handling. Do not mark payment successful without trusted confirmation.
+Daraja adapter, merchant onboarding, payment initiation, callback verification, idempotency, reconciliation, supported refund flow and failure handling. Do not mark payment successful without trusted confirmation.
 
 ## Gate 7 — Offline POS
 PWA caching, IndexedDB queue, device identity, 24-hour target, replay protection, synchronization outcomes, conflict review and offline testing.
