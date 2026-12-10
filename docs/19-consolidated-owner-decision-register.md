@@ -1,6 +1,6 @@
 # 19 — Consolidated Owner Decision Register and Design-Readiness Review
 
-**Status:** Owner decision register — updated 11 December 2026. DEC-001 has an approved architecture direction (Option B); all remaining recommendations retain their stated review/pending status. Previously approved product and architecture decisions remain unchanged.
+**Status:** Owner decision register — updated 11 December 2026. DEC-001 has an approved staged direction: Option A for the initial release, with a future migration path to Option B. All remaining recommendations retain their stated review/pending status. Previously approved product and architecture decisions remain unchanged.
 
 ## 1. Purpose and decision rules
 
@@ -37,7 +37,7 @@ The following decisions remain approved:
 
 ### DEC-001 — Financial ledger model
 
-**Status:** **Approved — Option B selected by the owner on 11 December 2026.** The system will use a double-entry journal and chart of accounts. Detailed account mappings, posting rules, tax treatment, opening balances and period-close controls remain subject to qualified Kenyan accountant review. See [Document 20 — Double-Entry Financial Ledger Architecture](20-double-entry-financial-ledger-architecture.md).  
+**Status:** **Approved staged approach — selected by the owner on 11 December 2026.** Phase 1 will use Option A (source-linked operational financial records). The architecture must preserve stable source identities, immutable financial snapshots, event contracts, reversals and reconciliation so Phase 2 can introduce Option B (double-entry journal and chart of accounts) without replacing POS, inventory, purchasing or payment source records. See [Document 21 — Staged Financial Records and Double-Entry Migration Architecture](21-staged-financial-records-and-double-entry-migration-architecture.md). Document 20 is retained as the future Phase 2 target design, not the initial-release implementation.  
 **Why it matters:** Determines how sales, tender, refunds, supplier liabilities, inventory valuation, expenses and reports are posted and reconciled. It changes database structures, transaction boundaries, auditability and acceptance tests.
 
 | Option | Description | Advantages | Trade-offs |
@@ -45,11 +45,11 @@ The following decisions remain approved:
 | A. Source-linked operational financial records | Record immutable financial events linked to sales, payments, receipts, refunds and expenses; derive reports from those records and operational snapshots | Simpler initial implementation; directly traceable to source transactions | May be weaker for formal accounting controls, account reconciliation and future accounting integrations |
 | B. Double-entry journal and chart of accounts | Every financial posting creates balanced debit/credit journal lines, with period controls and reconciliation | Stronger accounting structure, audit trail and extensibility | More complex; requires an approved chart of accounts, posting rules, period controls and accounting review |
 
-**Recommendation for review:** Prefer option B if Dukamanager is intended to be a reliable business financial system rather than only a POS and operational reporting tool. Do not adopt it until a qualified Kenya accounting professional reviews the chart of accounts, tax treatment, posting rules and period-close requirements. Option A is viable only if the product scope explicitly limits itself to operational records and clearly avoids presenting them as a complete statutory accounting ledger.
+**Owner-approved direction:** Use Option A initially to reduce launch complexity while preserving a deliberate path to Option B. Phase 1 reports must be clearly described as operational reports, not a complete double-entry ledger or statutory financial statements. Before Phase 2, obtain qualified Kenyan accountant review of the chart of accounts, posting rules, accounting basis, tax treatment, opening balances and period-close requirements.
 
-**Owner decision recorded:** Option B — double-entry journal and chart of accounts. This approves the architecture direction only; it does not approve detailed accounting policy or statutory treatment.
+**Owner decision recorded:** Staged approach — Option A for the initial release, with Option B as a future separately approved capability. This does not approve detailed accounting policy, statutory treatment, accounting cutover or implementation.
 
-**Dependent work:** Physical schema finalization, atomic posting rules, financial reports, refund/tax reversal tests, reconciliation and migration design.
+**Dependent work:** Finalize Phase 1 source-linked financial activity schema, reporting definitions, source-event/idempotency contracts and reconciliation tests. Preserve Phase 2 migration hooks. Phase 2 journal schema, posting rules and cutover require a later owner authorization and accountant review.
 
 ### DEC-002 — Batch costing and stock allocation
 
