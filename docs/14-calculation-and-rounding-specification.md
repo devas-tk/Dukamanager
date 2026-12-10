@@ -279,7 +279,7 @@ All figures are illustrative and not a tax/accounting ruling.
 ## 12. Decisions requiring explicit review before implementation
 
 1. **Batch costing basis:** weighted average per product/location or independently per batch.
-2. **Financial ledger design:** retain a source-linked operational transaction ledger or adopt a balanced double-entry journal and chart of accounts. This affects accounting controls and profit reports; do not decide without owner review.
+2. **Financial model (owner decision recorded):** Phase 1 uses source-linked operational financial activity records under document 21. The future double-entry journal and chart of accounts are deferred to Phase 2 and require separate owner authorization plus qualified Kenyan accountant review. Do not introduce debit/credit fields or account-code dependencies into Phase 1 calculations.
 3. **Tax rounding:** currency scale, rounding mode, per-line/component/document calculation order, tax-inclusive decomposition and partial-return treatment require Kenya-specific professional validation and the approved eTIMS route.
 4. **Discount and refund rounding:** confirm the residual distribution and partial-return proration policy.
 5. **Cash denomination policy:** confirm whether cash tender/change needs a configurable denomination rounding rule; do not assume a rule.
