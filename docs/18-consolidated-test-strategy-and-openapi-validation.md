@@ -239,7 +239,7 @@ Blocked and not-run tests must never be reported as passed. Unit-test success al
 ## 9. Decisions that block final assertions
 
 1. **Phase 1 financial activity:** source-event identity, idempotency, immutable snapshots, reversal links, status/date-basis reporting and reconciliation invariants are selected by document 21 and must be tested. Phase 2 double-entry posting invariants remain deferred until separately authorized.
-2. Detailed expiry-disposition workflows and offline batch-selection behavior; Hybrid FEFO physical selection and product/location moving-average valuation are owner-approved.
+2. Detailed implementation mechanics for approved expired-stock disposition (DEC-015), plus offline batch-selection and disposition behavior; Hybrid FEFO physical selection and product/location moving-average valuation are owner-approved.
 3. Offline eligibility, expiry, stale-data handling and lost-device recovery.
 4. Daraja onboarding, supported payment/refund flows and callback verification.
 5. KRA obligations, eTIMS applicability, approved route and statutory receipt/cancellation rules.
