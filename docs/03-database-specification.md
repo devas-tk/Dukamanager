@@ -30,7 +30,7 @@
 
 ## Important fields and invariants
 - `inventory_balances`: one business/shop/product valuation pool with total quantity, inventory value and moving-average unit cost; no batch dimension.
-- `inventory_batch_balances`: optional quantity-only business/shop/product/batch traceability balances; no independent batch valuation.
+- `inventory_batch_balances`: optional quantity-only business/shop/product/batch traceability balances; no independent batch valuation. Batch quantities plus explicitly unbatched quantity reconcile to total product/location stock.
 - `product_price_versions`: immutable, effective-dated normal selling-price history, including scheduled changes, actor and reason.
 - `inventory_movements`: movement type, quantity delta, unit-cost snapshot, source document, actor and timestamp.
 - `products`: base inventory unit, reorder threshold, optional batch/expiry tracking policy; current normal price is resolved from effective price history rather than a mutable product price field.
