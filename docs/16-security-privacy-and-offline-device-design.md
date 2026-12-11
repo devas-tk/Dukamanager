@@ -434,3 +434,8 @@ The owner approved in-app notifications as the mandatory Phase 1 channel, with e
 ## DEC-049 — Field-level visibility controls
 
 Apply the approved role-specific owner-unavailability matrix in document 42. Server responses must be field-filtered by current identity, permission and business/shop scope; do not rely on hiding sensitive fields in the client. Account-security details remain behind a separate specifically authorized security workflow, including for owners. Recheck access on linked views and protected requests; audit access to protected details. Visibility must not grant workflow authority. Acceptance coverage is planned, not executed.
+
+
+## DEC-050 — Expected-return-time disclosure control
+
+The owner-controlled sharing preference in document 43 must be enforced server-side. When disabled, the scheduled end time must not be sent to manager clients. Cashier responses never include it. Recheck current role, business/shop scope and sharing preference on every read and linked-view access; prevent stale cache disclosure; audit preference changes and protected access. Personal reasons and sensitive account-security information remain separately restricted. Disclosure grants no workflow authority.
