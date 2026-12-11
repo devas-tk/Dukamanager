@@ -509,3 +509,15 @@ Planned tests must verify all three approved types (`requires_accepted_operation
 ## DEC-034 graph limits and concurrency — planned validation
 
 Planned tests must enforce maximum 20 direct prerequisites, chain depth 25, 100 new operations per sync batch and 500 new dependency edges per batch; reject over-limit submissions without truncating/deleting original queue records; enforce one active mutating sync operation per POS device and no more than two independent mutating operations per business at launch; coordinate same-resource stock, payment/refund, receipt-sequence, cash-shift and purchasing conflicts; allow safe independent branches; demonstrate fairness and backpressure; and prove dependency order is never bypassed by parallelism or priority. These are planned tests, not executed. Any future increase requires load/concurrency/recovery/security evidence. See document 27.
+
+## DEC-035 — Required validation scenarios
+
+Planned tests (not yet implemented or executed):
+- A rejected prerequisite leaves all dependents blocked and preserves every original record.
+- No automatic cascade deletion or cancellation occurs after prerequisite failure.
+- A correction creates a new linked operation and does not alter the original payload or digest.
+- A corrected prerequisite does not release dependents until each dependent passes its own revalidation.
+- Explicit cancellation is permission-checked, attributable, reasoned where required, idempotent and auditable; the original operation remains queryable.
+- Unauthorized attempts to rewrite submitted dependency declarations are rejected and audited.
+- Role boundaries prevent cashiers from approving resolutions and prevent managers from resolving elevated exceptions without explicit delegation.
+- Interrupted/retried resolution requests do not duplicate cancellation, correction or business effects.
