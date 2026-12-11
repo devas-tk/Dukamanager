@@ -506,3 +506,8 @@ Archive failure after a valid operational audit transaction commits does not rev
 - Elevated payment, financial and inventory-integrity cases require owner authorization unless explicitly delegated.
 
 **Open:** eligibility by operation type, lifecycle/API contract, correction-workflow mapping, permissions, dependency handling and evidence requirements. No implementation, production migration or deployment authorization.
+
+
+### DEC-037 — Operation-specific cancellation eligibility
+
+**Status:** **Approved by the owner on 12 December 2026.** The owner approved the conservative eligibility direction and universal safeguards in [Document 30](30-operation-specific-cancellation-eligibility-matrix.md). Eligible not-yet-accepted operations may be cancelled only through explicit authorization and auditable handling. Unknown outcomes require durable server lookup first; accepted operations remain immutable and require linked domain correction workflows. Payment/refund decisions require authoritative provider-state verification. Cancellation never cascades to dependents. The operation-category matrix is approved as a direction; exact subtype preconditions, supplier commitment rules, permission keys, API/state contracts and provider mappings remain open. No implementation, production migration or deployment is authorized.
