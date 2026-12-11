@@ -264,3 +264,14 @@ Ordinary operational conflicts may be reviewed by a manager only within explicit
 Every resolution records the original operation identity, relevant server and submitted state references, conflict classification, reviewer, decision, reason, timestamp and final outcome. Resolution must preserve source history; corrections use linked, auditable actions rather than editing completed transactions in place.
 
 **Still open:** conflict taxonomy, exact manager/owner permission boundaries by conflict type, review queue and escalation workflow, time limits, customer-facing handling and offline user messaging. This decision approves the direction, not every detailed override or review permission.
+
+
+## 16. Offline synchronization ordering and interruption (DEC-019)
+
+**Owner-approved direction:** Before accepting queued operations, validate the current user session, device enrollment/status and authorization. Perform required catalog, configuration and version checks, then process operations in dependency order. A sale and its dependent records must be handled as a coherent logical operation subject to server-side transaction rules; payment verification and official receipt assignment remain governed by their respective authoritative workflows.
+
+Every queued operation retains its stable operation identity and is independently idempotent. If the connection is interrupted, server-committed results remain durable and uncommitted work remains visibly pending/queued for safe retry. A failed operation must not silently discard dependent later records or allow them to be accepted out of order. Independent work may proceed only when dependency and business-integrity rules permit it.
+
+Expose clear operation states to authorized users, such as accepted, pending, blocked, conflict or rejected. A client-side completion indicator is not proof of server acceptance.
+
+**Still open:** queue envelope/schema, dependency representation, independent-branch processing policy, retry/backoff/expiry policy, batch sizing, progress UX and detailed provider reconciliation behavior.
