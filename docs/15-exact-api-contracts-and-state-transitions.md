@@ -415,3 +415,8 @@ The owner approved the request-and-approval workflow in [Document 31](31-cancell
 ## DEC-039 — Request withdrawal and expiry constraints
 
 The owner approved the withdrawal/expiry policy in [Document 32](32-cancellation-request-withdrawal-and-expiry.md). API/state design must represent request withdrawal and expiry separately from cancellation of the underlying operation. Neither action may cancel the operation or automatically alter dependent operations. New requests require fresh checks and approvals; old approvals cannot be reused. Concurrent withdrawal, expiry and execution must be serialized or otherwise made race-safe so only one durable terminal outcome wins. Exact states/events, permissions, expiry configuration and API contracts remain open.
+
+
+## DEC-040 — Cancellation notification contract constraints
+
+The owner approved the notification events and safeguards in [Document 33](33-cancellation-workflow-notifications-and-reminders.md). Notification delivery state must remain separate from cancellation request and business-operation state. Notification actions cannot approve, reject, withdraw or execute cancellation. Delivery must be idempotent and safely retryable; access is rechecked when a linked request is opened. Exact event contracts, APIs, channel selection and recipient mapping remain open.
