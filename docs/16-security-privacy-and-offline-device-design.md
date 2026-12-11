@@ -344,3 +344,13 @@ Record attributable, timestamped audit events for evidence receipt, access where
 **Security limitation:** A plain hash is a change detector, not submitter authentication, a digital signature or proof against a privileged actor who can alter both payload and stored hash. Continue to rely on authenticated sessions, enrolled-device controls and server authorization. Evaluate protected/independently retained audit checkpoints or storage separation for privileged-administrator tampering before production; do not introduce blockchain absent a justified requirement.
 
 **Still open:** canonicalization rules and versioning, metadata schema, hash algorithm agility, verification cadence and alert workflow, protected audit storage/checkpoints, administrator access controls, retention and recovery. This decision does not authorize implementation.
+
+## Audit log protection (DEC-027)
+
+**Owner-approved direction:** Audit records are append-only for ordinary application workflows. Existing audit events must not be edited or deleted through normal business functions; corrections are separate linked events with their own actor, timestamp and reason. Enforce this through application architecture and database-level permissions so ordinary application accounts lack update/delete authority over audit records. UI restrictions alone are not sufficient.
+
+For the initial design, PostgreSQL remains the operational audit store so audit events can be coordinated with the business actions they describe. Protect against database incidents and some privileged-access risks through separately controlled backups/archive, periodic cryptographic integrity verification and protected checkpoints. Monitor and attribute sensitive audit access and exports, permission changes, verification activity and unauthorized modification attempts.
+
+**Threat boundary:** Append-only application behavior and restricted database roles do not make records invulnerable to a sufficiently privileged infrastructure/database administrator. Independent copies/checkpoints and controlled administrator access are needed to reduce that risk; no single hash or backup should be represented as absolute tamper-proofing.
+
+**Still open:** archive provider and separation of duties, checkpoint/signing or equivalent protection design, verification cadence, privileged-administrator controls, access-monitoring event taxonomy and response, retention/legal holds, key custody, recovery and restore testing. Choose the archive mechanism after deployment architecture, risk and cost evaluation. This decision does not authorize implementation or production deployment.
