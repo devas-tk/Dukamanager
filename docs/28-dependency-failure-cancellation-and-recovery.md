@@ -87,3 +87,11 @@ These details require further technical design. They must not be guessed during 
 ## 7. Authorization boundary
 
 This decision approves the architecture and specification only. It does not authorize application implementation, production database migrations, production integrations, deployment or live data changes.
+
+## DEC-036 — Cancellation eligibility and accepted operations
+
+- Cancellation of an eligible not-yet-accepted operation is explicit, authorized and auditable; it never erases the original operation or evidence.
+- An unknown submission outcome must first be resolved against the server's durable record using the original operation identity.
+- An accepted operation is not cancelled or deleted. Any correction uses a separate linked business workflow.
+- Cancellation does not cascade to dependents. Each dependent remains preserved and is independently reviewed and resolved.
+- Operation-specific eligibility, dependent handling and API/state details remain open.
