@@ -141,3 +141,7 @@ Implementation, production migrations and deployment remain separately gated.
 Eligible operations that have not been accepted may be explicitly cancelled after authorization and dependency checks. Unknown outcomes must first be resolved by durable server lookup. Accepted operations remain immutable and are corrected through linked business workflows such as returns, refunds, reversals or inventory adjustments. Cancellation never cascades automatically to dependent operations. See [Cancellation eligibility and accepted-operation reversal specification](docs/29-cancellation-eligibility-and-accepted-operation-reversal.md).
 
 Implementation, production migrations and deployment remain separately gated.
+
+## DEC-037 — Operation-specific cancellation eligibility (approved 12 December 2026)
+
+The owner approved a conservative cancellation eligibility matrix. Only eligible not-yet-accepted operations may be cancelled through an explicit authorized, attributable and audited action. Unknown outcomes must be resolved by durable server lookup; accepted operations remain immutable and require linked domain correction workflows. Cancellation never cascades to dependents, and payment/refund status requires authoritative provider verification. The detailed approved matrix and safeguards are in [Document 30](docs/30-operation-specific-cancellation-eligibility-matrix.md). This remains design-only; implementation, production migrations and deployment are separately gated.
