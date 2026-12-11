@@ -405,3 +405,8 @@ Detailed authorization keys, cancellation eligibility, evidence requirements and
 ## DEC-038 — Cancellation workflow security controls
 
 The owner approved the cancellation request and approval workflow in [Document 31](31-cancellation-request-and-approval-workflow.md). Enforce existing role boundaries and server-side authorization at request, approval and execution. A request alone must never cancel an operation. Revalidate status, eligibility, dependencies and authorization immediately before execution; changed facts require renewed review. Preserve attributable request/approval/rejection/execution evidence while minimizing sensitive data. No new permission delegation is implied. Exact permission keys, separation-of-duties rules and approver mapping remain open.
+
+
+## DEC-040 — Notification security and privacy controls
+
+The owner approved the cancellation notification safeguards in [Document 33](33-cancellation-workflow-notifications-and-reminders.md). Recipients must be authorization- and business-scope checked; access must be re-evaluated when a request link is opened. Previews minimize customer/payment information and exclude credentials, tokens and unnecessary personal data. Notification interactions cannot execute cancellation decisions. Delivery is idempotent and failures do not alter business state. Channel-specific privacy, consent and retention remain open.
