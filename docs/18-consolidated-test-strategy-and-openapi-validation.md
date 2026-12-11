@@ -541,3 +541,8 @@ Add planned tests for [Document 32](32-cancellation-request-withdrawal-and-expir
 ## DEC-040 — Cancellation notification acceptance coverage
 
 Add planned tests for [Document 33](33-cancellation-workflow-notifications-and-reminders.md): event-to-recipient mapping; authorization-scoped visibility; privacy-minimized previews; notification actions cannot change cancellation/business state; duplicate suppression; safe delivery retries; access recheck on link open; reminders stop at terminal outcomes; expiry deadlines remain unchanged; and attributable notification audit evidence. Tests are planned, not executed. Channel and timing configuration remain open.
+
+
+## DEC-041 — Notification channel acceptance coverage
+
+Add planned tests for [Document 34](34-notification-channel-architecture.md): Phase 1 in-app notification creation and delivery status; role/business-scope isolation; access revalidation for linked views; duplicate suppression and safe retry; separation of notification state from cancellation/business state; and confirmation that notification interactions cannot approve or execute actions. Before any future email/SMS/push activation, add channel-specific tests for recipient verification, consent/preferences, privacy minimization, delivery failures/bounces where applicable, idempotency, retention and cost/operational controls. Tests are planned, not executed. No external provider integration is authorized.
