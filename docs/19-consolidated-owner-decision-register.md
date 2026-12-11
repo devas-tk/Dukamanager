@@ -397,3 +397,11 @@ A conflict case must preserve a proportionate evidence package sufficient to rec
 Evidence is role-controlled and data-minimized. Preserve the original submission; corrections are separate linked actions. Mask or exclude unnecessary customer personal data and payment details. Evidence cannot bypass DEC-024 authority, payment verification, inventory integrity or other security controls.
 
 **Still open:** evidence schema, payload canonicalization/hash details, integrity protection, field-level access, redaction, attachment limits, retention/legal holds and export. **Scope boundary:** evidence principles approved only; no implementation authorization.
+
+### DEC-026 — Evidence integrity protection
+
+**Status: Approved by owner on 11 December 2026.** Preserve original offline submissions and evidence as immutable records. Compute SHA-256 hashes over deterministic canonical payload representations, retain algorithm/canonicalization metadata, and periodically recompute hashes to detect changes. A mismatch is an integrity incident for controlled investigation; never silently overwrite the original payload or hash. Record attributable, timestamped audit events for evidence receipt and investigation/resolution steps. Corrections remain separate linked actions. Access is role-controlled and data-minimized.
+
+A plain hash detects payload changes but does not authenticate the submitter or independently prevent a privileged actor from changing both payload and digest. Authentication, device controls and authorization remain required; protected/independently retained audit checkpoints or storage separation must be evaluated. Blockchain is not required absent a demonstrated need.
+
+**Still open:** canonicalization/versioning, digest metadata, hash agility, verification cadence and mismatch handling, protected audit storage, privileged-administrator controls, retention and recovery. **Scope boundary:** principles only; no implementation or migration authorization.
