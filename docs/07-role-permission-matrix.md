@@ -90,3 +90,7 @@ The approved role direction for offline conflicts is:
 - **System:** may classify, retry and preserve evidence automatically, but cannot bypass human approval or financial/security controls.
 
 Elevated financial, payment-verification, inventory-integrity, security or privacy exceptions require owner authorization unless a separate explicit delegation policy is approved. Exact permission keys, thresholds, assignment/escalation, separation-of-duties and evidence requirements remain detailed-design items. This section records the role direction; it does not grant unrestricted manager override authority.
+
+## Evidence and accountability for offline conflicts (DEC-025)
+
+Every investigated offline conflict must have a proportionate evidence record: original operation/device identifiers, original submitted transaction and payload hash, server conflict/rejection reason, relevant authoritative business records, investigator explanation and proposal, required approver identity/decision, timestamps and final outcome. Cashiers may supply explanations/supporting information for their own operations; this does not grant approval authority. Managers and owners act within the authority defined in DEC-024 and explicitly granted permissions. Evidence access must be role-controlled and limited to what is needed; unnecessary customer/payment details must be masked or excluded. Exact permission keys and evidence-field visibility remain open. This decision does not expand manager override authority or authorize implementation.
