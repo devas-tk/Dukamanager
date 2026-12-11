@@ -551,3 +551,8 @@ Add planned tests for [Document 34](34-notification-channel-architecture.md): Ph
 ## DEC-042 — Notification reminder policy acceptance coverage
 
 Add planned tests for the approved 4-hour and 12-hour pending reminders, 24-hour owner escalation, 48-hour follow-up, 9:00 PM–7:00 AM quiet-hour deferral, business-local timezone behavior, terminal-state suppression, idempotent scheduler retries, authorization rechecks, audit history, and proof that notification activity never changes cancellation or business state. These tests are design requirements and have not been executed. See [Document 35](35-notification-reminder-quiet-hours-and-escalation-policy.md).
+
+
+## DEC-043 — Approver assignment and fallback acceptance coverage
+
+Planned tests must verify primary selection only from currently eligible users in the correct business/shop scope; immediate primary notification; fallback notification only after the configured interval and only to currently eligible users; owner-only routing; audited owner reassignment; handling when the primary loses permission; cashier self-approval prevention; immediate authorization/request-state recheck before decision; concurrency-safe single-winner finalization; no permission grant from notification or fallback; interaction with DEC-042 reminders and quiet hours; duplicate suppression; and separation of notification status from cancellation/business state. Tests are planned, not executed. See document 36.
