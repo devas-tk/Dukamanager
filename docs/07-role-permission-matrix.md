@@ -80,3 +80,13 @@ Additional controls:
 ## 5. Review record
 
 The owner approved the four manager permissions listed above during the architecture review on 11 December 2026. Final overall architecture sign-off remains pending.
+
+## Offline conflict investigation and resolution (DEC-024)
+
+The approved role direction for offline conflicts is:
+- **Cashier:** may view status of their own submitted operations and provide explanations/supporting information; cannot approve or execute conflict resolutions.
+- **Manager:** may investigate ordinary operational conflicts and resolve/propose resolutions only within explicitly granted permissions and established business rules.
+- **Owner:** may review all business cases, approve elevated resolutions and authorize exceptional recovery actions.
+- **System:** may classify, retry and preserve evidence automatically, but cannot bypass human approval or financial/security controls.
+
+Elevated financial, payment-verification, inventory-integrity, security or privacy exceptions require owner authorization unless a separate explicit delegation policy is approved. Exact permission keys, thresholds, assignment/escalation, separation-of-duties and evidence requirements remain detailed-design items. This section records the role direction; it does not grant unrestricted manager override authority.
