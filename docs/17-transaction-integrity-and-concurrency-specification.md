@@ -352,3 +352,15 @@ Business actions and their required audit events should be coordinated transacti
 The independent archive/backup is asynchronous protection, not a prerequisite for each business transaction. If archival fails after the operational audit event commits, retain the operational record, record retry state, retry idempotently and alert the owner on persistent failure. Do not roll back the already committed business action merely because the separate archive is temporarily unavailable.
 
 **Still open:** exact critical-action inventory, cross-boundary transactional-outbox semantics, failure classification, retry/backoff, alert thresholds, degraded-mode behavior and recovery testing. This decision does not authorize implementation or production migrations.
+
+
+
+## Audit archive delivery and reconciliation (DEC-029)
+
+The owner approved Option B: PostgreSQL operational audit records are copied to a separately controlled protected archive through durable asynchronous delivery. Where possible, the archive-outbox work item is committed in the same transaction as the operational audit event. External archive calls must not be part of the business transaction. Acknowledgement loss is an unknown outcome and must be resolved using the same stable event identity, never by creating a replacement event.
+
+Delivery is at-least-once with archive-side idempotency. The same event ID and same canonical digest return the original receipt; the same event ID with altered content is quarantined as an integrity incident. Archive backlog, retries, acknowledgements and verification state are durable and observable. Archive outage after operational audit commit does not reverse the valid business action (DEC-028).
+
+Periodic signed manifests/checkpoints cover defined ordered archive batches. The exact sequence scope, canonicalization, digest construction and signature/key lifecycle remain detailed-design items. Recovery combines database backup restoration with archive verification and identity-based reconciliation. It must not replay audit events as business commands or duplicate sales, payments, refunds or inventory movements.
+
+**Still open:** transactional outbox schema and cross-service boundaries, event ordering scope, idempotency/acknowledgement contracts, failure taxonomy, retry/backoff, checkpoint construction, verification and recovery acceptance criteria. Option B is an approved architecture direction only; implementation and production migrations remain gated.
