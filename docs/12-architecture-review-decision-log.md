@@ -91,3 +91,15 @@ The owner has approved the listed operating decisions and formally approved the 
 - **DEC-023 approved:** unresolved offline operations and supporting evidence must be durably preserved for controlled investigation and recovery. Quarantined sales, payments and inventory-affecting operations must never be automatically deleted. Retention periods by record category remain subject to legal, privacy and operational review; no numeric schedule or blanket indefinite-retention rule is approved. Approaching a retention limit must be escalated to the owner before permitted archival/disposal. Archival, resolution and authorized disposal must be attributable and auditable, with role-controlled access and data minimization. Detailed schedules, legal holds, archival format, redaction, access roles and disposal authority remain open.
 
 - **DEC-024 approved:** cashiers may view the status of their own submitted offline operations and provide explanations, but cannot approve or execute conflict resolutions. Managers may investigate ordinary operational conflicts and act only within explicitly granted permissions and established business rules. Owners may review all cases, approve elevated resolutions and authorize exceptional recovery. The system may classify, retry and preserve evidence but cannot bypass required human approval or financial/security controls. Elevated financial, payment-verification, inventory-integrity, security or privacy exceptions require owner authorization unless a separate explicit delegation is approved. Exact permission keys, thresholds, escalation, separation of duties and evidence requirements remain open.
+
+## DEC-025 — Evidence required to resolve an offline conflict
+
+**Status: Approved — owner explicitly approved on 11 December 2026.**
+
+An offline conflict case must preserve a proportionate evidence package sufficient to reconstruct the submission, server decision, investigation, approval (where required) and final outcome. Evidence should include, as applicable: (1) original stable operation ID and device ID; (2) original submitted transaction/envelope and payload hash; (3) server-side rejection/conflict reason and relevant validation/state information; (4) relevant authoritative stock, payment or transaction records; (5) investigator identity, explanation, supporting evidence and proposed resolution; (6) approver identity and decision where approval is required; and (7) timestamps and final resolution outcome, including linked corrective actions.
+
+Evidence must be role-controlled and data-minimized. Mask or exclude unnecessary customer personal data and payment details. Evidence does not itself authorize bypassing payment verification, inventory integrity or the role/approval rules in DEC-024.
+
+**Still open:** exact evidence schema, field-level access, redaction/masking rules, retention linkage, attachment limits, integrity protection and export format.
+
+**Scope boundary:** This approves evidence principles only. It does not finalize the case workflow or authorize implementation.
