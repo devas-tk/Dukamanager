@@ -275,3 +275,12 @@ Every queued operation retains its stable operation identity and is independentl
 Expose clear operation states to authorized users, such as accepted, pending, blocked, conflict or rejected. A client-side completion indicator is not proof of server acceptance.
 
 **Still open:** queue envelope/schema, dependency representation, independent-branch processing policy, retry/backoff/expiry policy, batch sizing, progress UX and detailed provider reconciliation behavior.
+
+
+## 17. Offline queue prioritization (DEC-020)
+
+The owner approved three scheduling classes: **Critical** (sales, payments and inventory-affecting operations), **Operational** (stock counts, purchase receipts and other operational updates), and **Informational** (non-critical notifications and analytics updates).
+
+Priority influences scheduling only. It must never override dependency order, current authorization, idempotency, atomicity or server-side business rules. A payment cannot be processed before its prerequisite sale. If a prerequisite is blocked or in conflict, dependent operations remain blocked until it reaches a valid terminal state. Independent operations may proceed only where safe.
+
+**Still open:** exact operation mapping, fairness/starvation prevention, priority aging, queue capacity/backpressure, batch limits and any critical sub-priorities.
