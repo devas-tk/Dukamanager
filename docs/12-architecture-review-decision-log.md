@@ -322,3 +322,10 @@ Reminders stop when the request reaches an approved, rejected, withdrawn or expi
 **Status: Approved — owner explicitly approved Option 3 on 12 December 2026.** When the owner enables expected-return-time sharing for an individual declaration, the owner may choose either all currently authorized managers within the relevant business/shop scope or selected currently eligible managers. Sharing remains disabled by default under DEC-051. Cashiers never receive the time. Role, permission, account eligibility, scope, sharing state and audience must be rechecked on each read. Audience changes and protected access are audited. The setting does not grant permissions or alter approval authority or pending requests. See document 45.
 
 **Still open:** audience persistence model, multi-location scoping, duplicate/multiple role identities, API/DTO, cache invalidation, notification previews, audit schema and UI. Design approval only; implementation and production changes remain unauthorized.
+
+
+## DEC-053 — Selected manager eligibility loss and replacement
+
+**Status: Approved — owner explicitly approved Option 3 on 12 December 2026.** When a selected manager becomes unavailable or loses role, permission, account eligibility or business/shop scope, disclosure stops immediately. The system does not automatically substitute another manager; it notifies the owner to review and update the audience. Restored eligibility does not silently restore disclosure; owner confirmation/reselection is required. If no selected eligible managers remain, no manager receives the time. Managers cannot change the owner's audience while the owner is unavailable. Cashiers never receive the time. This changes no approval authority or pending request state. See document 46.
+
+**Still open:** exact unavailability signals, notification grouping/wording, backup preselection (not approved), API/event/audit contracts, multi-location behavior and cache invalidation. Design approval only; implementation and production changes remain unauthorized.
