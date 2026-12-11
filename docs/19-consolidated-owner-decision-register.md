@@ -494,3 +494,15 @@ Archive failure after a valid operational audit transaction commits does not rev
 - Existing investigation and elevated-approval boundaries remain unchanged.
 
 **Still open:** operation-specific cancellation eligibility, cancellation lifecycle states/API, dependent revalidation rules, partially accepted branches, exact permissions and evidence requirements. No implementation, production migration or deployment authorization.
+
+## DEC-036 — Cancellation eligibility and accepted-operation reversal
+
+**Status: APPROVED — 11 December 2026**
+
+- Eligible operations not yet accepted by the server may be explicitly cancelled after authorization and dependency-impact checks.
+- Unknown outcomes must be resolved through durable server lookup using the original operation identity before cancellation is considered.
+- Accepted operations remain immutable and are corrected through linked business workflows (for example, returns, refunds, reversals or inventory adjustments).
+- Cancellation never automatically cancels dependent operations.
+- Elevated payment, financial and inventory-integrity cases require owner authorization unless explicitly delegated.
+
+**Open:** eligibility by operation type, lifecycle/API contract, correction-workflow mapping, permissions, dependency handling and evidence requirements. No implementation, production migration or deployment authorization.
