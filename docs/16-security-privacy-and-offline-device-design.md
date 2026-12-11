@@ -326,3 +326,11 @@ Exact thresholds, channels, escalation, retention, field-level permissions and r
 Elevated financial, payment-verification, inventory-integrity, security or privacy exceptions require owner authorization unless a separate explicit delegation policy is approved. Preserve original submitted operations and evidence; corrections must use linked, auditable actions rather than silent edits. Every investigation, proposal, approval, rejection and resolution must be attributable and auditable.
 
 **Still open:** exact permission keys, case assignment/escalation, separation of duties, thresholds, evidence requirements, response targets and emergency handling. No unrestricted manager override or implementation is authorized by this decision.
+
+## Evidence integrity, minimization and access for offline conflict cases (DEC-025)
+
+**Owner-approved direction:** A conflict case preserves enough attributable evidence to reconstruct the submitted operation and the decision path. The evidence package includes, as applicable, the original stable operation ID and device ID; original submitted transaction/envelope and payload hash; server rejection/conflict reason; relevant authoritative stock, payment or transaction records; investigator identity, explanation and proposal; required approver identity and decision; timestamps; and final outcome/linked corrective action.
+
+Preserve the original submission and its hash as evidence; do not overwrite it with an investigator's corrected version. Corrections are separate linked actions under DEC-018/024. Enforce role-based access and least privilege for payloads, attachments and payment/customer information. Include only fields needed to resolve the specific conflict; mask or exclude unnecessary customer personal data and payment details from routine case views and exports. Evidence must not become a route around payment verification, business isolation, authorization or owner approval for elevated exceptions.
+
+**Still open:** evidence storage/schema, cryptographic integrity and tamper-evidence approach, field-level permissions, redaction rules, attachment limits, retention/legal-hold linkage, export and access-audit requirements. This decision does not authorize implementation.
