@@ -381,3 +381,17 @@ These scenarios are planned; they are not passed until executed with recorded ev
 - Reuse an operation identity with changed content and verify conflict/rejection.
 - Verify authorized users can inspect quarantined operations and unauthorized roles cannot resolve them.
 - Verify retry exhaustion, quarantine or diagnostic cleanup never silently deletes the underlying business operation or audit evidence.
+
+
+## Synchronization monitoring acceptance scenarios (DEC-022)
+
+These scenarios are planned and require execution evidence before being marked passed:
+- Verify queue views distinguish pending, accepted, blocked, failed and quarantined operations accurately.
+- Verify pending-age warnings activate only at configured thresholds.
+- Verify repeated failures and unresolved conflicts notify authorized staff and do not expose restricted details to unauthorized roles.
+- Verify each POS device reports its last successful synchronization accurately.
+- Verify the owner dashboard summarizes synchronization health across the business.
+- Verify duplicate alert suppression prevents repeated identical notifications within the configured suppression policy.
+- Verify threshold changes take effect according to the approved configuration rules.
+- Verify alerts and monitoring never modify or approve sales, payments, refunds, inventory or financial records.
+- Verify monitoring remains available without bypassing business isolation, authorization or audit controls.
