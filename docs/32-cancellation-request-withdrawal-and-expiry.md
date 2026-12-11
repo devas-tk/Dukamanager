@@ -72,3 +72,8 @@ No numeric expiry duration or new role permission is approved by this decision.
 ## 7. Authorization boundary
 
 DEC-039 approves request withdrawal and expiry policy direction only. It does not authorize application implementation, production database migrations, production integrations, deployment or live data changes.
+
+
+## DEC-040 — Expiry and withdrawal notifications
+
+The owner approved notifications for withdrawal, expiry and approaching expiry, plus pending reminders, under [Document 33](33-cancellation-workflow-notifications-and-reminders.md). Notifications do not alter request state, extend expiry deadlines or change the underlying operation. Reminders stop when the request is withdrawn, expires or otherwise reaches a terminal outcome.
