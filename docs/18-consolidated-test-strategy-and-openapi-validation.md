@@ -556,3 +556,8 @@ Add planned tests for the approved 4-hour and 12-hour pending reminders, 24-hour
 ## DEC-043 — Approver assignment and fallback acceptance coverage
 
 Planned tests must verify primary selection only from currently eligible users in the correct business/shop scope; immediate primary notification; fallback notification only after the configured interval and only to currently eligible users; owner-only routing; audited owner reassignment; handling when the primary loses permission; cashier self-approval prevention; immediate authorization/request-state recheck before decision; concurrency-safe single-winner finalization; no permission grant from notification or fallback; interaction with DEC-042 reminders and quiet hours; duplicate suppression; and separation of notification status from cancellation/business state. Tests are planned, not executed. See document 36.
+
+
+## DEC-044 — No eligible approver acceptance coverage
+
+Planned tests must verify that no eligible manager leaves the request pending and notifies the owner; owner-only requests never route to a manager; revoked permissions remove users from eligibility; newly eligible approvers are assigned under DEC-043; no timeout or lack of response auto-approves or auto-cancels; applicable DEC-042 reminders remain informational; original request/evidence remains preserved; authorization is rechecked before decisions; and all assignment/escalation events are attributable and auditable. Tests are planned, not executed. See document 37.
