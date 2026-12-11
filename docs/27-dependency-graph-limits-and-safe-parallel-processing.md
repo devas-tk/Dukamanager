@@ -1,6 +1,6 @@
 # 27 — Dependency Graph Limits and Safe Parallel Processing
 
-**Status:** Detailed technical-design proposal. DEC-033 dependency types and relational enforcement direction approved by the owner on 11 December 2026. This document proposes graph bounds and safe scheduling principles; numeric limits and implementation details require owner review. No implementation, production migration or deployment is authorized.
+**Status:** Detailed technical design. DEC-033 dependency types and relational enforcement direction, and DEC-034 graph limits and initial concurrency policy, were approved by the owner on 11 December 2026. Remaining scheduler, override and implementation details require further review. No implementation, production migration or deployment is authorized.
 
 ## 1. Why graph limits matter
 
@@ -21,7 +21,7 @@ I recommend configurable server-side limits rather than hard-coding values into 
 | Limit | Proposed starting policy | Reason |
 |---|---|---|
 | Maximum direct prerequisites per operation | 20 | Prevents a single operation from depending on an unbounded set. |
-| Maximum dependency-chain depth | 50 | Bounds traversal and helps detect pathological chains. |
+| Maximum dependency-chain depth | 25 | Bounds traversal and helps detect pathological chains. |
 | Maximum operations in one submitted sync batch | 100 | Limits request size and transaction pressure; batch processing must still commit domain operations atomically. |
 | Maximum dependency edges created in one batch | 500 | Bounds graph validation work. |
 
@@ -77,14 +77,19 @@ Priority classes influence scheduling but cannot bypass dependencies. Within an 
 9. Demonstrate fairness under sustained eligible queue load.
 10. Verify backpressure without silent data loss.
 
-## 9. Owner decisions still required
+## 9. DEC-034 owner-approved constraints and remaining decisions
 
-- Approve or revise proposed numeric limits (20 direct prerequisites, depth 50, batch 100 operations, 500 edges).
-- Decide whether limits are global defaults with per-business overrides or fixed service limits.
-- Approve per-device/per-business parallelism and fairness policy.
+- **Approved:** maximum 20 direct prerequisites, dependency-chain depth 25, 100 new operations per synchronization batch and 500 new dependency edges per batch.
+- Decide whether approved limits are global service limits or allow owner-controlled per-business overrides; no overrides are approved yet.
+- **Approved:** initially one active mutating synchronization operation per POS device and up to two independent mutating operations per business across devices. Fairness and backpressure are required; exact scheduler algorithm remains open.
 - Approve domain resource-conflict keys and scheduling granularity.
 - Define how an over-limit graph is corrected while preserving immutable original submission evidence.
 
 ## 10. Scope boundary
 
-This document is a proposal only. DEC-033 does not approve numeric graph limits, exact concurrency counts, a final scheduler algorithm, implementation, production migrations or deployment. Those require separate owner decisions and verification through load, concurrency, recovery and security testing.
+This document is a proposal only. DEC-034 approves the numeric graph limits and initial concurrency policy stated above, but not a final scheduler algorithm, implementation, production migrations or deployment. Those require separate owner decisions and verification through load, concurrency, recovery and security testing.
+
+
+### DEC-034 — Owner approval
+
+**Approved by owner on 11 December 2026.** Approved limits: 20 direct prerequisites per operation; dependency-chain depth 25; 100 new operations per synchronization batch; 500 new dependency edges per batch. Initial concurrency: one active mutating synchronization operation per POS device and up to two independent mutating operations per business across devices. Shared-resource conflicts must be coordinated; dependency order, fairness and backpressure are mandatory. Over-limit work is not silently truncated or deleted. These limits remain subject to load/concurrency/recovery/security validation before any increase. No implementation, production migration or deployment is authorized.
