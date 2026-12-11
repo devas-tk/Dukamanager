@@ -42,3 +42,14 @@ Inspect returned items before restocking. Record accepted, damaged or rejected d
 
 ## Cashier shift controls
 Record opening float, cash sales/refunds and authorized cash movements. Calculate expected closing cash server-side. Capture actual counted cash separately. Flag variances for manager review and audit all adjustments.
+
+
+## Offline synchronization ordering and interruption (DEC-019)
+
+**Owner-approved direction:** Synchronization validates the authenticated user session and enrolled device before processing queued business operations. It then performs required catalog/configuration/version checks and processes queued operations in dependency order. Sales and their dependent records must be treated as coherent logical operations; payment evidence, stock effects and receipt assignment must follow the applicable server-side transaction and verification rules rather than being independently replayed into inconsistent states.
+
+Each operation retains its stable identity and is idempotent. An exact replay returns its previously recorded outcome. If synchronization is interrupted, already committed outcomes remain durable; uncommitted operations remain queued or visibly pending and can be retried safely. A failed operation must not cause later dependent operations to be silently discarded or accepted out of order. Independent operations may proceed only where doing so cannot violate their dependencies or business invariants.
+
+Synchronization must preserve queued records and expose their state (for example accepted, pending, blocked, conflict or rejected) to authorized users. It must not treat a client-side success indicator as proof of server acceptance.
+
+**Still open:** exact queue envelope/schema, dependency representation, whether independent queue branches may proceed after a failure, retry/backoff and expiry policy, batch sizing, progress UX, and detailed payment-provider reconciliation behavior. These require further technical design.
