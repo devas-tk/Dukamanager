@@ -94,3 +94,8 @@ Expected-return-time sharing with managers is disabled by default for each new d
 ## DEC-052 — Manager audience
 
 When the owner explicitly enables expected-return-time sharing for a declaration, the owner may choose all authorized managers in scope or selected eligible managers. Cashiers never see the time. This disclosure audience does not grant approval authority or change owner-only approval requirements. See document 45.
+
+
+## DEC-053 — Audience maintenance during owner unavailability
+
+If a selected manager becomes ineligible, their disclosure access stops and the owner is notified. No manager may automatically replace them or change the owner's audience while the owner is unavailable. Owner-only approval authority remains with the owner. See document 46.
