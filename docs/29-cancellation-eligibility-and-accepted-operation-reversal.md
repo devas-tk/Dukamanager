@@ -62,3 +62,8 @@ These details require further technical design and must not be inferred during i
 ## 6. Authorization boundary
 
 This decision approves architecture and specification only. It does not authorize application implementation, production database migrations, production integrations, deployment or live data changes.
+
+
+## DEC-037 — Operation-specific eligibility matrix
+
+The owner approved the operation-category eligibility direction in [Document 30](30-operation-specific-cancellation-eligibility-matrix.md). Drafts, queued sales, stock-count submissions and purchase orders may be eligible before acceptance subject to their business preconditions. Goods receipts and inventory adjustments are restricted once accepted; payments and refunds require authoritative provider-state verification and elevated controls; original security/audit evidence is never erased. Cancellation never cascades to dependents. Exact subtype rules and API/state contracts remain open.
