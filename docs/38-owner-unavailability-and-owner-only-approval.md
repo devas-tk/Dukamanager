@@ -89,3 +89,8 @@ Managers may see an owner's scheduled expected return time only when the owner e
 ## DEC-051 — Expected-return-time default
 
 Expected-return-time sharing with managers is disabled by default for each new declaration. The owner may explicitly enable it per declaration. Cashiers never see the time. This disclosure preference does not create manager fallback or alter owner-only approval requirements. See document 44.
+
+
+## DEC-052 — Manager audience
+
+When the owner explicitly enables expected-return-time sharing for a declaration, the owner may choose all authorized managers in scope or selected eligible managers. Cashiers never see the time. This disclosure audience does not grant approval authority or change owner-only approval requirements. See document 45.
