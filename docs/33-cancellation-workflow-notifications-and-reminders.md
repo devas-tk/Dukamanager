@@ -86,3 +86,8 @@ DEC-040 approves the cancellation-workflow notification events and safeguards. D
 ## 9. DEC-042 update
 
 The owner approved the initial reminder and escalation policy in DEC-042. Routine reminders are scheduled after 4 and 12 hours; unresolved requests are escalated to the owner after 24 hours, with a further reminder after 48 hours. Default quiet hours are 9:00 PM–7:00 AM, during which routine reminders are deferred. The owner may configure intervals and quiet hours. Reminders stop at terminal outcomes and do not extend expiry or change request/business state. See [Document 35](35-notification-reminder-quiet-hours-and-escalation-policy.md). Exact timezone, configuration bounds and scheduling/API details remain open.
+
+
+## DEC-043 — Approver assignment and fallback
+
+The owner approved a hybrid primary-approver/fallback policy. Select the primary from users who currently hold the required permission in the relevant business/shop scope and notify that person immediately. If no action occurs within a configurable fallback interval, notify other currently eligible approvers. The owner may reassign the primary approver; owner-only cases remain assigned to the owner. Recheck authorization before a decision, prohibit cashier self-approval, and enforce a single committed decision. Fallback notifications do not grant authority. See [Document 36](36-approver-assignment-and-fallback-policy.md). The fallback interval, tie-break and reassignment details remain open.
