@@ -58,3 +58,8 @@ DEC-049 approves this visibility matrix as the starting policy only. It does not
 ## DEC-050 — Owner-controlled expected return time
 
 The matrix is refined by DEC-050: the owner may enable sharing of the scheduled return time with authorized managers in scope. When disabled, managers receive operational status only. Cashiers never receive the time. This is a disclosure preference, not a permission or delegation change. See document 43.
+
+
+## DEC-051 — Default for expected-return-time disclosure
+
+The owner-controlled manager disclosure described in DEC-050 is disabled by default for every new declaration. Only explicit per-declaration owner opt-in enables manager visibility; cashiers never receive the time. See document 44.
