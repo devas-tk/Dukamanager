@@ -137,3 +137,12 @@ Record operation receipt, identity, device/user/business scope, canonicalization
 ## 13. Scope boundary
 
 DEC-030 approves the lifecycle and transition principles only. It does not approve new manager overrides, exception delegations, retention periods, retry numeric settings, local encryption/key custody settings, implementation, production migrations, external provider configuration or deployment. These require detailed design and, where sensitive, separate owner approval.
+
+## DEC-035 — Failure, cancellation and recovery rules
+
+- A prerequisite in a failed/rejected state does not automatically cancel or delete dependent operations. Dependents remain blocked pending correction, investigation or explicit cancellation.
+- A corrected prerequisite is represented by a new linked operation; it does not overwrite the original operation.
+- Acceptance of the corrected prerequisite is necessary but not sufficient to release dependents. Each dependent is revalidated before transition to a processable state.
+- Cancellation is an explicit, permission-checked and auditable lifecycle action. It preserves the original operation and evidence.
+- The submitted dependency declaration is immutable during ordinary synchronization. A valid correction is separately recorded and checked.
+- Exact mapping to the existing synchronization states, including whether cancellation needs a dedicated terminal state or linked resolution outcome, remains open.
