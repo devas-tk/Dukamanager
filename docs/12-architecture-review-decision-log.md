@@ -75,3 +75,6 @@ The owner has approved the listed operating decisions and formally approved the 
 
 
 - **DEC-018 approved:** no silent last-write-wins for sales, payments or inventory; server state is authoritative; exact idempotent duplicates return their original result; altered-content replays and conflicting submissions are rejected or reviewed. Manager review is limited to authorized ordinary operational conflicts and cannot bypass financial/security controls. Resolution is evidence-backed, auditable and preserves original records. Detailed taxonomy and permissions remain open.
+
+
+- **DEC-019 approved:** validate session and enrolled-device status before sync; perform prerequisite version checks; process queued operations in dependency order; preserve stable operation identity/idempotency; keep committed outcomes durable and uncommitted work pending on interruption; never silently discard dependent records or accept them out of order. Independent operations may proceed only when safe. Detailed queue scheduling and retry mechanics remain open.
