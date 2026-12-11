@@ -531,3 +531,8 @@ Add planned tests for the approved operation-specific eligibility matrix in [Doc
 ## DEC-038 — Cancellation request/approval acceptance coverage
 
 Add planned tests for [Document 31](31-cancellation-request-and-approval-workflow.md): request submission does not itself cancel; unknown-outcome lookup; eligibility and dependency-impact checks; permission and approval gates; elevated owner-approval boundaries; immediate pre-execution revalidation; stale-fact rejection/re-review; attributable request/approval/rejection/execution audit events; idempotent retries/interruption; and required audit persistence failure. Tests are planned, not executed. Exact API/state and permission contracts remain open.
+
+
+## DEC-039 — Request withdrawal/expiry acceptance coverage
+
+Add planned tests for [Document 32](32-cancellation-request-withdrawal-and-expiry.md): authorized versus unauthorized withdrawal; withdrawal/expiry closing only the request; no automatic cancellation or dependency release; fresh request identity and fresh approvals; no withdrawal after durable execution; concurrent withdrawal/expiry/execution race safety; idempotent expiry retries; preserved request/approval history; and required audit persistence. Tests are planned, not executed. Numeric expiry policy and exact API/state contracts remain open.
