@@ -337,3 +337,19 @@ Each operation retains a stable identity and is idempotent. On interruption, com
 **Still open:** queue schema and dependency representation, independent-branch scheduling, retry/backoff/expiry, batch sizing, progress UX and detailed provider reconciliation.
 
 **Scope boundary:** This approves the synchronization direction, not the detailed queue algorithm or implementation authorization.
+
+
+### DEC-020 — Offline queue prioritization
+
+**Status:** **Approved — owner explicitly approved on 11 December 2026.**
+
+The queue uses three scheduling classes:
+- **Critical:** sales, payments and inventory-affecting operations.
+- **Operational:** stock counts, purchase receipts and other operational updates.
+- **Informational:** non-critical notifications and analytics updates.
+
+Priority is a scheduling preference only. It never overrides dependency order, authorization, idempotency, atomicity or server-side business rules. A payment cannot run before its prerequisite sale. Blocked/conflicted prerequisites keep dependent operations blocked; independent operations may proceed only when safe.
+
+**Still open:** exact operation mapping, fairness/starvation prevention, priority aging, queue capacity/backpressure, batch limits and critical sub-priorities.
+
+**Scope boundary:** This approves the priority classes and safety rule, not the detailed scheduling algorithm or implementation authorization.
