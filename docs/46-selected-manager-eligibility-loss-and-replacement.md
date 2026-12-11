@@ -58,3 +58,8 @@ Tests must verify immediate access removal on loss of role, permission, account 
 ## 7. Authorization boundary
 
 DEC-053 approves the hybrid access-removal and owner-notification policy only. It does not authorize automatic substitution, backup-manager preselection, permission delegation, implementation, production database migrations, external notification providers, live notification delivery, deployment or live data changes.
+
+
+## DEC-054 — No backup preselection
+
+DEC-054 confirms that the initial release will not support backup-manager preselection. When a selected manager becomes ineligible, access stops and the owner is notified; the owner must manually choose a replacement or change the audience. No automatic substitution occurs, and owner unavailability does not transfer audience control. See document 47.
