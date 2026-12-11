@@ -94,3 +94,8 @@ The owner approved a hybrid policy: one currently eligible primary approver rece
 ## DEC-044 — No eligible approver
 
 If no eligible manager is available, the request remains pending and the owner is notified. Owner-only cases remain routed to the owner. Applicable DEC-042 reminders and escalations continue subject to quiet hours and terminal-state suppression; no reminder or escalation changes request state or creates approval authority. See [Document 37](37-no-eligible-approver-pending-and-escalation-policy.md).
+
+
+## DEC-045 — Owner-only requests
+
+Reminder and escalation schedules remain informational. Owner unavailability does not authorize manager fallback, auto-approval or auto-cancellation. The owner-only request remains pending until an authorized decision or a separately approved mechanism exists. See [Document 38](38-owner-unavailability-and-owner-only-approval.md).
