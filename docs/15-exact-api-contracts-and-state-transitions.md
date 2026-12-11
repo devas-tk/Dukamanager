@@ -392,3 +392,11 @@ The approved dependency types are `requires_accepted_operation`, `requires_domai
 - Cancellation must be an explicit command with authorization, reason/evidence as required, and an auditable outcome. It must not mutate or erase the original submitted payload.
 - Submitted dependency edges are immutable in ordinary processing. Any permitted correction must be separately represented and validated.
 - Exact endpoint names, request/response fields, cancellation eligibility and domain-specific revalidation rules remain open for contract design.
+
+## DEC-036 — Cancellation eligibility and accepted-operation reversal
+
+- Cancellation is considered only for operations not yet accepted by the server and only after eligibility, authorization and dependency-impact checks.
+- An unknown submission outcome must be resolved by querying the durable server result with the original operation identity before any cancellation decision.
+- Accepted operations remain immutable. Corrective actions use linked domain workflows such as returns, refunds, reversals or inventory adjustments.
+- Cancellation must not cascade to dependent operations.
+- Exact endpoints, states, event names, request/response fields and operation-specific correction mapping remain open.
