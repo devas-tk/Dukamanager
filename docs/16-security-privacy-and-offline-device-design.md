@@ -297,3 +297,18 @@ The owner approved the following principles:
 - Preserve the original stable operation/idempotency identity across every retry. If the server already committed the operation but the response was lost, replay must return the original durable outcome without duplicate business effects.
 
 The retry limit, delay schedule, error taxonomy, quarantine permissions/workflow, alert thresholds and diagnostic retention remain open technical-design items.
+
+
+## Synchronization monitoring and alerting (DEC-022)
+
+The owner approved operational visibility for offline synchronization:
+- Display operation states: pending, accepted, blocked, failed and quarantined.
+- Generate configurable age warnings for operations that remain pending.
+- Notify authorized staff about repeated failures and unresolved conflicts.
+- Display each enrolled POS device's last successful synchronization.
+- Provide the owner with a business-wide synchronization-health view.
+- Apply role-based visibility to device and operation details.
+- Suppress duplicate/noisy alerts and support configurable thresholds.
+- Monitoring is read-only with respect to business transactions. Alerts must never trigger automatic changes to sales, payments, stock or financial records.
+
+Exact thresholds, channels, escalation, retention, field-level permissions and refresh behavior remain detailed-design items.
