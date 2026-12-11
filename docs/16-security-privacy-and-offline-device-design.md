@@ -439,3 +439,8 @@ Apply the approved role-specific owner-unavailability matrix in document 42. Ser
 ## DEC-050 — Expected-return-time disclosure control
 
 The owner-controlled sharing preference in document 43 must be enforced server-side. When disabled, the scheduled end time must not be sent to manager clients. Cashier responses never include it. Recheck current role, business/shop scope and sharing preference on every read and linked-view access; prevent stale cache disclosure; audit preference changes and protected access. Personal reasons and sensitive account-security information remain separately restricted. Disclosure grants no workflow authority.
+
+
+## DEC-051 — Privacy-preserving default
+
+For every new owner-unavailability declaration, expected-return-time sharing must default to false on the server, including when the client omits the field. The scheduled time must not be sent to manager clients unless the owner explicitly enables sharing for that declaration and the manager is currently authorized within scope. Cashiers never receive it. Recheck authorization and preference on every read/link, prevent stale cache disclosure, and audit preference changes/protected access. See document 44.
