@@ -87,3 +87,8 @@ These details are not approved by implication and must be resolved before implem
 ## 8. Authorization boundary
 
 DEC-038 approves the cancellation request and approval workflow architecture only. It does not authorize application implementation, production database migrations, production integrations, deployment or live data changes.
+
+
+## DEC-039 — Withdrawal and expiry of requests
+
+The owner approved the request withdrawal/expiry policy in [Document 32](32-cancellation-request-withdrawal-and-expiry.md). A request may be withdrawn before final execution subject to authorization and current state, or expire after an authorized configurable period. Neither withdrawal nor expiry cancels the underlying operation or automatically changes dependent operations. A new request requires fresh checks and approvals. Preserve request history and ensure concurrency-safe terminal outcomes.
