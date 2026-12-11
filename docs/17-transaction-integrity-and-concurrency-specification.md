@@ -293,3 +293,15 @@ Alert thresholds and operational ownership are to be set during deployment desig
 - Priority never overrides authorization, idempotency, atomic transaction boundaries, payment verification, stock/expiry checks, receipt sequencing or any other server-side business invariant.
 - Independent operations may be scheduled separately only where doing so cannot violate dependency or business-integrity rules.
 - Scheduling must not silently discard lower-priority records. Fairness/starvation prevention and queue backpressure are required design considerations; exact mechanisms remain open.
+
+
+## Retry and failure integrity (DEC-021)
+
+- Classify failures so transient infrastructure/connectivity failures can be retried, while unchanged permanent validation or business-rule failures are not retried indefinitely.
+- Apply automatic retries to transient failures with increasing delays. Exact delay schedule, jitter and maximum attempt count remain configurable design decisions.
+- Route detected transaction conflicts to authorized review; do not treat a conflict as a transient failure or blindly replay it.
+- Persist attempt count, timestamps, failure category and outcome for each operation.
+- At the configured retry limit, stop automatic retries and quarantine the operation for authorized review. Preserve the operation and diagnostic evidence; never silently delete or abandon it.
+- Reuse the original stable operation/idempotency identity and canonical payload on every retry. A changed payload under the same identity is a conflict.
+- If the server committed an operation but its response was lost, an exact retry returns the original durable result and creates no duplicate sale, payment, refund, receipt or inventory movement.
+- Retry state changes and accepted business effects must remain durable and safe across process restarts and interrupted connections.
