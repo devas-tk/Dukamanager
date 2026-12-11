@@ -526,3 +526,8 @@ Planned tests (not yet implemented or executed):
 ## DEC-037 — Cancellation eligibility acceptance coverage
 
 Add planned tests for the approved operation-specific eligibility matrix in [Document 30](30-operation-specific-cancellation-eligibility-matrix.md): eligible versus restricted operation categories; unknown-outcome lookup before cancellation; accepted-operation immutability and linked corrections; authoritative payment/refund provider-state checks; dependency impact without cascade; permission and owner-escalation boundaries; idempotent retries/interruption; preservation of original payload, digest and evidence; and required audit failure behavior. These tests are planned, not executed. Exact subtype rules and contracts remain open.
+
+
+## DEC-038 — Cancellation request/approval acceptance coverage
+
+Add planned tests for [Document 31](31-cancellation-request-and-approval-workflow.md): request submission does not itself cancel; unknown-outcome lookup; eligibility and dependency-impact checks; permission and approval gates; elevated owner-approval boundaries; immediate pre-execution revalidation; stale-fact rejection/re-review; attributable request/approval/rejection/execution audit events; idempotent retries/interruption; and required audit persistence failure. Tests are planned, not executed. Exact API/state and permission contracts remain open.
