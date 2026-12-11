@@ -154,3 +154,8 @@ DEC-030 approves the lifecycle and transition principles only. It does not appro
 - Accepted is a terminal outcome for that operation identity. Do not erase or rewrite the accepted operation; use a linked domain correction workflow.
 - Cancellation does not automatically cancel dependent operations. Preserve them for independent review and resolution.
 - Exact state/event representation and operation-specific eligibility remain open.
+
+
+## DEC-037 — Cancellation eligibility constraints
+
+The owner approved the operation-specific cancellation eligibility direction in [Document 30](30-operation-specific-cancellation-eligibility-matrix.md). The future state machine must distinguish eligible unaccepted cancellation, rejected/ineligible cancellation, unresolved outcome requiring durable lookup, and accepted operations requiring linked domain correction. Cancellation must not cascade to dependents. Payment/refund operations require authoritative provider-state handling. Exact state and event names remain open.
