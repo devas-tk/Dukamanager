@@ -454,3 +454,8 @@ Expected-return-time sharing is disabled by default. When explicitly enabled, th
 ## DEC-053 — Selected-manager eligibility loss
 
 Immediately stop expected-return-time disclosure when a selected manager loses current role, permission, account eligibility or business/shop scope. Do not automatically substitute another manager. Notify the owner through the approved in-app channel, without sensitive account-security details. Restored eligibility must not silently restore access; require owner confirmation/reselection. If no selected eligible managers remain, disclose to no manager. Managers cannot change the audience while the owner is unavailable. Audit eligibility observation, notification outcomes and owner changes. See document 46.
+
+
+## DEC-054 — No backup preselection in initial release
+
+Do not support backup-manager nominations or automatic substitution for expected-return-time disclosure in the initial release. On selected-manager eligibility loss, revoke access and notify the owner; only the owner may manually update the audience. Owner unavailability does not transfer audience control. See document 47.
