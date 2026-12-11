@@ -571,3 +571,8 @@ Planned tests must verify that owner-only requests remain pending when the owner
 ## DEC-046 — Owner-unavailability detection acceptance coverage
 
 Planned tests must verify owner-declared unavailability and owner-controlled ending/updating; objective account-access failures are represented distinctly from owner declarations; inactivity, missed notifications and delayed responses alone do not set unavailable status; status never grants approval authority or changes owner-only request state; sensitive account-security details are role-restricted; and declarations/detections/changes are attributable and auditable. Tests are planned, not executed. See document 39.
+
+
+## DEC-047 — Declaration duration and expiry acceptance coverage
+
+Planned tests must verify scheduled and open-ended declarations; automatic expiry at the scheduled instant; owner-initiated early ending and extension; pre-expiry warning and duplicate suppression; warning suppression after early end/replacement; timezone-safe behavior; concurrency between owner edits and expiry; and proof that declaration expiry never changes pending requests or approval authority. Tests are planned, not executed. See document 40.
