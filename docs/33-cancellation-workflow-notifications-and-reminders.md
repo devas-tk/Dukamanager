@@ -91,3 +91,8 @@ The owner approved the initial reminder and escalation policy in DEC-042. Routin
 ## DEC-043 — Approver assignment and fallback
 
 The owner approved a hybrid primary-approver/fallback policy. Select the primary from users who currently hold the required permission in the relevant business/shop scope and notify that person immediately. If no action occurs within a configurable fallback interval, notify other currently eligible approvers. The owner may reassign the primary approver; owner-only cases remain assigned to the owner. Recheck authorization before a decision, prohibit cashier self-approval, and enforce a single committed decision. Fallback notifications do not grant authority. See [Document 36](36-approver-assignment-and-fallback-policy.md). The fallback interval, tie-break and reassignment details remain open.
+
+
+## DEC-044 — No eligible approver available
+
+When no eligible manager exists for a manager-approvable cancellation request, notify the owner that approval coverage is unavailable and keep the request pending. Owner-only requests remain routed to the owner; no substitute approver is inferred. Recheck current eligibility as permissions, scope or assignments change. Notifications and reminders remain informational and cannot approve, reject or cancel. See [Document 37](37-no-eligible-approver-pending-and-escalation-policy.md).
