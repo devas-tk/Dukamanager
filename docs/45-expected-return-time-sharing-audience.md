@@ -66,3 +66,8 @@ DEC-052 approves only the all-or-selected-manager audience policy for per-declar
 ## DEC-053 — Eligibility loss and audience replacement
 
 If a selected manager loses current eligibility, disclosure stops immediately. No automatic replacement occurs; the owner is notified to review the audience. Restored eligibility does not silently restore access; owner confirmation/reselection is required. If no selected eligible managers remain, no manager receives the time. See document 46.
+
+
+## DEC-054 — Backup-manager policy
+
+The initial release does not support preselected backup managers. Following selected-manager eligibility loss, the owner must manually update the audience; no automatic substitution occurs. See document 47.
