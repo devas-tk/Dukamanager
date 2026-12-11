@@ -57,3 +57,8 @@ DEC-043 approves the hybrid approver-assignment and fallback direction only. It 
 ## DEC-044 — No eligible approver
 
 If no currently eligible approver can be selected, do not force an assignment or grant authority. Keep the cancellation request pending, preserve its evidence and notify the owner when no eligible manager exists. Owner-only cases remain with the owner and are not silently delegated. Re-evaluate eligibility when permissions, scope or assignments change; when an eligible approver becomes available, resume this document's primary/fallback process. See [Document 37](37-no-eligible-approver-pending-and-escalation-policy.md).
+
+
+## DEC-045 — Owner-only approval boundary
+
+The primary/fallback process in this document applies only among users already eligible for the relevant approval. It does not authorize fallback from an owner-only case to a manager. If the owner is unavailable, keep the request pending; do not silently delegate. See [Document 38](38-owner-unavailability-and-owner-only-approval.md).
