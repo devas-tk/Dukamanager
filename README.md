@@ -145,3 +145,7 @@ Implementation, production migrations and deployment remain separately gated.
 ## DEC-037 — Operation-specific cancellation eligibility (approved 12 December 2026)
 
 The owner approved a conservative cancellation eligibility matrix. Only eligible not-yet-accepted operations may be cancelled through an explicit authorized, attributable and audited action. Unknown outcomes must be resolved by durable server lookup; accepted operations remain immutable and require linked domain correction workflows. Cancellation never cascades to dependents, and payment/refund status requires authoritative provider verification. The detailed approved matrix and safeguards are in [Document 30](docs/30-operation-specific-cancellation-eligibility-matrix.md). This remains design-only; implementation, production migrations and deployment are separately gated.
+
+## DEC-038 — Cancellation request and approval workflow (approved 12 December 2026)
+
+The owner approved a controlled workflow: request with reason; authoritative status and eligibility checks; dependency-impact review; permission assessment; authorized approval where required; revalidation immediately before execution; and an attributable, audited final outcome. A request alone never cancels an operation. Changed facts stop execution and require review. See [Document 31](docs/31-cancellation-request-and-approval-workflow.md). Exact permission keys, separation-of-duties rules, approval thresholds, expiry and API contracts remain open. Design only; implementation and production changes remain separately gated.
