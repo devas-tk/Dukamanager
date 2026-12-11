@@ -67,3 +67,8 @@ This decision approves architecture and specification only. It does not authoriz
 ## DEC-037 — Operation-specific eligibility matrix
 
 The owner approved the operation-category eligibility direction in [Document 30](30-operation-specific-cancellation-eligibility-matrix.md). Drafts, queued sales, stock-count submissions and purchase orders may be eligible before acceptance subject to their business preconditions. Goods receipts and inventory adjustments are restricted once accepted; payments and refunds require authoritative provider-state verification and elevated controls; original security/audit evidence is never erased. Cancellation never cascades to dependents. Exact subtype rules and API/state contracts remain open.
+
+
+## DEC-038 — Request and approval workflow
+
+The owner approved the cancellation request/approval workflow in [Document 31](31-cancellation-request-and-approval-workflow.md). A request is distinct from cancellation and must not itself alter operation state. The workflow checks authoritative status, eligibility and dependency impact, enforces existing permissions, obtains approval where required, revalidates immediately before execution and records the outcome. Accepted operations still require linked domain corrections; dependent operations are not automatically cancelled.
