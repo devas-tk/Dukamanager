@@ -344,3 +344,11 @@ A plain hash does not independently protect against a privileged database actor 
 Business actions and their required audit events should be coordinated transactionally where they share the same database transaction boundary, so a committed action does not silently lack its required audit evidence. PostgreSQL is the initial operational audit store. Separately controlled protected backups/archive, periodic cryptographic verification and protected checkpoints provide additional resilience. Sensitive audit views/exports, permission changes, integrity checks and unauthorized modification attempts must be attributable and monitored.
 
 **Still open:** exact transaction boundaries and failure policy for audit-write failure, archive/checkpoint architecture, independent control of archive credentials, verification cadence, privileged-administrator controls, monitoring/escalation, retention and recovery testing. This decision does not authorize implementation or production migrations.
+
+## Audit-write failure semantics (DEC-028)
+
+**Owner-approved direction:** A critical business action whose completion requires an audit event must not commit unless that event is durably persisted. When both records are handled within one PostgreSQL transaction, the business change and required audit event commit atomically; failure to write the audit event causes rollback. Application roles and workflows must not offer an ordinary-user bypass.
+
+The independent archive/backup is asynchronous protection, not a prerequisite for each business transaction. If archival fails after the operational audit event commits, retain the operational record, record retry state, retry idempotently and alert the owner on persistent failure. Do not roll back the already committed business action merely because the separate archive is temporarily unavailable.
+
+**Still open:** exact critical-action inventory, cross-boundary transactional-outbox semantics, failure classification, retry/backoff, alert thresholds, degraded-mode behavior and recovery testing. This decision does not authorize implementation or production migrations.
