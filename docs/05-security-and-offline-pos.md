@@ -105,3 +105,16 @@ Every retry must retain the original stable operation/idempotency identity. If t
 Elevated financial, payment-verification, inventory-integrity, security or privacy exceptions require owner authorization unless a separate, explicitly approved delegation policy states otherwise. Every investigation, proposal, approval, rejection and resolution must be attributable and auditable. Original submitted operations and evidence remain preserved; corrections use linked, auditable actions rather than silent edits.
 
 **Still open:** exact permission keys, case assignment and escalation, separation-of-duties rules, approval thresholds, evidence requirements, response time targets and emergency handling. This decision does not authorize unrestricted manager overrides or implementation.
+
+## Evidence required for offline conflict resolution (DEC-025)
+
+**Status: Approved by owner on 11 December 2026.** A conflict case must retain a proportionate evidence package sufficient to explain what was submitted, why the server held or rejected it, what was investigated and how the final decision was reached. As applicable, capture:
+- Original stable operation ID and enrolled POS device ID.
+- Original submitted transaction/envelope and its payload hash, preserving the original rather than silently editing it.
+- Server-side rejection/conflict reason and relevant validation or state-version information.
+- Relevant authoritative stock, payment or transaction records needed to assess the case.
+- Investigator identity, explanation, supporting evidence and proposed resolution.
+- Approver identity and decision where approval is required.
+- Event timestamps and final resolution outcome, including any linked corrective action.
+
+Evidence access is role-controlled. Collect only information relevant to the conflict; mask or exclude unnecessary customer personal data and payment details. Evidence must not be treated as authority to bypass payment verification, inventory invariants or approval requirements. Exact evidence schema, retention, redaction and access rules remain detailed-design items. This approval does not authorize implementation.
