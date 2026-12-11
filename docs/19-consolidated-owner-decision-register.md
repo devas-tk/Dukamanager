@@ -417,3 +417,15 @@ PostgreSQL remains the initial operational audit store. The design adds separate
 **Still open:** archive provider and separation of duties, checkpoint design, verification cadence, privileged-administrator controls, monitoring/escalation, retention, key custody and recovery/restore procedures. These require detailed design and deployment evaluation.
 
 **Scope boundary:** Principles approved only; no implementation, production migration or deployment authorization.
+
+### DEC-028 — Audit failure and business-action consistency
+
+**Status: Approved by owner on 11 December 2026.**
+
+Critical business actions requiring audit evidence must fail closed if the required operational audit event cannot be persisted. Where the action and audit event share a database transaction, they commit atomically; audit-write failure rolls back the action. Ordinary users cannot bypass required audit logging.
+
+A later independent archive/backup failure does not undo an already committed business action. Preserve the operational event, record pending/failed archival state, retry safely and alert the owner if failure persists.
+
+**Still open:** critical-action catalogue, cross-service/outbox semantics, retry/backoff, alert thresholds, degraded-mode behavior and recovery procedures.
+
+**Scope boundary:** Principles approved only; no implementation, production migration or deployment authorization.
