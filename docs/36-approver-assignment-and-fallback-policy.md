@@ -52,3 +52,8 @@ Tests must verify eligible-user filtering by current permissions and scope; prim
 ## 7. Authorization boundary
 
 DEC-043 approves the hybrid approver-assignment and fallback direction only. It does not authorize new permission grants, application implementation, production database migrations, external notification provider selection or integration, live notification delivery, deployment or live data changes.
+
+
+## DEC-044 — No eligible approver
+
+If no currently eligible approver can be selected, do not force an assignment or grant authority. Keep the cancellation request pending, preserve its evidence and notify the owner when no eligible manager exists. Owner-only cases remain with the owner and are not silently delegated. Re-evaluate eligibility when permissions, scope or assignments change; when an eligible approver becomes available, resume this document's primary/fallback process. See [Document 37](37-no-eligible-approver-pending-and-escalation-policy.md).
