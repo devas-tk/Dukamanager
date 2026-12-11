@@ -110,3 +110,12 @@ The owner approved explicit directed dependency relationships referencing stable
 ## Approved dependency types and relational model (DEC-033)
 
 The approved dependency types are `requires_accepted_operation`, `requires_domain_record` and `requires_resolution`. Atomic domain workflows are explicitly separate from queue dependency edges. A dedicated relational dependency table is approved in principle, with foreign keys, unique edge constraints, self-reference prevention, valid-type constraints, same-business scope validation and concurrency-safe cycle prevention. Rejected prerequisites do not automatically satisfy or release dependents. Exact schema names and graph limits remain open. See document 27. No implementation is authorized.
+
+## DEC-035 — Preservation and correction of dependency records
+
+- Preserve original queued operation envelopes and dependency declarations when a prerequisite fails.
+- Do not cascade-delete, silently cancel or rewrite dependent queue records.
+- Corrections are new linked operations with new stable identities; the original operation remains unchanged.
+- Revalidate each dependent independently before it can resume.
+- Any explicit cancellation or authorized dependency correction is represented separately with actor, reason, timestamp and linked operation references.
+- Exact local queue representation and server persistence fields for cancellation/correction remain open.
