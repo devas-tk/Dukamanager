@@ -353,3 +353,16 @@ Priority is a scheduling preference only. It never overrides dependency order, a
 **Still open:** exact operation mapping, fairness/starvation prevention, priority aging, queue capacity/backpressure, batch limits and critical sub-priorities.
 
 **Scope boundary:** This approves the priority classes and safety rule, not the detailed scheduling algorithm or implementation authorization.
+
+
+### DEC-021 — Retry and failure handling
+
+**Status:** **Approved — owner explicitly approved on 11 December 2026.**
+
+Temporary failures receive automatic retries with increasing delays. Permanent validation/business-rule failures are not repeatedly retried unchanged. Conflicts go to authorized review. The system records attempts, timestamps, failure categories and outcomes. At the configured retry limit, automatic retries stop and the operation is quarantined for authorized review; the operation and its evidence are retained, never silently deleted.
+
+Every retry preserves the original stable operation/idempotency identity. If the server committed an operation but its response was lost, an exact retry returns the original durable result without duplicate business effects.
+
+**Still open:** error taxonomy, retry limit and delay schedule/jitter, quarantine permissions and resolution workflow, alert thresholds and diagnostic retention.
+
+**Scope boundary:** This approves retry/failure principles, not fixed retry settings, a finalized quarantine workflow or implementation authorization.
