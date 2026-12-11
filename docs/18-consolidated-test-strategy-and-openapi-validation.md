@@ -447,3 +447,17 @@ The following are planned acceptance tests; they are not yet implemented or exec
 - Tests explicitly consider privileged-administrator threats and document what the chosen independent archive/checkpoint controls can and cannot detect.
 
 **Still open:** storage/checkpoint implementation, test fixtures, failure semantics, verification schedule, alert workflow, privileged-admin test model, retention and recovery details. These are planned tests, not evidence of implementation or execution. DEC-027 does not authorize implementation.
+
+## DEC-028 — Audit failure acceptance scenarios
+
+The following are planned acceptance tests; they are not yet implemented or executed:
+
+- If a required audit event for a critical action cannot be persisted within the transaction, the business action rolls back and leaves no partial committed business state.
+- A committed critical action has its required operational audit event.
+- Ordinary users and application workflows cannot disable or bypass required audit logging.
+- A temporary independent archive failure does not reverse a valid committed business action or delete its operational audit event.
+- Failed archival remains visible, is retried without duplicate archive records, and triggers owner notification when configured persistence thresholds are exceeded.
+- Recovery after an archive outage reconciles retained operational events with the protected archive and preserves event identity and ordering.
+- Cross-boundary actions use a documented reliable delivery/outbox strategy so audit evidence is not silently lost.
+
+**Still open:** exact critical-action list, cross-service failure semantics, retry/backoff, alert thresholds, degraded-mode tests and recovery runbooks. These are planned tests, not evidence of implementation or execution. DEC-028 does not authorize implementation.
