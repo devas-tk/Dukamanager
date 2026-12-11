@@ -561,3 +561,8 @@ Planned tests must verify primary selection only from currently eligible users i
 ## DEC-044 — No eligible approver acceptance coverage
 
 Planned tests must verify that no eligible manager leaves the request pending and notifies the owner; owner-only requests never route to a manager; revoked permissions remove users from eligibility; newly eligible approvers are assigned under DEC-043; no timeout or lack of response auto-approves or auto-cancels; applicable DEC-042 reminders remain informational; original request/evidence remains preserved; authorization is rechecked before decisions; and all assignment/escalation events are attributable and auditable. Tests are planned, not executed. See document 37.
+
+
+## DEC-045 — Owner-unavailability acceptance coverage
+
+Planned tests must verify that owner-only requests remain pending when the owner is unavailable; managers, cashiers and system processes cannot satisfy owner-only approval through fallback; reminders and escalations do not change request state or grant authority; original evidence and dependency context remain preserved; and owner authorization/scope are rechecked before a decision. Any future delegation requires a separate approved policy. Tests are planned, not executed. See document 38.
