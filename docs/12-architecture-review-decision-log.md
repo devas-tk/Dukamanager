@@ -149,3 +149,12 @@ Archive delivery failure after a valid operational audit transaction commits doe
 **Still open:** provider/region and immutability features, retention/legal holds, canonical event schema and sequence scope, canonicalization and digest construction, signature format, key custody/rotation/recovery, administrator separation, verification cadence, retries/alerts, recovery objectives, cost and runbooks.
 
 **Scope boundary:** Option B architecture direction is approved only. Provider selection, retention activation, key-custody configuration, implementation, production migrations and deployment are not authorized by DEC-029.
+
+
+### DEC-030 — Offline operation lifecycle and state transitions
+
+**Status: Approved by owner on 11 December 2026.** The owner approved the proposed offline synchronization lifecycle and transition rules. Operations use distinct synchronization states: `queued`, `submitting`, `pending`, `accepted`, `retry_wait`, `blocked`, `conflict`, `rejected` and `quarantined`. Synchronization state is independent of sale/payment/domain state. Server acceptance is valid only after the authoritative transaction commits. Unknown outcomes require lookup by the original stable operation identity before retry. Retries preserve original identity/content; exact duplicate submissions return the original durable result, while altered-content reuse is rejected/held as an integrity conflict. Dependencies cannot be bypassed; permanent failures are not retried unchanged; conflicts/quarantine require controlled investigation; accepted/rejected outcomes are terminal for that exact operation identity, with corrections represented by separate linked actions. Electronic payment verification remains independent of synchronization acceptance.
+
+**Still open:** exact queue envelope and IndexedDB schema, dependency representation and cycle handling, API state/error mapping, retry limits/schedule, queue capacity/expiry, local storage protection, conflict case workflow, payment reconciliation details and acceptance test execution. See [Offline Synchronization State Machine](24-offline-synchronization-state-machine.md).
+
+**Scope boundary:** Lifecycle and transition principles only. No implementation, production migration, new permission delegation, numeric retention/retry setting or deployment is authorized.
