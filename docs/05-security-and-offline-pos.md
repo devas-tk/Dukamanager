@@ -91,3 +91,9 @@ Every retry must retain the original stable operation/idempotency identity. If t
 - Suppress duplicate/noisy alerts and allow thresholds to be configured.
 
 **Still open:** exact age thresholds, notification channels, alert grouping/escalation, retention, detailed role-to-field visibility, dashboard refresh strategy and offline presentation.
+
+## Unresolved-operation retention and preservation (DEC-023)
+
+**Owner-approved direction:** Unresolved offline operations and their supporting evidence must remain durably preserved for controlled investigation and recovery. Quarantined sales, payments and inventory-affecting operations must never be automatically deleted. Retention periods may differ by record category, but must be defined through a later legal, privacy and operational review; this decision does not approve numeric retention periods or indefinite retention of every diagnostic record. Approaching retention limits must be escalated to the owner rather than silently deleting unresolved evidence. Archival, resolution and any authorized disposal must be attributable and auditable. Access to retained payloads and personal data must follow data-minimization and role-based access controls.
+
+**Still open:** record-category retention schedules, legal holds, archival format, privacy minimization/redaction rules, access roles, disposal authorization and evidence-preservation requirements. No automatic deletion of unresolved financial or inventory operations is permitted.
