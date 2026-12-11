@@ -610,3 +610,8 @@ Planned tests must verify sharing defaults to false for new declarations, omitte
 ## DEC-052 — Audience selection acceptance coverage
 
 Planned tests must verify all-authorized mode includes only currently eligible managers in scope; selected mode includes only selected eligible managers; additions/removals and eligibility loss take effect on subsequent reads; cashiers never receive the time; open-ended declarations disclose no time; stale caches/previews do not leak it; changes are audited; and no authority or pending request state changes. Tests are planned, not executed. See document 45.
+
+
+## DEC-053 — Selected-manager eligibility tests
+
+Planned tests must verify immediate access removal after eligibility loss; no automatic substitution; owner notification without sensitive details; remaining selected eligible managers retain scoped access; zero eligible selections means no manager disclosure; restored eligibility requires owner confirmation; notification failure does not restore access; duplicate alerts are suppressed; and manager access never grants authority. Tests are planned, not executed. See document 46.
