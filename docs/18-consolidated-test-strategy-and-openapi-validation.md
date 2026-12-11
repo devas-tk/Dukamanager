@@ -461,3 +461,24 @@ The following are planned acceptance tests; they are not yet implemented or exec
 - Cross-boundary actions use a documented reliable delivery/outbox strategy so audit evidence is not silently lost.
 
 **Still open:** exact critical-action list, cross-service failure semantics, retry/backoff, alert thresholds, degraded-mode tests and recovery runbooks. These are planned tests, not evidence of implementation or execution. DEC-028 does not authorize implementation.
+
+
+
+## DEC-029 — Protected audit archive and recovery acceptance scenarios
+
+The following are planned tests; they are not yet implemented or executed:
+
+- Archive delivery survives worker restart and interruption without losing the durable pending record.
+- Repeated delivery of the same event ID and canonical digest produces one logical archive record and returns the original receipt.
+- Reuse of an event ID with altered content is quarantined and creates an attributable integrity alert; neither version is silently overwritten.
+- Archive outage leaves operational audit evidence and pending delivery intact and does not reverse a valid committed business action.
+- Lost acknowledgement is resolved by querying/retrying with the same event identity without duplicate archive records.
+- Signed checkpoint manifests verify their declared event range, count, digest, prior-checkpoint link and signature.
+- Altered, omitted, reordered or substituted archived events cause verification failure.
+- Invalid signatures, unavailable signing service and key rotation/recovery are handled without marking unverified checkpoints as verified.
+- Ordinary application/database credentials cannot administer protected archive retention or retrieve private signing keys.
+- Sensitive archive access, export, permission changes, signing-key administration and recovery actions are attributable and monitored.
+- Database restoration is reconciled against independent archive checkpoints without replaying archived audit events as business commands.
+- Missing, duplicated or conflicting evidence remains unresolved until an attributable authorized decision is recorded.
+
+**Still open:** provider test environment, retention/legal-hold behavior, canonicalization and digest test vectors, sequence scope, signing-key lifecycle, retry/alert thresholds, recovery objectives, privileged-administrator test model and operational runbooks. These are planned acceptance tests, not evidence of implementation or execution. DEC-029 does not authorize implementation or production migrations.
