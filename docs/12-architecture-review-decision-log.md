@@ -165,3 +165,10 @@ Archive delivery failure after a valid operational audit transaction commits doe
 **Status: Approved by owner on 11 December 2026.** The owner approved four logical queue record groups: immutable original operation envelope and business payload; explicit dependency records; mutable synchronization-processing metadata; and server outcomes with linked resolution records. Stable operation identity, originating device/business/user context, operation type, timestamps, schema version and deterministic payload digest belong to the envelope. Retry attempts and processing status must not rewrite original submitted content. Dependencies use stable operation IDs. Server outcomes and corrections remain separately attributable. Queue diagnostics must minimize customer and payment personal data.
 
 **Still open:** exact schema/field names and uniqueness scope, IndexedDB and server persistence details, canonicalization, local encryption/key custody, access controls, retention, capacity/expiry, dependency graph and tests. See [document 25](25-offline-queue-and-dependency-design.md). Approval covers logical design only, not implementation, production migrations or deployment.
+
+
+### DEC-032 — Offline dependency architecture
+
+**Status: Approved by owner on 11 December 2026.** The owner approved explicit directed dependencies using stable operation IDs; server-side validation; acyclic graphs; same-business and authorized device/user scope validation; dependent operations blocked until prerequisites reach an allowed outcome; atomic business effects coordinated within domain transactions; safe independent branches permitted; and payment-provider verification kept separate from sale synchronization.
+
+**Still open:** exact dependency types, maximum graph depth, cycle-error handling, safe parallel processing and final database constraints. See [document 26](26-offline-dependency-types-and-enforcement.md). This approval does not authorize implementation, production migrations or deployment.
