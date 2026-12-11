@@ -405,3 +405,15 @@ Evidence is role-controlled and data-minimized. Preserve the original submission
 A plain hash detects payload changes but does not authenticate the submitter or independently prevent a privileged actor from changing both payload and digest. Authentication, device controls and authorization remain required; protected/independently retained audit checkpoints or storage separation must be evaluated. Blockchain is not required absent a demonstrated need.
 
 **Still open:** canonicalization/versioning, digest metadata, hash agility, verification cadence and mismatch handling, protected audit storage, privileged-administrator controls, retention and recovery. **Scope boundary:** principles only; no implementation or migration authorization.
+
+### DEC-027 — Audit log protection
+
+**Status: Approved by owner on 11 December 2026.**
+
+Audit records are append-only for ordinary application workflows. Existing records cannot be edited or deleted through normal business functions; corrections must be separate linked events. Database permissions and application architecture must prevent ordinary application accounts from updating/deleting audit records; UI-only restrictions are insufficient.
+
+PostgreSQL remains the initial operational audit store. The design adds separately controlled protected backups/archive, periodic cryptographic integrity verification and protected checkpoints. Sensitive audit views/exports, permission changes, integrity verification and unauthorized modification attempts must be attributable and monitored.
+
+**Still open:** archive provider and separation of duties, checkpoint design, verification cadence, privileged-administrator controls, monitoring/escalation, retention, key custody and recovery/restore procedures. These require detailed design and deployment evaluation.
+
+**Scope boundary:** Principles approved only; no implementation, production migration or deployment authorization.
