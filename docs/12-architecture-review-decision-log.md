@@ -111,3 +111,15 @@ Evidence must be role-controlled and data-minimized. Mask or exclude unnecessary
 A hash detects changes to the hashed payload but does not prove who submitted it and does not independently prevent a privileged actor from changing both a record and its stored hash. Authentication, device trust, authorization and protected audit controls remain required. Periodic integrity verification is approved in principle.
 
 **Still open:** canonical serialization/versioning, hash metadata and algorithm agility, verification cadence and alert handling, storage separation, privileged-administrator threat controls, audit retention and recovery. **Scope boundary:** design principles only; no implementation or production database migration authorization.
+
+## DEC-027 — Audit log protection
+
+**Status: Approved — owner explicitly approved on 11 December 2026.**
+
+Audit records will be append-only for ordinary application workflows. Corrections must be new linked events; ordinary application functions and accounts must not edit or delete existing audit records. Enforce this through database permissions and application architecture, not merely by hiding UI controls.
+
+The initial audit store remains PostgreSQL to support coordination of business actions and audit events. Add separately controlled protected backups/archive, periodic cryptographic integrity verification and protected checkpoints. Monitor and attribute sensitive audit views/exports, permission changes, integrity verification and unauthorized modification attempts.
+
+**Still open:** archive/storage provider and ownership, checkpoint design, verification cadence, retention, privileged-administrator threat controls, monitoring/escalation, recovery and restore testing. These require detailed design and deployment evaluation.
+
+**Scope boundary:** This approves audit-protection principles only. It does not authorize implementation, production migrations or deployment.
