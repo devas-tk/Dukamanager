@@ -74,3 +74,8 @@ The owner may declare a scheduled end or leave unavailability open-ended. Automa
 - All views and access to sensitive declaration/security details must follow authorization checks, business/shop scope and privacy-minimization requirements. Links must re-check access when opened.
 
 **Still open:** exact permission keys and field-level view model, multi-owner scope, access to declaration history, audit events for sensitive views, owner/manager UI wording, and acceptance-test/API contracts. See document 41. Design approval only; implementation and production changes remain unauthorized.
+
+
+## DEC-049 — Role-specific visibility
+
+The role-specific visibility matrix in document 42 governs owner-unavailability information shown to owners, managers and cashiers. Managers and cashiers receive only the approved operational status; neither receives personal reasons or general declaration details. Sensitive account-security information remains restricted to a separate authorized security workflow. Visibility never changes the owner-only approval boundary.
