@@ -489,3 +489,8 @@ The following are planned tests; they are not yet implemented or executed:
 Document 24 defines planned acceptance tests for durable local queueing; duplicate and altered-content submissions; commit/lost-response recovery; network interruption; invalid sessions and revoked devices; dependency ordering; safe independent branches; stock conflicts; permanent rejection; retry exhaustion/quarantine; payment-provider verification separation; role boundaries; linked corrections; device recovery; audit atomicity and archive outage handling. These are planned scenarios, not evidence of executed tests.
 
 OpenAPI validation must eventually assert stable operation identity, explicit synchronization state, retryability/error classification, outcome lookup, dependency information and separation between synchronization status and domain/payment status. Exact schemas, status codes and automated coverage remain open. DEC-030 does not authorize implementation or production migration.
+
+
+## DEC-031 offline queue structure — planned validation
+
+Planned tests must prove that the original envelope and payload remain immutable while processing metadata changes; dependency references remain stable and valid; duplicate same-content submissions return the original outcome; altered-content reuse is detected; server outcomes and corrections are linked without overwriting originals; schema versions are handled explicitly; and diagnostics do not unnecessarily expose customer/payment data. IndexedDB durability, local privacy controls, queue capacity and recovery tests remain to be specified. These tests are planned, not executed. See document 25.
