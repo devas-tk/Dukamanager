@@ -366,3 +366,16 @@ Every retry preserves the original stable operation/idempotency identity. If the
 **Still open:** error taxonomy, retry limit and delay schedule/jitter, quarantine permissions and resolution workflow, alert thresholds and diagnostic retention.
 
 **Scope boundary:** This approves retry/failure principles, not fixed retry settings, a finalized quarantine workflow or implementation authorization.
+
+
+### DEC-022 — Offline synchronization monitoring and alerts
+
+**Status:** **Approved — owner explicitly approved on 11 December 2026.**
+
+The system will provide queue visibility for pending, accepted, blocked, failed and quarantined operations; configurable age warnings; notifications for repeated failures and unresolved conflicts; last-successful-sync visibility per POS device; and an owner-facing business-wide synchronization-health dashboard. Visibility is role-based. Duplicate/noisy alerts must be suppressed and thresholds configurable.
+
+Monitoring is informational and read-only with respect to business transactions. Alerts must never independently alter or approve sales, payments, refunds, inventory or financial records.
+
+**Still open:** exact thresholds, notification channels, grouping/escalation, retention, detailed role-to-field visibility and dashboard refresh behavior.
+
+**Scope boundary:** This approves monitoring and alerting principles, not exact operational settings, a finalized permission matrix or implementation authorization.
