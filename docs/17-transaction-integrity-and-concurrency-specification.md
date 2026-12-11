@@ -409,3 +409,8 @@ The owner approved maximum 20 direct prerequisites per operation, maximum depend
 - Accepted business operations are immutable; corrections are separate linked domain transactions and must preserve the original transaction and audit evidence.
 - Cancellation must not cascade to dependent operations. Preserve and independently resolve each dependent.
 - Authorization, idempotency, audit persistence and atomicity requirements apply to cancellation and corrective workflows.
+
+
+## DEC-037 — Cancellation integrity constraints
+
+The owner approved the operation-specific cancellation eligibility direction. Cancellation must apply only to eligible not-yet-accepted operations after unknown outcomes are resolved by durable server lookup. Accepted operations remain immutable and require linked domain corrections. Payment/refund status must be authoritatively verified. Cancellation and any dependent-impact handling must preserve original evidence, enforce authorization/idempotency, coordinate required audit persistence and never cascade automatically. See [Document 30](30-operation-specific-cancellation-eligibility-matrix.md). Detailed subtype rules and API/state contracts remain open.
