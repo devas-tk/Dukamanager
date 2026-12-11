@@ -55,3 +55,8 @@ DEC-045 approves the owner-unavailability safeguard only. It does not approve em
 ## DEC-046 — Identifying owner unavailability
 
 DEC-046 approves a hybrid informational approach: the owner may declare a period of unavailability, and the system may surface objective access problems such as confirmed account lockout. Inactivity, missed notifications or delayed responses alone are insufficient. Neither declaration nor detection transfers approval authority or changes the pending state required by this document. See [Document 39](39-owner-unavailability-detection-and-declaration.md).
+
+
+## DEC-047 — Declaration duration
+
+The owner may declare a scheduled end or leave unavailability open-ended. Automatic expiry or owner-initiated ending changes only the availability indicator; owner-only requests remain governed by this document and are never automatically resolved or delegated. See [Document 40](40-owner-unavailability-declaration-duration-and-expiry.md).
