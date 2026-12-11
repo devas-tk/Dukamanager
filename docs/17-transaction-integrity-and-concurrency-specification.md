@@ -364,3 +364,10 @@ Delivery is at-least-once with archive-side idempotency. The same event ID and s
 Periodic signed manifests/checkpoints cover defined ordered archive batches. The exact sequence scope, canonicalization, digest construction and signature/key lifecycle remain detailed-design items. Recovery combines database backup restoration with archive verification and identity-based reconciliation. It must not replay audit events as business commands or duplicate sales, payments, refunds or inventory movements.
 
 **Still open:** transactional outbox schema and cross-service boundaries, event ordering scope, idempotency/acknowledgement contracts, failure taxonomy, retry/backoff, checkpoint construction, verification and recovery acceptance criteria. Option B is an approved architecture direction only; implementation and production migrations remain gated.
+
+
+## Offline operation lifecycle and idempotent synchronization (DEC-030)
+
+The owner approved synchronization states `queued`, `submitting`, `pending`, `accepted`, `retry_wait`, `blocked`, `conflict`, `rejected` and `quarantined`. These do not replace domain transaction states. Server acceptance occurs only after the authoritative transaction commits. Stable operation identity and canonical payload digest are retained across retries. Same identity/same content returns the original result; same identity/altered content is rejected or quarantined for integrity investigation. On uncertain response, resolve the server outcome by identity before retrying. Dependencies prevent out-of-order application; no last-write-wins for financial or inventory operations. Corrections use separate linked records and preserve original evidence.
+
+Concurrency acceptance tests must cover simultaneous duplicate submissions, commit followed by lost response, altered-content replay, dependent operation ordering, stock conflicts and atomic sale/payment/inventory effects. See document 24 for the complete planned test set and open design items. Tests remain planned, not executed; implementation is not authorized.
