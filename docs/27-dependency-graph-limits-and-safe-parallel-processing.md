@@ -93,3 +93,11 @@ This document is a proposal only. DEC-034 approves the numeric graph limits and 
 ### DEC-034 — Owner approval
 
 **Approved by owner on 11 December 2026.** Approved limits: 20 direct prerequisites per operation; dependency-chain depth 25; 100 new operations per synchronization batch; 500 new dependency edges per batch. Initial concurrency: one active mutating synchronization operation per POS device and up to two independent mutating operations per business across devices. Shared-resource conflicts must be coordinated; dependency order, fairness and backpressure are mandatory. Over-limit work is not silently truncated or deleted. These limits remain subject to load/concurrency/recovery/security validation before any increase. No implementation, production migration or deployment is authorized.
+
+## DEC-035 — Failure handling across dependency graphs
+
+- Failure of a prerequisite does not automatically cancel or delete any descendant operation. Descendants remain blocked while the failed prerequisite is unresolved.
+- A correction is a new linked operation. The original node and its submitted dependency edges remain preserved.
+- After correction, each affected dependent is revalidated; graph reachability alone does not imply that a dependent is safe to release.
+- Cancellation is explicit and auditable, and does not remove the original node or evidence. Any authorized dependency-edge correction is separately recorded and checked for graph constraints.
+- Detailed graph propagation, cancellation eligibility and recovery scheduling rules remain open.
