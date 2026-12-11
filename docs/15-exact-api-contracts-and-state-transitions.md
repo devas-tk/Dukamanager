@@ -420,3 +420,8 @@ The owner approved the withdrawal/expiry policy in [Document 32](32-cancellation
 ## DEC-040 — Cancellation notification contract constraints
 
 The owner approved the notification events and safeguards in [Document 33](33-cancellation-workflow-notifications-and-reminders.md). Notification delivery state must remain separate from cancellation request and business-operation state. Notification actions cannot approve, reject, withdraw or execute cancellation. Delivery must be idempotent and safely retryable; access is rechecked when a linked request is opened. Exact event contracts, APIs, channel selection and recipient mapping remain open.
+
+
+## DEC-041 — Notification channel API constraints
+
+The owner approved the staged channel direction in [Document 34](34-notification-channel-architecture.md): Phase 1 in-app notifications; possible Phase 2 email after validation and separate channel design; and possible Phase 3 SMS/push only if justified by observed usage. API design must keep notification state and delivery status separate from business/cancellation state, enforce current recipient authorization and business scope, and ensure channel actions cannot execute business decisions. Exact notification resources, event contracts, read/acknowledgement semantics, refresh behavior, preferences and external-channel contracts remain open. No provider integration or API implementation is authorized.
