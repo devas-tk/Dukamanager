@@ -410,3 +410,8 @@ The owner approved the cancellation request and approval workflow in [Document 3
 ## DEC-040 — Notification security and privacy controls
 
 The owner approved the cancellation notification safeguards in [Document 33](33-cancellation-workflow-notifications-and-reminders.md). Recipients must be authorization- and business-scope checked; access must be re-evaluated when a request link is opened. Previews minimize customer/payment information and exclude credentials, tokens and unnecessary personal data. Notification interactions cannot execute cancellation decisions. Delivery is idempotent and failures do not alter business state. Channel-specific privacy, consent and retention remain open.
+
+
+## DEC-041 — Notification channel security and privacy
+
+The owner approved in-app notifications as the mandatory Phase 1 channel, with email deferred to a separately reviewed Phase 2 and SMS/push deferred to possible Phase 3 only if justified. In-app and any future external notifications must remain informational, role- and business-scoped, privacy-minimized and idempotent. Linked views must re-evaluate authorization at access time. Before enabling email, SMS or push, separately assess recipient verification, consent/preferences, content minimization, provider access to data, delivery metadata, retention, failure handling and cost. Do not include credentials, tokens, full payment details or unnecessary personal data. External channel providers and integrations are not approved by DEC-041.
