@@ -284,3 +284,16 @@ The owner approved three scheduling classes: **Critical** (sales, payments and i
 Priority influences scheduling only. It must never override dependency order, current authorization, idempotency, atomicity or server-side business rules. A payment cannot be processed before its prerequisite sale. If a prerequisite is blocked or in conflict, dependent operations remain blocked until it reaches a valid terminal state. Independent operations may proceed only where safe.
 
 **Still open:** exact operation mapping, fairness/starvation prevention, priority aging, queue capacity/backpressure, batch limits and any critical sub-priorities.
+
+
+## 18. Retry and failure handling (DEC-021)
+
+The owner approved the following principles:
+- Retry temporary failures automatically using increasing delays.
+- Do not repeatedly retry unchanged permanent validation or business-rule failures; expose a clear failure reason.
+- Route conflicts to authorized review.
+- Record attempts, timestamps, failure categories and outcomes.
+- When the configured retry limit is reached, stop automatic retries and quarantine the operation for authorized review. Preserve its payload/evidence and never silently delete it.
+- Preserve the original stable operation/idempotency identity across every retry. If the server already committed the operation but the response was lost, replay must return the original durable outcome without duplicate business effects.
+
+The retry limit, delay schedule, error taxonomy, quarantine permissions/workflow, alert thresholds and diagnostic retention remain open technical-design items.
