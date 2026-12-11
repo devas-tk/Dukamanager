@@ -103,3 +103,15 @@ Independent operations may proceed despite a blocked branch only when the server
 ## 10. Scope boundary
 
 DEC-032 approves the dependency architecture principles only. The table of dependency types is a proposal for subsequent review, not a final approved permission or schema contract. No implementation, production migration, new manager override, numeric graph limit or deployment is authorized.
+
+
+## DEC-033 — Approved dependency types and enforcement direction
+
+**Status: Approved by owner on 11 December 2026.** The approved queue dependency types are:
+1. `requires_accepted_operation` — a prerequisite operation must be accepted.
+2. `requires_domain_record` — a required authoritative business record must exist.
+3. `requires_resolution` — a required investigation or authorization must be completed.
+
+Atomic domain workflows are not queue dependency types; they remain indivisible server-side transaction boundaries. A dedicated relational dependency table is approved in principle, with foreign keys, uniqueness, self-reference prevention, permitted-type constraints, same-business scope enforcement and concurrency-safe cycle prevention. A rejected prerequisite does not automatically satisfy or release its dependents.
+
+Exact schema names, graph limits, locking/serialization strategy, API field/error contracts and safe parallel-processing rules remain open. See document 27. This approval does not authorize implementation, production migrations or deployment.
