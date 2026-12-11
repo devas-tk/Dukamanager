@@ -65,3 +65,8 @@ DEC-048 approves the visibility direction only. It does not authorize implementa
 ## DEC-049 — Exact starting visibility matrix
 
 DEC-049 refines this role-based policy through the starting field-level matrix in [document 42](42-role-specific-owner-unavailability-visibility-matrix.md). The server must filter fields by role, permission and business/shop scope. In particular, sensitive account-security details require a separate specifically authorized security workflow, including for owners; managers and cashiers do not receive them through ordinary availability views. The matrix grants no workflow authority.
+
+
+## DEC-050 — Owner-controlled return-time disclosure
+
+DEC-050 refines manager visibility: the owner may enable or disable sharing of the scheduled expected return time. When disabled, the time is omitted from manager server responses; cashiers never receive it. Personal reasons and sensitive security details remain restricted. See document 43.
