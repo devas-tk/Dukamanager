@@ -615,3 +615,8 @@ Planned tests must verify all-authorized mode includes only currently eligible m
 ## DEC-053 — Selected-manager eligibility tests
 
 Planned tests must verify immediate access removal after eligibility loss; no automatic substitution; owner notification without sensitive details; remaining selected eligible managers retain scoped access; zero eligible selections means no manager disclosure; restored eligibility requires owner confirmation; notification failure does not restore access; duplicate alerts are suppressed; and manager access never grants authority. Tests are planned, not executed. See document 46.
+
+
+## DEC-054 — Backup-manager policy tests
+
+Planned tests must verify no backup nomination or automatic substitution exists in the initial-release workflow; selected-manager eligibility loss revokes access and notifies the owner; only the owner can change the audience; owner unavailability does not transfer control; and cashiers never receive the time. Tests are planned, not executed. See document 47.
