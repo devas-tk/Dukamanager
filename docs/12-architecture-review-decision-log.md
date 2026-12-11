@@ -273,3 +273,10 @@ Reminders stop when the request reaches an approved, rejected, withdrawn or expi
 **Status: Approved — owner explicitly approved on 12 December 2026.** Adopt the hybrid approach: the owner may explicitly declare a period of unavailability, and the system may identify objective account-access conditions such as confirmed account lockout/access failure. Inactivity, missed notifications, unread reminders or delayed responses alone do not establish unavailability. Keep owner declarations distinct from system-detected access problems, minimize visibility of security details, and audit declarations/detections/changes. This status is informational only: it does not transfer approval authority, create permissions or alter the pending owner-only request. See [document 39](39-owner-unavailability-detection-and-declaration.md).
 
 **Still open:** declaration duration/end time, multi-owner visibility, qualifying system events and false-positive correction, recipients, expiry behavior, API/state, UI and tests. This is design approval only; implementation and production changes remain unauthorized.
+
+
+## DEC-047 — Owner-unavailability declaration duration
+
+**Status: Approved — owner explicitly approved on 12 December 2026.** Adopt the hybrid duration policy. The owner may set a scheduled end date/time or leave the declaration open-ended. Scheduled declarations automatically end at the selected instant; the system warns beforehand once the lead time is finalized. The owner may update, extend or end a declaration early. Expiry or manual ending changes only the availability indicator and never changes pending business requests or approval authority. Expiry is idempotent, timezone-safe and concurrency-safe. See [document 40](40-owner-unavailability-declaration-duration-and-expiry.md).
+
+**Still open:** duration presets/maximum, warning lead time, timezone source, future start support, multi-owner visibility/authority, API/state, audit and tests. This is design approval only; implementation and production changes remain unauthorized.
