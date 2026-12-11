@@ -595,3 +595,8 @@ Planned tests must verify scheduled and open-ended declarations; automatic expir
 ## DEC-049 — Role-specific visibility acceptance coverage
 
 Planned tests must verify the DEC-049 matrix at the server-response level: owner declaration access within scope; manager operational status/history only where necessary; cashier pending owner-only status only; no general exposure of declaration schedule/reason; sensitive account-security details available only through a separately authorized security workflow, including for owners; access revoked after permission/scope changes; authorization rechecked on linked views; protected-view audit; and no authority change from visibility. Tests are planned, not executed. See document 42.
+
+
+## DEC-050 — Expected-return-time sharing tests
+
+Planned tests must verify enabled/disabled sharing; omission from server responses when disabled; current manager scope checks; no disclosure to cashiers; no time for open-ended declarations; preference changes and cache invalidation; notification preview restrictions; audit of preference changes/protected access; and no effect on approval authority or pending request state. Tests are planned, not executed. See document 43.
