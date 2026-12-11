@@ -600,3 +600,8 @@ Planned tests must verify the DEC-049 matrix at the server-response level: owner
 ## DEC-050 — Expected-return-time sharing tests
 
 Planned tests must verify enabled/disabled sharing; omission from server responses when disabled; current manager scope checks; no disclosure to cashiers; no time for open-ended declarations; preference changes and cache invalidation; notification preview restrictions; audit of preference changes/protected access; and no effect on approval authority or pending request state. Tests are planned, not executed. See document 43.
+
+
+## DEC-051 — Default sharing acceptance coverage
+
+Planned tests must verify sharing defaults to false for new declarations, omitted client fields cannot enable it, explicit owner opt-in enables only authorized manager disclosure, opt-out removes the time from subsequent responses, cashiers never receive it, open-ended declarations disclose no time, stale caches/previews do not leak it, changes are audited, and approval authority/request state remain unchanged. Tests are planned, not executed. See document 44.
