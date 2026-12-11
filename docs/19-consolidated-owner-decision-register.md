@@ -473,3 +473,10 @@ Archive failure after a valid operational audit transaction commits does not rev
 **Status: Approved by owner on 11 December 2026.** The owner approved three queue dependency types: `requires_accepted_operation`, `requires_domain_record` and `requires_resolution`. Atomic domain workflows remain separate transaction boundaries, not queue dependency types. A dedicated relational dependency table with foreign keys, uniqueness, self-reference prevention, valid-type constraints, same-business scope enforcement and concurrency-safe cycle prevention is approved in principle. Rejected prerequisites do not automatically release dependents.
 
 **Still open:** exact schema names, PostgreSQL locking/serialization strategy, graph limits and API contracts. See [document 27](27-dependency-graph-limits-and-safe-parallel-processing.md). This approval does not authorize implementation, production migrations or deployment.
+
+
+### DEC-034 — Dependency graph limits and safe parallel processing
+
+**Status: Approved by owner on 11 December 2026.** The owner approved maximum 20 direct prerequisites per operation; maximum dependency-chain depth 25; maximum 100 new operations per synchronization batch; maximum 500 new dependency edges per batch; initially one active mutating synchronization operation per POS device and up to two independent mutating operations per business across devices. Operations that contend for shared business resources must be serialized or safely coordinated through database concurrency controls. Scheduling must preserve dependency order, fairness and backpressure without silently discarding queued work. Over-limit submissions receive explicit validation outcomes and original queue records remain preserved.
+
+**Scope boundary:** Design limits and launch scheduling constraints only. Load/concurrency testing and review are required before increasing launch concurrency. No implementation, production migration or deployment is authorized. See [document 27](27-dependency-graph-limits-and-safe-parallel-processing.md).
