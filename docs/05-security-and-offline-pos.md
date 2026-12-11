@@ -65,3 +65,14 @@ Synchronization must preserve queued records and expose their state (for example
 Priority is a scheduling preference only; it never overrides dependency order, authorization, idempotency, transaction atomicity or server-side business rules. A dependent operation cannot run before its prerequisite merely because it has a higher nominal priority. For example, a payment operation cannot be processed before the sale operation it belongs to. Where an operation is blocked or in conflict, dependent operations remain blocked until the prerequisite reaches a valid terminal state. Independent operations may proceed only when safe under the approved synchronization rules.
 
 **Still open:** exact operation-to-class mapping, fairness/starvation prevention, priority aging, queue capacity and backpressure, batch limits, and whether particular critical operations require sub-priorities. These remain technical-design items.
+
+
+## Retry and failure handling (DEC-021)
+
+**Owner-approved direction:** Temporary/transient failures (for example network interruption or temporary service unavailability) receive automatic retries with increasing delays. Permanent validation or business-rule failures are not repeatedly retried unchanged; the operation is marked with a clear failure reason. Conflicts are routed to an authorized review workflow.
+
+Record retry attempts, timestamps, failure categories and outcomes. When an operation reaches its configured retry limit, stop automatic retries and quarantine it for authorized review; retain the operation and its evidence rather than deleting or silently abandoning it. The exact retry limit and delay schedule remain technical-design settings, not fixed values approved by this decision.
+
+Every retry must retain the original stable operation/idempotency identity. If the server committed the operation but the response was lost, a retry must return the original durable result and must not create another sale, payment, refund, receipt or inventory movement.
+
+**Still open:** exact transient/permanent error taxonomy, retry limit, delay schedule and jitter, quarantine permissions and resolution workflow, alert thresholds and retention of retry diagnostics.
