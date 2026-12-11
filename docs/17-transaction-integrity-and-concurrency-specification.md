@@ -283,3 +283,13 @@ Alert thresholds and operational ownership are to be set during deployment desig
 - Expose durable server outcomes and distinguish accepted, pending, blocked, conflict and rejected states. Client-side status alone never proves server commitment.
 - Keep payment-provider verification and official receipt assignment within their authoritative server workflows.
 - Exact queue schema, branch scheduling, retry/backoff/expiry and batch limits remain design items.
+
+
+## Offline queue priority integrity (DEC-020)
+
+- Assign queued operations to Critical (sales, payments, inventory-affecting), Operational (stock counts, purchase receipts and other operational updates), or Informational (non-critical notifications and analytics) scheduling classes.
+- Priority is not permission to bypass dependencies. A dependent operation cannot execute before its prerequisite, even if it has a higher priority class.
+- A payment operation cannot be processed before its associated sale prerequisite. If a prerequisite is pending, blocked or in conflict, dependent operations remain blocked until the prerequisite reaches a valid terminal state.
+- Priority never overrides authorization, idempotency, atomic transaction boundaries, payment verification, stock/expiry checks, receipt sequencing or any other server-side business invariant.
+- Independent operations may be scheduled separately only where doing so cannot violate dependency or business-integrity rules.
+- Scheduling must not silently discard lower-priority records. Fairness/starvation prevention and queue backpressure are required design considerations; exact mechanisms remain open.
