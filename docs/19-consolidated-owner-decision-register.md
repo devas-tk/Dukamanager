@@ -324,3 +324,16 @@ Managers may review ordinary operational conflicts only within explicitly grante
 **Still open:** conflict taxonomy, detailed permission boundaries, review/escalation workflow, time limits, customer handling and offline messaging.
 
 **Scope boundary:** This approves the conflict-resolution principles, not an unrestricted manager override, a finalized permission matrix or implementation authorization.
+
+
+### DEC-019 — Offline synchronization ordering and interruption
+
+**Status:** **Approved — owner explicitly approved on 11 December 2026.**
+
+Synchronization must validate the authenticated user session and enrolled device before processing queued operations. Required catalog/configuration/version checks precede dependent business operations. Queued operations are processed in dependency order; sales and their dependent records must respect coherent server-side transaction boundaries and authoritative payment/receipt workflows.
+
+Each operation retains a stable identity and is idempotent. On interruption, committed outcomes remain durable and uncommitted operations remain visibly pending/queued for safe retry. A failure must not silently discard dependent records or allow them to be accepted out of order. Independent operations may proceed only where dependencies and business invariants permit.
+
+**Still open:** queue schema and dependency representation, independent-branch scheduling, retry/backoff/expiry, batch sizing, progress UX and detailed provider reconciliation.
+
+**Scope boundary:** This approves the synchronization direction, not the detailed queue algorithm or implementation authorization.
