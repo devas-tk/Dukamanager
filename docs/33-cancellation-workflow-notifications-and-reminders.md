@@ -46,7 +46,9 @@ Recipients must be selected using current authorization and business/shop scope.
 
 ## 5. Channels and preferences
 
-This decision approves the notification events and safeguards, not a final delivery-channel selection. In-app notification behavior, optional email/SMS/push channels, recipient preferences, consent, provider selection, costs, retry policies and channel-specific privacy controls require further design and owner review where sensitive.
+DEC-040 left channel selection open. The owner subsequently approved the staged channel architecture in DEC-041 and [Document 34](34-notification-channel-architecture.md): in-app notifications are mandatory for Phase 1; email may be added in Phase 2 after validation and separate channel-specific design; SMS and/or push may be evaluated in Phase 3 only if actual usage justifies the added cost and complexity. This does not select or authorize any external provider or activate external delivery.
+
+Recipient preferences, consent, provider selection, costs, retry policies and channel-specific privacy controls require further design before any external channel is enabled.
 
 ## 6. Required acceptance tests
 
@@ -78,4 +80,4 @@ No external notification provider or delivery channel is authorized by implicati
 
 ## 8. Authorization boundary
 
-DEC-040 approves the cancellation-workflow notification architecture and safeguards only. It does not authorize application implementation, production database migrations, external provider integration, deployment or live data changes.
+DEC-040 approves the cancellation-workflow notification events and safeguards. DEC-041 separately approves the staged channel direction only. Neither decision authorizes application implementation, production database migrations, external provider selection or integration, live email/SMS/push delivery, deployment or live data changes.
