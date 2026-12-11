@@ -410,3 +410,8 @@ The owner approved the operation-specific eligibility direction in [Document 30]
 ## DEC-038 — Cancellation request workflow constraints
 
 The owner approved the request-and-approval workflow in [Document 31](31-cancellation-request-and-approval-workflow.md). API design must represent request submission separately from final cancellation; a request alone never changes the operation outcome. The workflow must support status/eligibility checks, dependency-impact assessment, authorization and approval where required, immediate pre-execution revalidation, and attributable final outcomes. Changed facts stop execution and require review. Exact endpoint names, state/event names, payload fields, permission keys and approval contracts remain open; no implementation is authorized.
+
+
+## DEC-039 — Request withdrawal and expiry constraints
+
+The owner approved the withdrawal/expiry policy in [Document 32](32-cancellation-request-withdrawal-and-expiry.md). API/state design must represent request withdrawal and expiry separately from cancellation of the underlying operation. Neither action may cancel the operation or automatically alter dependent operations. New requests require fresh checks and approvals; old approvals cannot be reused. Concurrent withdrawal, expiry and execution must be serialized or otherwise made race-safe so only one durable terminal outcome wins. Exact states/events, permissions, expiry configuration and API contracts remain open.
