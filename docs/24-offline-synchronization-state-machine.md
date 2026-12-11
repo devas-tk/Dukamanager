@@ -146,3 +146,11 @@ DEC-030 approves the lifecycle and transition principles only. It does not appro
 - Cancellation is an explicit, permission-checked and auditable lifecycle action. It preserves the original operation and evidence.
 - The submitted dependency declaration is immutable during ordinary synchronization. A valid correction is separately recorded and checked.
 - Exact mapping to the existing synchronization states, including whether cancellation needs a dedicated terminal state or linked resolution outcome, remains open.
+
+## DEC-036 — Cancellation and accepted-operation handling
+
+- A cancellation request may be considered only for an eligible operation not yet accepted by the server.
+- For an unknown outcome, perform a durable server lookup using the original stable operation identity before deciding whether cancellation is possible.
+- Accepted is a terminal outcome for that operation identity. Do not erase or rewrite the accepted operation; use a linked domain correction workflow.
+- Cancellation does not automatically cancel dependent operations. Preserve them for independent review and resolution.
+- Exact state/event representation and operation-specific eligibility remain open.
