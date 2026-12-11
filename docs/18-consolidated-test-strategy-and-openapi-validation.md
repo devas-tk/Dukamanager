@@ -605,3 +605,8 @@ Planned tests must verify enabled/disabled sharing; omission from server respons
 ## DEC-051 — Default sharing acceptance coverage
 
 Planned tests must verify sharing defaults to false for new declarations, omitted client fields cannot enable it, explicit owner opt-in enables only authorized manager disclosure, opt-out removes the time from subsequent responses, cashiers never receive it, open-ended declarations disclose no time, stale caches/previews do not leak it, changes are audited, and approval authority/request state remain unchanged. Tests are planned, not executed. See document 44.
+
+
+## DEC-052 — Audience selection acceptance coverage
+
+Planned tests must verify all-authorized mode includes only currently eligible managers in scope; selected mode includes only selected eligible managers; additions/removals and eligibility loss take effect on subsequent reads; cashiers never receive the time; open-ended declarations disclose no time; stale caches/previews do not leak it; changes are audited; and no authority or pending request state changes. Tests are planned, not executed. See document 45.
