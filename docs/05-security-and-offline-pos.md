@@ -169,3 +169,13 @@ Every retry preserves the original operation identity and content. For an uncert
 ## Dependency architecture (DEC-032)
 
 **Status: Approved by owner on 11 December 2026.** Offline operations use explicit directed dependency relationships referencing stable operation IDs. The server validates dependency identity, scope, allowed relationship and prerequisite outcome; cycles are prohibited. Dependents remain blocked until prerequisites reach an allowed accepted outcome. Atomic business effects remain coordinated inside their domain transaction rather than being split into independently replayed queue operations. Independent branches may proceed only when safe. Payment-provider verification remains separate from sale synchronization. See [document 26](26-offline-dependency-types-and-enforcement.md). Exact dependency types, graph limits, cycle handling, safe parallelism and physical constraints remain open. No implementation is authorized.
+
+
+## Approved dependency types and database enforcement (DEC-033)
+
+**Status: Approved by owner on 11 December 2026.** The approved queue dependency types are:
+- `requires_accepted_operation`: a prerequisite operation must be accepted before the dependent operation can proceed.
+- `requires_domain_record`: an authoritative domain record must exist before the dependent operation can proceed.
+- `requires_resolution`: a required investigation or authorization must be completed before proceeding.
+
+Atomic domain workflows are a separate concept, not a queue dependency type. A dedicated relational dependency table is the approved direction, with foreign keys, uniqueness, self-reference prevention, valid-type constraints, business-scope enforcement and concurrency-safe cycle prevention. Rejected prerequisites do not automatically satisfy or release dependents. Exact physical names and implementation strategy remain detailed-design items. This approval does not authorize implementation.
