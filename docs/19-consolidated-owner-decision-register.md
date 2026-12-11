@@ -521,3 +521,8 @@ Archive failure after a valid operational audit transaction commits does not rev
 ### DEC-039 — Cancellation request withdrawal and expiry
 
 **Status:** **Approved by the owner on 12 December 2026.** The owner approved withdrawal before final execution subject to authorization/current state, configurable expiry for stale requests, no automatic cancellation of the underlying operation or dependent operations, fresh checks/approvals for a new request, preserved request history and race-safe terminal outcomes. See [Document 32](32-cancellation-request-withdrawal-and-expiry.md). Numeric expiry duration, configuration authority, role permissions, notifications and API/state contracts remain open. No implementation, production migration or deployment is authorized.
+
+
+### DEC-040 — Cancellation workflow notifications and reminders
+
+**Status:** **Approved by the owner on 12 December 2026.** The owner approved lifecycle notifications for submission, approval required, pending reminders, approval/rejection, withdrawal, expiry and approaching expiry. Notifications are informational only, authorization-scoped, privacy-minimized, idempotent and safely retryable; delivery status is separate from cancellation/business state. Reminders stop at terminal outcomes and cannot extend expiry. See [Document 33](33-cancellation-workflow-notifications-and-reminders.md). Channels, providers, reminder intervals, preferences/consent and escalation remain open. No implementation, provider integration, production migration or deployment is authorized.
