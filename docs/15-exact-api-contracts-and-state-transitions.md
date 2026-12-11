@@ -373,3 +373,8 @@ API contract requirements:
 - Synchronization acceptance must not imply M-Pesa confirmation, payment settlement or sale completion unless the relevant domain workflow independently confirms those conditions.
 
 See [document 24](24-offline-synchronization-state-machine.md) for lifecycle, dependency, evidence and planned acceptance-test detail. This section records design requirements, not a finalized OpenAPI contract or implementation authorization.
+
+
+## Dependency validation requirements — DEC-032
+
+The owner approved explicit directed dependencies between stable operation IDs. Synchronization APIs must carry or reference dependency identities and the server must validate that each prerequisite exists, belongs to the permitted business/device/user scope, is an allowed dependency type, and has reached an outcome that permits the dependent operation. Cycles are prohibited. A dependent operation remains blocked until its prerequisite is accepted as required by the domain workflow. API responses must expose blocked/dependency status and a stable reason/reference. Exact request/response fields, error codes, dependency type enumeration and graph limits remain open. Atomic domain workflows remain server transactions, not separate queue dependencies. See document 26. No implementation is authorized.
