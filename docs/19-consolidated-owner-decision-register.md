@@ -466,3 +466,10 @@ Archive failure after a valid operational audit transaction commits does not rev
 **Status: Approved by owner on 11 December 2026.** The owner approved explicit directed dependencies using stable operation IDs; server-side validation; acyclic dependency graphs; same-business and authorized device/user scope validation; dependent operations blocked until prerequisites reach an allowed accepted outcome; atomic business effects coordinated within domain transactions; safe independent branches permitted; and payment-provider verification separate from sale synchronization.
 
 **Still open:** exact dependency types, maximum graph depth, cycle-error handling, safe parallel processing, concurrency-safe cycle prevention and final database constraints. See [document 26](26-offline-dependency-types-and-enforcement.md). Approval covers architecture direction only; it does not authorize implementation, production migrations or deployment.
+
+
+### DEC-033 — Dependency types and database enforcement
+
+**Status: Approved by owner on 11 December 2026.** The owner approved three queue dependency types: `requires_accepted_operation`, `requires_domain_record` and `requires_resolution`. Atomic domain workflows remain separate transaction boundaries, not queue dependency types. A dedicated relational dependency table with foreign keys, uniqueness, self-reference prevention, valid-type constraints, same-business scope enforcement and concurrency-safe cycle prevention is approved in principle. Rejected prerequisites do not automatically release dependents.
+
+**Still open:** exact schema names, PostgreSQL locking/serialization strategy, graph limits and API contracts. See [document 27](27-dependency-graph-limits-and-safe-parallel-processing.md). This approval does not authorize implementation, production migrations or deployment.
