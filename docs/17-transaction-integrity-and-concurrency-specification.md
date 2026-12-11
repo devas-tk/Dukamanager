@@ -320,3 +320,11 @@ Unresolved offline operations and supporting evidence must remain durably availa
 ## Offline conflict investigation and resolution authority (DEC-024)
 
 Cashiers may view the status of their own submitted operations and provide explanations, but cannot approve or execute conflict resolutions. Managers may investigate ordinary operational conflicts and act only within explicitly granted permissions and established business rules. Owners may review all cases, approve elevated resolutions and authorize exceptional recovery. Automated classification, retry and evidence-preservation processes must not bypass required human approval or financial/security controls. Elevated financial, payment-verification, inventory-integrity, security or privacy exceptions require owner authorization unless an explicit delegation policy is separately approved. Preserve original operations and evidence; use linked, auditable corrective actions. Every investigation and resolution step must be attributable.
+
+## Offline conflict evidence package and resolution trace (DEC-025)
+
+**Owner-approved direction:** Each conflict case must retain a traceable evidence package containing, as applicable: original stable operation ID and device ID; original submitted transaction/envelope and payload hash; server-side rejection/conflict reason; authoritative stock/payment/transaction records relevant to the disputed state; investigator identity, explanation, supporting evidence and proposed resolution; approver identity and decision where required; timestamps; and final outcome with references to any linked corrective action.
+
+The original operation and payload evidence are immutable. A resolution must not rewrite the submitted operation or authoritative transaction history; it is represented by a separately attributable decision and, where applicable, a linked corrective transaction. Evidence capture and resolution must preserve idempotency, transaction atomicity, payment verification and inventory invariants. Evidence is limited to the minimum relevant information, with unnecessary customer/payment details masked or excluded.
+
+**Still open:** case/evidence schema, payload-hash algorithm and canonicalization, evidence integrity protection, field-level authorization, redaction, retention and attachment handling. This decision does not authorize implementation.
