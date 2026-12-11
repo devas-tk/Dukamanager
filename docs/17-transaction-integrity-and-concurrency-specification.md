@@ -305,3 +305,10 @@ Alert thresholds and operational ownership are to be set during deployment desig
 - Reuse the original stable operation/idempotency identity and canonical payload on every retry. A changed payload under the same identity is a conflict.
 - If the server committed an operation but its response was lost, an exact retry returns the original durable result and creates no duplicate sale, payment, refund, receipt or inventory movement.
 - Retry state changes and accepted business effects must remain durable and safe across process restarts and interrupted connections.
+
+
+## Synchronization observability (DEC-022)
+
+Synchronization monitoring must expose the durable state of queued operations: pending, accepted, blocked, failed and quarantined. Age-based warnings use configurable thresholds. Repeated failures and unresolved conflicts are surfaced to authorized staff. Each POS device exposes its last successful synchronization timestamp, and the owner receives a business-wide health view.
+
+Observability and alert processing must remain separate from transaction execution: alerts cannot create, modify, reverse or approve sales, payments, refunds, inventory movements or other financial effects. Alert deduplication and configurable thresholds are required design properties. Monitoring must not weaken authorization, idempotency, dependency ordering or audit requirements.
