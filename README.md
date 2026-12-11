@@ -246,3 +246,8 @@ The owner approved disabled-by-default sharing for each new unavailability decla
 ### DEC-052 — Expected-return-time sharing audience
 
 The owner may choose all currently authorized managers in scope or selected eligible managers when explicitly enabling per-declaration sharing. Sharing remains disabled by default; cashiers never see the scheduled time. Current role, permission and scope are rechecked on every read, and audience changes are audited. This setting grants no authority. See [document 45](docs/45-expected-return-time-sharing-audience.md). Design only; implementation and production changes remain unauthorized.
+
+
+### DEC-053 — Selected manager eligibility loss
+
+If a selected manager loses eligibility, access to the expected return time stops immediately. The system does not automatically substitute another manager; it notifies the owner to review the audience. Restored eligibility does not silently restore access; owner confirmation/reselection is required. Owner-only audience control remains intact. See [document 46](docs/46-selected-manager-eligibility-loss-and-replacement.md). Design only; implementation and production changes remain unauthorized.
