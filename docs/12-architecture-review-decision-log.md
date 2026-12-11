@@ -84,3 +84,6 @@ The owner has approved the listed operating decisions and formally approved the 
 
 
 - **DEC-021 approved:** retry transient failures with increasing delays; do not repeatedly retry unchanged permanent validation/business-rule failures; route conflicts to authorized review; persist retry history; quarantine exhausted operations without deleting them; preserve stable idempotency identity so lost responses cannot create duplicate business effects. Exact limits, schedules and quarantine workflow remain open.
+
+
+- **DEC-022 approved:** expose offline queue states (pending, accepted, blocked, failed, quarantined); provide configurable pending-age warnings, repeated-failure/conflict notifications, per-device last successful sync and an owner-wide synchronization-health dashboard. Apply role-based visibility and duplicate-alert suppression. Monitoring is informational and must not alter business transactions. Exact thresholds, channels, escalation, retention and field permissions remain open.
