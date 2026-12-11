@@ -379,3 +379,7 @@ Monitoring is informational and read-only with respect to business transactions.
 **Still open:** exact thresholds, notification channels, grouping/escalation, retention, detailed role-to-field visibility and dashboard refresh behavior.
 
 **Scope boundary:** This approves monitoring and alerting principles, not exact operational settings, a finalized permission matrix or implementation authorization.
+
+### DEC-023 — Retention of unresolved offline operations
+
+**Status: Approved by owner.** Unresolved offline operations and supporting evidence must be durably preserved for controlled investigation and recovery. Quarantined sales, payments and inventory-affecting operations must never be automatically deleted. Retention periods may vary by record category and must be defined after legal, privacy and operational review; no numeric schedule or blanket indefinite retention period is approved here. Approaching a retention limit must be escalated to the owner before any permitted archival or disposal. Archival, resolution and authorized disposal must be attributable and auditable, with role-controlled access and data minimization. Record-category schedules, legal holds, archival format, redaction, access roles and disposal authority remain open. This decision does not authorize implementation.
