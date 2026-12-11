@@ -99,3 +99,8 @@ If no eligible manager is available, the request remains pending and the owner i
 ## DEC-045 — Owner-only requests
 
 Reminder and escalation schedules remain informational. Owner unavailability does not authorize manager fallback, auto-approval or auto-cancellation. The owner-only request remains pending until an authorized decision or a separately approved mechanism exists. See [Document 38](38-owner-unavailability-and-owner-only-approval.md).
+
+
+## DEC-046 — Owner-unavailability status
+
+Notifications and reminders may communicate an owner-declared unavailability period or a limited system-detected account-access condition to authorized recipients where appropriate. Do not infer unavailability from inactivity, missed notifications or delayed responses. Keep security details private. Availability status and notifications remain informational and do not transfer approval authority or alter owner-only request state. See [Document 39](39-owner-unavailability-detection-and-declaration.md).
