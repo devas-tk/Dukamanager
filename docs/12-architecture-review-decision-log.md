@@ -135,3 +135,17 @@ A later failure of the separate archive/backup destination does not undo a commi
 **Still open:** exact critical-action catalogue, audit-write failure handling for cross-service boundaries, retry/backoff, alert thresholds, degraded-mode behavior and recovery procedures.
 
 **Scope boundary:** This approves failure-handling principles only. It does not authorize implementation, production migrations or deployment.
+
+
+
+## DEC-029 — Independent audit archive and recovery architecture
+
+**Status: Approved — owner explicitly selected Option B on 11 December 2026.** The selected direction is a protected independent audit archive with signed periodic integrity checkpoints.
+
+PostgreSQL remains the operational audit store. Archive copies are delivered asynchronously through a durable, idempotent process to separately controlled protected storage. Periodic manifests/checkpoints cover defined archive batches and are cryptographically signed using signing-key custody separated from ordinary application and database administration. Verification checks event digests, signatures, batch continuity and checkpoint linkage. Recovery uses database backups plus independent archive evidence, reconciliation and explicit owner authorization before normal operation resumes.
+
+Archive delivery failure after a valid operational audit transaction commits does not reverse that business action. Pending work is preserved, retried and monitored in accordance with DEC-028. Duplicate event delivery must be idempotent; the same event ID with different content is quarantined as an integrity incident. The archive is not a substitute for database backups or point-in-time recovery.
+
+**Still open:** provider/region and immutability features, retention/legal holds, canonical event schema and sequence scope, canonicalization and digest construction, signature format, key custody/rotation/recovery, administrator separation, verification cadence, retries/alerts, recovery objectives, cost and runbooks.
+
+**Scope boundary:** Option B architecture direction is approved only. Provider selection, retention activation, key-custody configuration, implementation, production migrations and deployment are not authorized by DEC-029.
