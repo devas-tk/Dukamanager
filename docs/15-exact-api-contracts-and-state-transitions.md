@@ -356,3 +356,20 @@ Response contains one durable result per operation:
 7. **Pricing and stock allocation:** normal price versioning, product/location moving-average costing, Hybrid FEFO batch selection and online expired-stock disposition (DEC-015) are approved and specified in documents 13, 15 and 17. Promotion stacking/eligibility, offline batch-selection/disposition behavior and offline stale-price acceptance remain open gates. Tax/refund rounding still requires qualified Kenya-specific validation.
 
 **Next design package:** security/privacy threat model, offline-device trust and recovery specification, then transaction/concurrency test matrix and OpenAPI consolidation. This draft does not authorize implementation or production migrations.
+
+
+## Offline synchronization operation lifecycle — DEC-030
+
+**Owner-approved lifecycle:** `queued` → `submitting` → server validation → one of `accepted`, `pending`, `retry_wait`, `blocked`, `conflict`, `rejected` or `quarantined`, subject to the transition rules in document 24. These values describe synchronization state only; they do not replace sale, payment, refund, receipt or inventory domain states.
+
+API contract requirements:
+- Every operation carries a stable operation ID, originating device/business context, canonical payload digest and canonicalization version; final field names and uniqueness scope remain open.
+- Server validates session, device status, authorization, scope, dependency and business rules before acceptance.
+- An accepted response is returned only after durable commit of the authoritative transaction.
+- Provide an outcome lookup by stable operation identity so a client can resolve a lost/uncertain response before retrying.
+- Same identity and same content returns the original durable outcome. Same identity and different content is an integrity conflict and must not overwrite the original.
+- Responses must distinguish transient/retryable failures from permanent rejection, dependency blocking, conflict and quarantine. Exact HTTP status codes and response schema remain open.
+- Retries preserve original identity and content. Corrections use new linked operations.
+- Synchronization acceptance must not imply M-Pesa confirmation, payment settlement or sale completion unless the relevant domain workflow independently confirms those conditions.
+
+See [document 24](24-offline-synchronization-state-machine.md) for lifecycle, dependency, evidence and planned acceptance-test detail. This section records design requirements, not a finalized OpenAPI contract or implementation authorization.
