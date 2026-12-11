@@ -60,3 +60,8 @@ Tests must verify owner access within scope; manager access limited to operation
 ## 7. Authorization boundary
 
 DEC-048 approves the visibility direction only. It does not authorize implementation, production database migrations, permission changes, external notification provider selection or integration, live notification delivery, deployment or live data changes.
+
+
+## DEC-049 — Exact starting visibility matrix
+
+DEC-049 refines this role-based policy through the starting field-level matrix in [document 42](42-role-specific-owner-unavailability-visibility-matrix.md). The server must filter fields by role, permission and business/shop scope. In particular, sensitive account-security details require a separate specifically authorized security workflow, including for owners; managers and cashiers do not receive them through ordinary availability views. The matrix grants no workflow authority.
