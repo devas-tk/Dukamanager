@@ -53,3 +53,8 @@ Tests must verify sharing enabled/disabled; no expected time in server responses
 ## 7. Authorization boundary
 
 DEC-050 approves owner-controlled sharing only. It does not authorize implementation, production database migrations, permission changes, external notification providers, live notification delivery, deployment or live data changes.
+
+
+## DEC-051 — Default sharing state
+
+DEC-051 sets the sharing preference to disabled by default for every new declaration. The owner must explicitly opt in per declaration. This is not a persistent business-wide default, and cashiers never see the expected return time. The server must treat an omitted client value as false and omit the time from manager responses unless current sharing is explicitly enabled. See document 44.
