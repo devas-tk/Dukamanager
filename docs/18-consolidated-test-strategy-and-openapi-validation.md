@@ -337,3 +337,19 @@ These scenarios are required; they have not been executed merely by being docume
 - Verify every review decision records evidence references, reviewer, reason, timestamp and outcome.
 - Inject failures during conflict resolution; verify atomic rollback/retry and no duplicate financial or inventory effects.
 - Verify corrections preserve original source records and use linked auditable actions.
+
+
+## Offline synchronization ordering and interruption acceptance scenarios (DEC-019)
+
+These scenarios are required and remain planned until executed with recorded evidence.
+
+- Verify unauthenticated users and suspended/revoked devices cannot submit queued operations for acceptance.
+- Verify authorization and required catalog/configuration version checks occur before dependent business operations are processed.
+- Queue dependent operations and verify they are processed in dependency order.
+- Verify a sale and its dependent payment/inventory/receipt effects cannot be partially committed by independent replay.
+- Interrupt synchronization after a committed operation and verify its retry returns the durable prior result without duplicate effects.
+- Interrupt before commit and verify the operation remains pending/queued and can be retried safely.
+- Fail one operation and verify dependent operations are not silently discarded or accepted out of order.
+- Verify independent operations proceed only when doing so cannot violate dependency or business-integrity rules.
+- Verify accepted, pending, blocked, conflict and rejected states are accurately persisted and presented; client-side completion alone is not treated as server acceptance.
+- Verify official receipt numbering and electronic-payment verification remain server-authoritative during offline synchronization.
