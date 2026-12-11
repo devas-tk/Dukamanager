@@ -179,3 +179,10 @@ Archive delivery failure after a valid operational audit transaction commits doe
 **Status: Approved by owner on 11 December 2026.** The owner approved three queue dependency types: `requires_accepted_operation`, `requires_domain_record` and `requires_resolution`. Atomic domain workflows are not queue dependency types; their required effects remain coordinated within one server transaction. A dedicated relational dependency table is approved in principle, with foreign keys, uniqueness, self-reference and valid-type constraints, business-scope enforcement and concurrency-safe cycle prevention. Rejected prerequisites do not automatically release dependents.
 
 **Still open:** exact physical names, PostgreSQL locking/serialization implementation, graph limits and API field/error contracts. See document 27. This approval does not authorize implementation, production migrations or deployment.
+
+
+### DEC-034 — Dependency graph limits and safe parallel processing
+
+**Status: Approved by owner on 11 December 2026.** The owner approved: maximum 20 direct prerequisites per operation; maximum dependency-chain depth 25; maximum 100 new operations per synchronization batch; maximum 500 new dependency edges per batch; initially one active mutating synchronization operation per POS device and up to two independent mutating operations per business across devices. Operations competing for shared business resources must be serialized or safely coordinated through database concurrency controls. Scheduling must preserve dependency order, fairness and backpressure without silently discarding queued work. Limits are server-enforced. Over-limit submissions receive explicit outcomes and original queue records remain preserved for correction/resubmission.
+
+**Scope boundary:** These design limits and launch scheduling constraints are approved; no implementation, production migration or deployment is authorized. Load/concurrency testing and review remain required before changing launch concurrency.
