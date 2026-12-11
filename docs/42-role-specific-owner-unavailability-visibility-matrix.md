@@ -53,3 +53,8 @@ Tests must verify each matrix cell; role-specific server response filtering; no 
 ## 6. Authorization boundary
 
 DEC-049 approves this visibility matrix as the starting policy only. It does not authorize implementation, production migrations, permission changes, security-workflow implementation, external notification providers, live notification delivery, deployment or live data changes.
+
+
+## DEC-050 — Owner-controlled expected return time
+
+The matrix is refined by DEC-050: the owner may enable sharing of the scheduled return time with authorized managers in scope. When disabled, managers receive operational status only. Cashiers never receive the time. This is a disclosure preference, not a permission or delegation change. See document 43.
