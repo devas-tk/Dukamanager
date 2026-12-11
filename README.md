@@ -73,3 +73,7 @@ The owner formally approved the architecture baseline on 11 December 2026 and au
 ### DEC-022 — Synchronization monitoring and alerts
 
 Owner-approved monitoring direction now covers queue-state visibility, configurable pending-age warnings, repeated-failure/conflict notifications, per-device last successful sync, an owner-facing business-wide health dashboard, role-based visibility and duplicate-alert suppression. Monitoring is informational and cannot alter financial or inventory transactions. Exact thresholds, channels, escalation, retention and detailed field permissions remain open. This decision does not authorize implementation.
+
+### DEC-023 — Retention of unresolved offline operations
+
+The owner approved durable preservation of unresolved offline operations and their supporting evidence for controlled investigation and recovery. Quarantined sales, payments and inventory-affecting operations must never be automatically deleted. Retention schedules by record category remain subject to legal, privacy and operational review; no numeric periods or blanket indefinite-retention rule have been approved. Approaching a retention limit must be escalated to the owner before any permitted archival or disposal. Archival, resolution and authorized disposal must be auditable and access-controlled. Detailed schedules, legal holds, archival format, privacy minimization, access roles and disposal authority remain open. This decision does not authorize implementation.
