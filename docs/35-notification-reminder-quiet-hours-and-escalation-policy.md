@@ -84,3 +84,8 @@ Tests are planned, not executed.
 ## 8. Authorization boundary
 
 DEC-042 approves the reminder schedule and quiet-hours/escalation direction only. It does not authorize application implementation, production database migrations, external notification provider selection or integration, live external delivery, deployment or live data changes.
+
+
+## DEC-043 — Multiple-approver assignment and fallback
+
+The owner approved a hybrid policy: one currently eligible primary approver receives the immediate notification; other currently eligible approvers receive a fallback notification if the primary has not acted within a separately configurable interval. The owner may reassign the primary. Owner-only cases remain routed to the owner, and fallback does not grant permission. The fallback interval must be finalized so it does not duplicate or conflict with the 4-hour/12-hour reminders and 24-hour/48-hour owner escalations above. Current authorization is rechecked before any decision, and only one final decision may commit. See [Document 36](36-approver-assignment-and-fallback-policy.md).
