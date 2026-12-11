@@ -334,3 +334,13 @@ Elevated financial, payment-verification, inventory-integrity, security or priva
 Preserve the original submission and its hash as evidence; do not overwrite it with an investigator's corrected version. Corrections are separate linked actions under DEC-018/024. Enforce role-based access and least privilege for payloads, attachments and payment/customer information. Include only fields needed to resolve the specific conflict; mask or exclude unnecessary customer personal data and payment details from routine case views and exports. Evidence must not become a route around payment verification, business isolation, authorization or owner approval for elevated exceptions.
 
 **Still open:** evidence storage/schema, cryptographic integrity and tamper-evidence approach, field-level permissions, redaction rules, attachment limits, retention/legal-hold linkage, export and access-audit requirements. This decision does not authorize implementation.
+
+## Evidence integrity protection (DEC-026)
+
+**Owner-approved direction:** Preserve original submitted operations and evidence as immutable records. Compute a SHA-256 digest over a deterministic, versioned canonical representation of each original payload. Store the digest, algorithm identifier and canonicalization version with the evidence metadata. Recompute and compare the digest during later verification; a mismatch is an integrity incident requiring controlled investigation, not an automatic overwrite or silent retry.
+
+Record attributable, timestamped audit events for evidence receipt, access where appropriate, investigation, supporting-information additions, proposals, approvals/rejections and final resolution. Corrections are separate linked records and must not replace the original payload. Enforce least-privilege access, business isolation and data minimization; routine views should mask unnecessary customer/payment data.
+
+**Security limitation:** A plain hash is a change detector, not submitter authentication, a digital signature or proof against a privileged actor who can alter both payload and stored hash. Continue to rely on authenticated sessions, enrolled-device controls and server authorization. Evaluate protected/independently retained audit checkpoints or storage separation for privileged-administrator tampering before production; do not introduce blockchain absent a justified requirement.
+
+**Still open:** canonicalization rules and versioning, metadata schema, hash algorithm agility, verification cadence and alert workflow, protected audit storage/checkpoints, administrator access controls, retention and recovery. This decision does not authorize implementation.
