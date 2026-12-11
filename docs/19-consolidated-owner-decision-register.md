@@ -459,3 +459,10 @@ Archive failure after a valid operational audit transaction commits does not rev
 **Status: Approved by owner on 11 December 2026.** The owner approved four logical record groups: (1) immutable original operation envelope and business payload, (2) explicit dependency records, (3) mutable synchronization-processing metadata, and (4) server outcomes and linked resolution records. Stable operation identity and context, operation type, creation timestamp, schema version and payload digest belong to the envelope. Processing metadata must not rewrite the original submission. Dependencies reference stable operation IDs. Server outcomes/corrections remain separately attributable, and diagnostics minimize customer/payment personal data.
 
 **Still open:** exact fields, uniqueness scope, IndexedDB/server schema, canonicalization, local encryption/key custody, access controls, retention, capacity/expiry, dependency graph rules and test execution. See [document 25](25-offline-queue-and-dependency-design.md). Approval covers logical structure only; no implementation, production migration or deployment is authorized.
+
+
+### DEC-032 — Offline dependency architecture
+
+**Status: Approved by owner on 11 December 2026.** The owner approved explicit directed dependencies using stable operation IDs; server-side validation; acyclic dependency graphs; same-business and authorized device/user scope validation; dependent operations blocked until prerequisites reach an allowed accepted outcome; atomic business effects coordinated within domain transactions; safe independent branches permitted; and payment-provider verification separate from sale synchronization.
+
+**Still open:** exact dependency types, maximum graph depth, cycle-error handling, safe parallel processing, concurrency-safe cycle prevention and final database constraints. See [document 26](26-offline-dependency-types-and-enforcement.md). Approval covers architecture direction only; it does not authorize implementation, production migrations or deployment.
