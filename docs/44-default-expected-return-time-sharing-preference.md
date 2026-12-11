@@ -54,3 +54,8 @@ Tests must verify new declarations default to sharing=false; omitted client fiel
 ## 7. Authorization boundary
 
 DEC-051 approves the per-declaration disabled-by-default policy only. It does not authorize implementation, production database migrations, permission changes, external notification providers, live notification delivery, deployment or live data changes.
+
+
+## DEC-052 — Audience after opt-in
+
+DEC-052 does not change the disabled-by-default rule. After explicitly enabling sharing for a declaration, the owner may choose all currently authorized managers in scope or selected eligible managers. Cashiers never receive the time. See document 45.
