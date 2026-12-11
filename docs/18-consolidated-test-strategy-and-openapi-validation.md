@@ -494,3 +494,8 @@ OpenAPI validation must eventually assert stable operation identity, explicit sy
 ## DEC-031 offline queue structure — planned validation
 
 Planned tests must prove that the original envelope and payload remain immutable while processing metadata changes; dependency references remain stable and valid; duplicate same-content submissions return the original outcome; altered-content reuse is detected; server outcomes and corrections are linked without overwriting originals; schema versions are handled explicitly; and diagnostics do not unnecessarily expose customer/payment data. IndexedDB durability, local privacy controls, queue capacity and recovery tests remain to be specified. These tests are planned, not executed. See document 25.
+
+
+## DEC-032 dependency architecture — planned validation
+
+Planned tests must cover valid prerequisite gating; missing and cross-business prerequisite rejection; unauthorized device/user scope; prohibited dependency types; cycle detection including concurrent cycle-creation attempts; dependents held when prerequisites are pending, blocked, conflicted, rejected or quarantined; release only after an allowed accepted outcome; safe independent-branch processing; atomic sale/inventory/financial effects; and separation of payment-provider verification from synchronization. API schemas must expose dependency references and blocked reasons. Tests are planned, not executed. See document 26.
