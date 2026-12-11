@@ -336,3 +336,11 @@ The original operation and payload evidence are immutable. A resolution must not
 Evidence receipt, investigation, additions, proposals, approvals/rejections and resolution outcomes produce attributable, timestamped audit events. Corrections are new linked actions; the original operation and its hash remain unchanged. Hash verification does not replace operation idempotency, authenticated user/device checks, server-side authorization, transaction atomicity or payment/inventory invariants.
 
 A plain hash does not independently protect against a privileged database actor changing both payload and digest. Protected audit checkpoints or independently controlled storage must be evaluated as a separate control. **Still open:** canonicalization/versioning, digest metadata, verification triggers/cadence, mismatch handling, hash agility, audit storage separation and recovery. This decision does not authorize implementation.
+
+## Audit event integrity and protection (DEC-027)
+
+**Owner-approved direction:** Audit events are append-only through ordinary application workflows. Existing events cannot be edited or deleted by normal business functions; corrections are represented by separately attributable linked events. Database roles and application architecture must deny ordinary application accounts update/delete privileges on audit records. This is a database-enforced control, not merely a UI convention.
+
+Business actions and their required audit events should be coordinated transactionally where they share the same database transaction boundary, so a committed action does not silently lack its required audit evidence. PostgreSQL is the initial operational audit store. Separately controlled protected backups/archive, periodic cryptographic verification and protected checkpoints provide additional resilience. Sensitive audit views/exports, permission changes, integrity checks and unauthorized modification attempts must be attributable and monitored.
+
+**Still open:** exact transaction boundaries and failure policy for audit-write failure, archive/checkpoint architecture, independent control of archive credentials, verification cadence, privileged-administrator controls, monitoring/escalation, retention and recovery testing. This decision does not authorize implementation or production migrations.
