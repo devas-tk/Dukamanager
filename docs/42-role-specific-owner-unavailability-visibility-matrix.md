@@ -68,3 +68,8 @@ The owner-controlled manager disclosure described in DEC-050 is disabled by defa
 ## DEC-052 — Manager audience control
 
 Expected-return-time sharing remains off by default. If the owner enables it, the owner chooses all currently authorized managers in scope or selected eligible managers. The selected audience never includes cashiers and does not alter permissions or approval authority. See document 45.
+
+
+## DEC-053 — Eligibility changes
+
+Selected-manager disclosure is revoked immediately on loss of current role, permission, account eligibility or scope. The owner is notified; another manager is not automatically added. Restored eligibility alone does not restore disclosure. See document 46.
