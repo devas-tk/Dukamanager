@@ -270,3 +270,16 @@ Alert thresholds and operational ownership are to be set during deployment desig
 - Manager review is limited to ordinary operational conflicts and explicitly granted permissions. Managers cannot override financial-integrity or security controls. Elevated conflicts require appropriate elevated authorization; the exact permission matrix remains a design item.
 - Preserve original submitted and authoritative records. Resolve through linked, auditable actions; do not mutate completed source transactions in place.
 - Persist conflict classification, evidence references, reviewer, reason, decision and outcome. Resolution and its business effects must be atomic and idempotent.
+
+
+## Offline synchronization ordering and interruption integrity (DEC-019)
+
+- Validate authenticated user session, current authorization and enrolled device status before accepting queued business operations. Revoked or suspended devices cannot submit new operations for acceptance.
+- Perform required catalog/configuration/version checks before processing operations that depend on those versions. Cached client state is advisory; server rules remain authoritative.
+- Represent dependencies explicitly and process operations in dependency order. A sale and its dependent records must be applied as a coherent logical operation under the applicable sale/payment/inventory transaction boundaries; do not independently replay dependent records in a way that creates partial business effects.
+- Preserve each operation's stable identity and idempotency scope. Exact replay returns its durable prior outcome; altered content under the same identity is a conflict.
+- On interruption, retain committed server outcomes and leave uncommitted operations visibly pending/queued for safe retry. Retrying must not duplicate sale, payment, stock movement or receipt effects.
+- A failed operation must not silently discard dependent queued records or allow them to be accepted out of order. Independent operations may continue only when their dependency graph and business invariants permit it.
+- Expose durable server outcomes and distinguish accepted, pending, blocked, conflict and rejected states. Client-side status alone never proves server commitment.
+- Keep payment-provider verification and official receipt assignment within their authoritative server workflows.
+- Exact queue schema, branch scheduling, retry/backoff/expiry and batch limits remain design items.
