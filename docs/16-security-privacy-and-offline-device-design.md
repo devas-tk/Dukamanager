@@ -362,3 +362,17 @@ For the initial design, PostgreSQL remains the operational audit store so audit 
 A failure in the independent archive/backup destination after the operational audit event has committed is handled separately: retain the local event, record archival as pending/failed, retry safely and alert the owner if failure persists. Do not reverse a valid committed business action solely because its later archive copy is temporarily unavailable.
 
 **Still open:** critical-action classification, cross-service/outbox behavior, retry/backoff, alert thresholds, degraded-mode policy, archive recovery and operational runbooks. This decision does not authorize implementation or production deployment.
+
+
+
+## Independent audit archive and recovery architecture (DEC-029)
+
+**Owner-approved direction — Option B:** retain PostgreSQL as the operational audit store and add a separately controlled protected archive, durable/idempotent asynchronous delivery, periodic cryptographic integrity checkpoints and a documented owner-authorized recovery process. Archive and signing administration must be separated from ordinary application/database permissions. Private signing-key material must not be stored in application configuration, source control or the operational database.
+
+The archive stores original event envelopes under stable event identities. Delivery retries reuse the same identity and canonical content; duplicate identical deliveries return the original logical receipt, while the same identity with different content is quarantined for investigation. Signed manifests should identify the covered event range/count, digest metadata, previous checkpoint reference and signing-key identifier. Verification failures preserve evidence and raise an incident; they do not trigger automatic overwrites.
+
+A hash or signed checkpoint is not an absolute guarantee against compromise of all trusted copies or signing credentials. Maintain authenticated sessions, least privilege, business isolation, protected key lifecycle, independent database backups and monitored administrative access. The archive is an additional evidence and recovery layer, not a substitute for database backup/point-in-time recovery.
+
+Recovery requires controlled restoration, signature/digest and sequence verification, reconciliation of missing/duplicate/conflicting event identities, linked recovery records and owner authorization before affected workflows resume. Never replay archived audit events as business commands or recreate financial/inventory transactions merely to reconcile counts.
+
+**Still open:** provider/region, immutability/retention-lock mechanism, retention and legal holds, canonicalization/sequence design, signature and key lifecycle, administrator separation/emergency access, verification cadence, alert/retry settings, recovery objectives, cost and runbooks. DEC-029 does not authorize implementation, provider selection, production migrations, retention activation or deployment. See [Audit Archive and Recovery Specification](23-audit-archive-and-recovery-specification.md).
