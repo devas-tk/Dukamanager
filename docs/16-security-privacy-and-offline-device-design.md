@@ -429,3 +429,8 @@ The owner approved in-app notifications as the mandatory Phase 1 channel, with e
 - All views and access to sensitive declaration/security details must follow authorization checks, business/shop scope and privacy-minimization requirements. Links must re-check access when opened.
 
 **Still open:** exact permission keys and field-level view model, multi-owner scope, access to declaration history, audit events for sensitive views, owner/manager UI wording, and acceptance-test/API contracts. See document 41. Design approval only; implementation and production changes remain unauthorized.
+
+
+## DEC-049 — Field-level visibility controls
+
+Apply the approved role-specific owner-unavailability matrix in document 42. Server responses must be field-filtered by current identity, permission and business/shop scope; do not rely on hiding sensitive fields in the client. Account-security details remain behind a separate specifically authorized security workflow, including for owners. Recheck access on linked views and protected requests; audit access to protected details. Visibility must not grant workflow authority. Acceptance coverage is planned, not executed.
