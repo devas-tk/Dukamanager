@@ -103,3 +103,11 @@ Evidence must be role-controlled and data-minimized. Mask or exclude unnecessary
 **Still open:** exact evidence schema, field-level access, redaction/masking rules, retention linkage, attachment limits, integrity protection and export format.
 
 **Scope boundary:** This approves evidence principles only. It does not finalize the case workflow or authorize implementation.
+
+## DEC-026 — Evidence integrity protection
+
+**Status: Approved — owner explicitly approved on 11 December 2026.** The system will preserve original offline submissions and evidence as immutable records; compute SHA-256 hashes over deterministically canonicalized payloads; verify hashes later and flag mismatches; record attributable, timestamped audit events for evidence receipt and every investigation/resolution step; and represent corrections as separate linked actions. Evidence access remains role-controlled and data-minimized.
+
+A hash detects changes to the hashed payload but does not prove who submitted it and does not independently prevent a privileged actor from changing both a record and its stored hash. Authentication, device trust, authorization and protected audit controls remain required. Periodic integrity verification is approved in principle.
+
+**Still open:** canonical serialization/versioning, hash metadata and algorithm agility, verification cadence and alert handling, storage separation, privileged-administrator threat controls, audit retention and recovery. **Scope boundary:** design principles only; no implementation or production database migration authorization.
