@@ -96,3 +96,8 @@ The owner approved a hybrid primary-approver/fallback policy. Select the primary
 ## DEC-044 — No eligible approver available
 
 When no eligible manager exists for a manager-approvable cancellation request, notify the owner that approval coverage is unavailable and keep the request pending. Owner-only requests remain routed to the owner; no substitute approver is inferred. Recheck current eligibility as permissions, scope or assignments change. Notifications and reminders remain informational and cannot approve, reject or cancel. See [Document 37](37-no-eligible-approver-pending-and-escalation-policy.md).
+
+
+## DEC-045 — Owner unavailable
+
+Where owner approval is required but the owner is unavailable, notifications and reminders may inform the owner and authorized participants, but cannot transfer approval authority or change the request outcome. The request remains pending. See [Document 38](38-owner-unavailability-and-owner-only-approval.md).
