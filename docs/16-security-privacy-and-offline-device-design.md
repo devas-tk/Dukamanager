@@ -354,3 +354,11 @@ For the initial design, PostgreSQL remains the operational audit store so audit 
 **Threat boundary:** Append-only application behavior and restricted database roles do not make records invulnerable to a sufficiently privileged infrastructure/database administrator. Independent copies/checkpoints and controlled administrator access are needed to reduce that risk; no single hash or backup should be represented as absolute tamper-proofing.
 
 **Still open:** archive provider and separation of duties, checkpoint/signing or equivalent protection design, verification cadence, privileged-administrator controls, access-monitoring event taxonomy and response, retention/legal holds, key custody, recovery and restore testing. Choose the archive mechanism after deployment architecture, risk and cost evaluation. This decision does not authorize implementation or production deployment.
+
+## Audit failure handling (DEC-028)
+
+**Owner-approved direction:** Critical business actions that require an audit event must fail closed if that required event cannot be persisted. Where the action and audit event are in the same database transaction boundary, they must commit atomically; audit-write failure rolls back the business action. Ordinary users and ordinary application workflows cannot disable or bypass required audit logging.
+
+A failure in the independent archive/backup destination after the operational audit event has committed is handled separately: retain the local event, record archival as pending/failed, retry safely and alert the owner if failure persists. Do not reverse a valid committed business action solely because its later archive copy is temporarily unavailable.
+
+**Still open:** critical-action classification, cross-service/outbox behavior, retry/backoff, alert thresholds, degraded-mode policy, archive recovery and operational runbooks. This decision does not authorize implementation or production deployment.
