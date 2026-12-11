@@ -312,3 +312,9 @@ The owner approved operational visibility for offline synchronization:
 - Monitoring is read-only with respect to business transactions. Alerts must never trigger automatic changes to sales, payments, stock or financial records.
 
 Exact thresholds, channels, escalation, retention, field-level permissions and refresh behavior remain detailed-design items.
+
+## 14. Unresolved offline-operation retention (DEC-023)
+
+**Owner-approved direction:** Unresolved offline operations and supporting evidence must be durably preserved for controlled investigation and recovery. Quarantined sales, payments and inventory-affecting operations must not be automatically deleted. Retention periods may differ by record category, but numeric schedules and any broader long-term retention policy remain subject to legal, privacy and operational review. Approaching a retention limit must trigger owner escalation before any permitted archival or disposal action; the system must not silently delete unresolved evidence. Archival, resolution and authorized disposal actions must be attributable and auditable. Access to retained payloads and personal data must be minimized and role-controlled.
+
+**Still open:** record-category schedules, legal holds, archival format, privacy minimization/redaction, access roles, disposal authority and evidence-preservation requirements. This decision does not approve indefinite retention of all diagnostics or authorize implementation.
