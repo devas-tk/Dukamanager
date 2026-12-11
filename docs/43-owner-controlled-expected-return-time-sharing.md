@@ -58,3 +58,8 @@ DEC-050 approves owner-controlled sharing only. It does not authorize implementa
 ## DEC-051 — Default sharing state
 
 DEC-051 sets the sharing preference to disabled by default for every new declaration. The owner must explicitly opt in per declaration. This is not a persistent business-wide default, and cashiers never see the expected return time. The server must treat an omitted client value as false and omit the time from manager responses unless current sharing is explicitly enabled. See document 44.
+
+
+## DEC-052 — Audience choice
+
+The owner may share a scheduled return time with all currently authorized managers in scope or selected eligible managers. Sharing remains disabled by default under DEC-051; cashiers never receive the time. Current eligibility and audience must be checked server-side on every read. See document 45.
