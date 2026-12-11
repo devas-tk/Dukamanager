@@ -395,3 +395,7 @@ These scenarios are planned and require execution evidence before being marked p
 - Verify threshold changes take effect according to the approved configuration rules.
 - Verify alerts and monitoring never modify or approve sales, payments, refunds, inventory or financial records.
 - Verify monitoring remains available without bypassing business isolation, authorization or audit controls.
+
+## DEC-023 — Unresolved-operation retention acceptance scenarios
+
+Planned tests must verify that quarantined sales, payments and inventory-affecting operations are not automatically deleted; supporting operation identity and investigation evidence remain available; approaching a configured retention limit generates an owner escalation before permitted archival/disposal; archival, resolution and authorized disposal are audited; and access to retained payloads follows role-based permissions and data minimization. Tests must also verify that retention or archival does not make an operation eligible for duplicate processing. Numeric schedules and detailed privacy/retention rules remain open pending legal and owner review. These are planned tests, not executed results.
