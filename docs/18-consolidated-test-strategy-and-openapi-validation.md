@@ -504,3 +504,8 @@ Planned tests must cover valid prerequisite gating; missing and cross-business p
 ## DEC-033 dependency enforcement — planned tests
 
 Planned tests must verify all three approved types (`requires_accepted_operation`, `requires_domain_record`, `requires_resolution`); reject unsupported types and incompatible operation relationships; enforce foreign keys, unique edges, no self-reference and same-business scope; reject direct and indirect cycles, including concurrent cycle-creation attempts; keep dependents blocked when prerequisites are pending, rejected, conflicted or quarantined; and ensure atomic domain effects are not split into independent queue operations. These tests are planned, not executed. See document 27.
+
+
+## DEC-034 graph limits and concurrency — planned validation
+
+Planned tests must enforce maximum 20 direct prerequisites, chain depth 25, 100 new operations per sync batch and 500 new dependency edges per batch; reject over-limit submissions without truncating/deleting original queue records; enforce one active mutating sync operation per POS device and no more than two independent mutating operations per business at launch; coordinate same-resource stock, payment/refund, receipt-sequence, cash-shift and purchasing conflicts; allow safe independent branches; demonstrate fairness and backpressure; and prove dependency order is never bypassed by parallelism or priority. These are planned tests, not executed. Any future increase requires load/concurrency/recovery/security evidence. See document 27.
