@@ -256,3 +256,8 @@ If a selected manager loses eligibility, access to the expected return time stop
 ### DEC-054 — Backup manager preselection
 
 The initial release will not support backup-manager preselection for expected-return-time sharing. If a selected manager becomes ineligible, access stops and the owner is notified; the owner must manually update the audience. No automatic replacement occurs, and owner-only audience control is preserved during owner unavailability. See [document 47](docs/47-backup-manager-preselection-policy.md). Design only; implementation and production changes remain unauthorized.
+
+
+### DEC-055 — Unified multi-business notification centre
+
+The owner approved Option 3: a unified notification centre with clear business labels and business-specific filtering. Owners managing multiple businesses can use one inbox and filter it by business, while authorization remains independently enforced for every business and shop. Notification content, counts, previews and linked records must not cross business boundaries. Linked views recheck current identity, role, permission and scope. Notification actions remain informational and cannot execute business decisions. Unread-count semantics, default filters, multi-shop grouping, search/pagination, retention and API contracts remain open. See [document 48](docs/48-unified-multi-business-notification-centre.md). Design only; implementation, production migrations, external notification integrations, live delivery and deployment remain unauthorized.
