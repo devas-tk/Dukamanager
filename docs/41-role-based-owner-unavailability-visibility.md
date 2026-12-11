@@ -85,3 +85,8 @@ The owner may enable expected-return-time sharing for all currently authorized m
 ## DEC-053 — Selected manager eligibility loss
 
 A selected manager who loses current eligibility immediately loses access to the expected return time. No automatic replacement occurs; the owner is notified to review the audience. Restored eligibility requires owner confirmation/reselection before access resumes. See document 46.
+
+
+## DEC-054 — No backup manager in initial release
+
+No backup-manager preselection or automatic substitution is supported in the initial release. The owner must manually update the audience after an eligibility-loss notification. See document 47.
