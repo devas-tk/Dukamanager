@@ -387,3 +387,13 @@ Monitoring is informational and read-only with respect to business transactions.
 ### DEC-024 — Offline conflict investigation and resolution authority
 
 **Status: Approved by owner.** Cashiers may view the status of their own submitted operations and provide explanations/supporting information, but cannot approve or execute conflict resolutions. Managers may investigate ordinary operational conflicts and act only within explicitly granted permissions and established business rules. Owners may review all cases, approve elevated resolutions and authorize exceptional recovery actions. Automated classification, retry and evidence preservation must never bypass required human approval or financial/security controls. Elevated financial, payment-verification, inventory-integrity, security or privacy exceptions require owner authorization unless a separate explicit delegation policy is approved. All investigation and resolution steps must be attributable and auditable; original evidence is preserved and corrections use linked actions. Exact permission keys, thresholds, escalation, separation-of-duties and evidence requirements remain open. No unrestricted manager override or implementation is authorized.
+
+### DEC-025 — Evidence required to resolve an offline conflict
+
+**Status: Approved by owner on 11 December 2026.**
+
+A conflict case must preserve a proportionate evidence package sufficient to reconstruct the original submission, server decision, investigation, required approval and final outcome. As applicable, evidence includes: original stable operation ID and device ID; original submitted transaction/envelope and payload hash; server-side rejection/conflict reason; relevant authoritative stock, payment or transaction records; investigator identity, explanation, supporting evidence and proposed resolution; approver identity and decision where approval is required; timestamps; and final outcome with references to linked corrective actions.
+
+Evidence is role-controlled and data-minimized. Preserve the original submission; corrections are separate linked actions. Mask or exclude unnecessary customer personal data and payment details. Evidence cannot bypass DEC-024 authority, payment verification, inventory integrity or other security controls.
+
+**Still open:** evidence schema, payload canonicalization/hash details, integrity protection, field-level access, redaction, attachment limits, retention/legal holds and export. **Scope boundary:** evidence principles approved only; no implementation authorization.
