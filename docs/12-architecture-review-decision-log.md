@@ -294,3 +294,10 @@ Reminders stop when the request reaches an approved, rejected, withdrawn or expi
 - All views and access to sensitive declaration/security details must follow authorization checks, business/shop scope and privacy-minimization requirements. Links must re-check access when opened.
 
 **Still open:** exact permission keys and field-level view model, multi-owner scope, access to declaration history, audit events for sensitive views, owner/manager UI wording, and acceptance-test/API contracts. See document 41. Design approval only; implementation and production changes remain unauthorized.
+
+
+## DEC-049 — Role-specific owner-unavailability visibility matrix
+
+**Status: Approved — owner explicitly approved on 12 December 2026.** Adopt the starting visibility matrix in document 42. Owners may view declaration details/history within authorized scope; managers receive only operationally necessary status and relevant workflow history; cashiers see only that an owner-only approval is pending. Declaration schedule/reason are not generally exposed to managers or cashiers. Sensitive account-security information is accessible only through a separately authorized security workflow, including for owners. Enforce field-level filtering on the server, not merely in the UI. Visibility grants no approval/delegation/reassignment/cancellation authority.
+
+**Still open:** exact permission keys/DTO fields, multi-owner scope, manager need for scheduled end time, history filtering, protected-view audit, notification wording/API and security/privacy review. See document 42. Design approval only; implementation and production changes remain unauthorized.
