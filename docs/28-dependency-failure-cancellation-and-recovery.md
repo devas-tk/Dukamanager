@@ -95,3 +95,8 @@ This decision approves the architecture and specification only. It does not auth
 - An accepted operation is not cancelled or deleted. Any correction uses a separate linked business workflow.
 - Cancellation does not cascade to dependents. Each dependent remains preserved and is independently reviewed and resolved.
 - Operation-specific eligibility, dependent handling and API/state details remain open.
+
+
+## DEC-037 — Operation-specific eligibility
+
+The owner approved the conservative operation-category cancellation eligibility direction in [Document 30](30-operation-specific-cancellation-eligibility-matrix.md). Cancellation remains limited to eligible not-yet-accepted operations; unknown outcomes require durable lookup; accepted operations require linked domain corrections; payment/refund status requires authoritative provider verification; and dependent operations are never automatically cancelled. The detailed matrix and required tests are recorded in Document 30.
