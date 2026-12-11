@@ -308,3 +308,10 @@ Reminders stop when the request reaches an approved, rejected, withdrawn or expi
 **Status: Approved — owner explicitly approved on 12 December 2026.** The owner controls whether managers may see the scheduled end/expected return time. When enabled, currently authorized managers in the relevant business/shop scope may see it for operational planning. When disabled, managers see only necessary operational approval status. Cashiers never see the time. Personal reasons and sensitive account-security details remain restricted. Enforce the preference server-side and audit preference changes/protected access. Sharing grants no approval or delegation authority and does not alter pending requests. See document 43.
 
 **Still open:** default preference, per-declaration versus persistent setting, selected-manager sharing, timezone/display, notification inclusion, audit/API/cache details. Design approval only; implementation and production changes remain unauthorized.
+
+
+## DEC-051 — Default expected-return-time sharing preference
+
+**Status: Approved — owner explicitly approved on 12 December 2026.** Manager sharing of an owner's scheduled expected return time is disabled by default for every new declaration. The owner may explicitly enable it per declaration. The setting is not a persistent business-wide or user-wide default. Cashiers never see the time. The server defaults omitted values to false and omits the time from manager responses unless current authorized sharing is enabled. Changes and protected access are audited; sharing grants no approval/delegation authority and never changes pending request state. See document 44.
+
+**Still open:** API/persistence field, selected-manager sharing, timezone/display, cache invalidation, audit schema and UI wording. Design approval only; implementation and production changes remain unauthorized.
