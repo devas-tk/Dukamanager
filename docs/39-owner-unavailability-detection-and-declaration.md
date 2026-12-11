@@ -53,3 +53,8 @@ Tests must verify that an owner can declare and end an unavailability period; a 
 ## 7. Authorization boundary
 
 DEC-046 approves the hybrid detection/declaration direction only. It does not authorize implementation, production database migrations, permission changes, emergency delegation, account-recovery implementation, external notification providers, live notification delivery, deployment or live data changes.
+
+
+## DEC-047 — Declaration duration and expiry
+
+The owner-approved hybrid duration policy allows a scheduled end or an open-ended declaration. Scheduled declarations automatically end at the selected instant, with a pre-expiry warning once the lead time is finalized. Owners may update, extend or end declarations early. Expiry affects only the availability indicator and never changes approval authority or pending request state. See [Document 40](40-owner-unavailability-declaration-duration-and-expiry.md).
