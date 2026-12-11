@@ -383,3 +383,12 @@ The owner approved explicit directed dependencies between stable operation IDs. 
 ## Approved dependency API semantics — DEC-033
 
 The approved dependency types are `requires_accepted_operation`, `requires_domain_record` and `requires_resolution`. Atomic domain workflows are not queue dependency types. API requests may reference dependency operation identities, but the server validates permitted type, operation compatibility, business scope, authorization, prerequisite state and graph acyclicity. Responses must identify blocked dependents and a stable reason/reference. Rejected prerequisites do not automatically satisfy dependencies or release dependents; correction/cancellation requires an explicit domain workflow. Exact field names, error codes and API shapes remain open. See document 27. No implementation is authorized.
+
+## DEC-035 — Dependency failure, cancellation and recovery
+
+- A prerequisite failure leaves dependent operations blocked; the API must not cascade-delete or silently cancel them.
+- A correction is a new operation linked to the original operation and must retain its own stable identity and idempotency scope.
+- A dependent operation may proceed only after server-side revalidation confirms that its prerequisites and current domain conditions are satisfied.
+- Cancellation must be an explicit command with authorization, reason/evidence as required, and an auditable outcome. It must not mutate or erase the original submitted payload.
+- Submitted dependency edges are immutable in ordinary processing. Any permitted correction must be separately represented and validated.
+- Exact endpoint names, request/response fields, cancellation eligibility and domain-specific revalidation rules remain open for contract design.
