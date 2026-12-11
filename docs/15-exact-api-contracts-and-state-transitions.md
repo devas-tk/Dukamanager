@@ -378,3 +378,8 @@ See [document 24](24-offline-synchronization-state-machine.md) for lifecycle, de
 ## Dependency validation requirements — DEC-032
 
 The owner approved explicit directed dependencies between stable operation IDs. Synchronization APIs must carry or reference dependency identities and the server must validate that each prerequisite exists, belongs to the permitted business/device/user scope, is an allowed dependency type, and has reached an outcome that permits the dependent operation. Cycles are prohibited. A dependent operation remains blocked until its prerequisite is accepted as required by the domain workflow. API responses must expose blocked/dependency status and a stable reason/reference. Exact request/response fields, error codes, dependency type enumeration and graph limits remain open. Atomic domain workflows remain server transactions, not separate queue dependencies. See document 26. No implementation is authorized.
+
+
+## Approved dependency API semantics — DEC-033
+
+The approved dependency types are `requires_accepted_operation`, `requires_domain_record` and `requires_resolution`. Atomic domain workflows are not queue dependency types. API requests may reference dependency operation identities, but the server validates permitted type, operation compatibility, business scope, authorization, prerequisite state and graph acyclicity. Responses must identify blocked dependents and a stable reason/reference. Rejected prerequisites do not automatically satisfy dependencies or release dependents; correction/cancellation requires an explicit domain workflow. Exact field names, error codes and API shapes remain open. See document 27. No implementation is authorized.
