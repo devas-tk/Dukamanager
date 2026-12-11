@@ -294,3 +294,8 @@ A completed disposition must create traceable inventory movements and update bat
 The case and action records retain the original goods receipt and line, batch, quantity, inspection, disposition type, reason, approver, approval time, supplier acceptance evidence where applicable, linked supplier-return/write-off transaction and resulting movement identifiers. Offline disposition is not supported by this approval and remains outside the offline POS workflow until separately designed and approved.
 
 **Related design:** document 22 defines the approved pricing, purchase-cost history and sale-snapshot behavior. This draft remains subject to final design review; no migration is authorized.
+
+
+## Offline queue logical record groups — DEC-031
+
+The owner approved a four-part logical separation for offline queue data: immutable operation envelope and original business payload; explicit dependency records; mutable processing metadata; and server outcomes/linked resolution records. The server-side physical schema must preserve the original submitted envelope and payload independently from mutable retry/status data. Dependency edges reference stable operation identities. Server outcomes and corrective actions are separately attributable. Exact table names, columns, constraints, indexes, payload storage strategy and IndexedDB mapping remain open and must be reconciled with document 25 before implementation. This approval does not authorize migrations.
