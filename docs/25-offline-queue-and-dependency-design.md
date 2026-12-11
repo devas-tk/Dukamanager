@@ -105,3 +105,8 @@ DEC-031 approves the four logical record groups and separation principles only. 
 ## Approved dependency architecture (DEC-032)
 
 The owner approved explicit directed dependency relationships referencing stable operation IDs, validated server-side for identity, scope, permitted type and acyclic graph structure. A dependent operation remains blocked until its prerequisite reaches an allowed accepted outcome. Atomic domain effects remain coordinated within the domain transaction rather than being split into separately replayed queue operations. Independent branches may proceed only where safety is established. Payment-provider verification remains separate from synchronization acceptance. Exact dependency types, graph-depth limits, cycle handling, safe parallelism and physical database enforcement are expanded in document 26. This approval does not authorize implementation.
+
+
+## Approved dependency types and relational model (DEC-033)
+
+The approved dependency types are `requires_accepted_operation`, `requires_domain_record` and `requires_resolution`. Atomic domain workflows are explicitly separate from queue dependency edges. A dedicated relational dependency table is approved in principle, with foreign keys, unique edge constraints, self-reference prevention, valid-type constraints, same-business scope validation and concurrency-safe cycle prevention. Rejected prerequisites do not automatically satisfy or release dependents. Exact schema names and graph limits remain open. See document 27. No implementation is authorized.
