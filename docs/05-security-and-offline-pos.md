@@ -53,3 +53,15 @@ Each operation retains its stable identity and is idempotent. An exact replay re
 Synchronization must preserve queued records and expose their state (for example accepted, pending, blocked, conflict or rejected) to authorized users. It must not treat a client-side success indicator as proof of server acceptance.
 
 **Still open:** exact queue envelope/schema, dependency representation, whether independent queue branches may proceed after a failure, retry/backoff and expiry policy, batch sizing, progress UX, and detailed payment-provider reconciliation behavior. These require further technical design.
+
+
+## Offline queue prioritization (DEC-020)
+
+**Owner-approved direction:** Queue scheduling uses three priority classes:
+1. **Critical:** sales, payments and inventory-affecting operations.
+2. **Operational:** stock counts, purchase receipts and other operational updates.
+3. **Informational:** non-critical notifications and analytics updates.
+
+Priority is a scheduling preference only; it never overrides dependency order, authorization, idempotency, transaction atomicity or server-side business rules. A dependent operation cannot run before its prerequisite merely because it has a higher nominal priority. For example, a payment operation cannot be processed before the sale operation it belongs to. Where an operation is blocked or in conflict, dependent operations remain blocked until the prerequisite reaches a valid terminal state. Independent operations may proceed only when safe under the approved synchronization rules.
+
+**Still open:** exact operation-to-class mapping, fairness/starvation prevention, priority aging, queue capacity and backpressure, batch limits, and whether particular critical operations require sub-priorities. These remain technical-design items.
