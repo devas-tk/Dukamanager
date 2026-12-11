@@ -89,3 +89,8 @@ These details must not be inferred during implementation.
 ## 8. Authorization boundary
 
 DEC-037 approves this architecture direction and eligibility matrix only. It does not authorize application implementation, production database migrations, production integrations, deployment or live data changes.
+
+
+## DEC-038 — Applying the cancellation workflow
+
+The owner approved the request-and-approval workflow in [Document 31](31-cancellation-request-and-approval-workflow.md). The eligibility matrix is applied after authoritative status resolution. A request does not cancel an operation; dependency impact and authorization are reviewed, approval is obtained where required, and all material facts are revalidated immediately before execution. Changed facts require renewed review. The operation-category eligibility and safeguards in this document remain in force.
