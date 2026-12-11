@@ -123,3 +123,8 @@ A warning before a scheduled owner-unavailability declaration end is approved in
 - All views and access to sensitive declaration/security details must follow authorization checks, business/shop scope and privacy-minimization requirements. Links must re-check access when opened.
 
 **Still open:** exact permission keys and field-level view model, multi-owner scope, access to declaration history, audit events for sensitive views, owner/manager UI wording, and acceptance-test/API contracts. See document 41. Design approval only; implementation and production changes remain unauthorized.
+
+
+## DEC-049 — Notification content and role visibility
+
+Notification content and previews must respect the role-specific visibility matrix in document 42. Managers receive only operationally necessary approval status; cashiers receive only the fact that an owner-only approval is pending. Do not expose declaration dates/reasons or account-security details in ordinary notification previews. Links must reauthorize at open time. Notifications remain informational and do not grant authority.
