@@ -431,3 +431,19 @@ The following are planned acceptance tests; they are not yet implemented or exec
 - Recovery and backup restoration preserve payloads, digest metadata and audit-event relationships so verification can be repeated.
 
 Tests for privileged-administrator tampering must reflect the selected protected-audit/storage design once that design is completed. Canonicalization, verification cadence, mismatch escalation and protected storage remain open. These are planned tests, not evidence of implementation or execution.
+
+## DEC-027 — Audit log protection acceptance scenarios
+
+The following are planned acceptance tests; they are not yet implemented or executed:
+
+- Ordinary application workflows cannot update or delete existing audit events; attempted changes are denied and attributable.
+- Ordinary application database roles lack direct update/delete privileges on audit records; UI restrictions are not the only control.
+- A correction creates a new linked audit event and preserves the original event unchanged.
+- Required audit events are committed consistently with the business action within the applicable transaction boundary; failure behavior is explicit and tested.
+- Separately controlled backups/archive preserve audit records and their relationships, and restore tests demonstrate recoverability.
+- Periodic integrity verification detects a changed or missing integrity-protected record/checkpoint and raises an attributable alert without silently rewriting evidence.
+- Sensitive audit views/exports, permission changes, verification activity and unauthorized modification attempts produce monitored audit events.
+- Role/business isolation and data minimization apply to audit searches, views and exports.
+- Tests explicitly consider privileged-administrator threats and document what the chosen independent archive/checkpoint controls can and cannot detect.
+
+**Still open:** storage/checkpoint implementation, test fixtures, failure semantics, verification schedule, alert workflow, privileged-admin test model, retention and recovery details. These are planned tests, not evidence of implementation or execution. DEC-027 does not authorize implementation.
