@@ -62,3 +62,8 @@ If no currently eligible approver can be selected, do not force an assignment or
 ## DEC-045 — Owner-only approval boundary
 
 The primary/fallback process in this document applies only among users already eligible for the relevant approval. It does not authorize fallback from an owner-only case to a manager. If the owner is unavailable, keep the request pending; do not silently delegate. See [Document 38](38-owner-unavailability-and-owner-only-approval.md).
+
+
+## DEC-046 — Availability is not eligibility
+
+An owner-declared unavailability period or system-detected account-access problem does not make a manager eligible for an owner-only decision. The fallback process remains limited to users already authorized for the specific case. Inactivity or missed notifications alone do not establish owner unavailability. See [Document 39](39-owner-unavailability-detection-and-declaration.md).
