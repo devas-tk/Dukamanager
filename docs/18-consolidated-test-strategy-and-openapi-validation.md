@@ -417,3 +417,17 @@ The following are planned acceptance tests; they are not yet implemented or exec
 - Evidence remains available under the approved unresolved-operation preservation rules and any later approved retention/legal-hold policy.
 
 Evidence schema, integrity protection, field-level access, redaction, retention and export details remain open design items. No implementation is authorized by this decision.
+
+## DEC-026 — Evidence integrity acceptance scenarios
+
+The following are planned acceptance tests; they are not yet implemented or executed:
+- The original submitted payload is preserved and cannot be overwritten through ordinary application workflows.
+- The stored SHA-256 digest is calculated from the documented deterministic canonical representation and records its algorithm/canonicalization versions.
+- Recomputing the digest for an unchanged payload succeeds; changing any integrity-covered payload field causes verification to fail and creates an attributable integrity alert/case.
+- A mismatch never causes the system to rewrite the original payload or stored digest automatically.
+- Investigation notes, proposals, approvals/rejections and corrective actions are separate attributable events linked to the original evidence.
+- Unauthorized users cannot access evidence outside their business/role scope; unnecessary customer/payment details are masked or excluded from routine views.
+- Exact replay remains idempotent and cannot duplicate business effects or replace original evidence.
+- Recovery and backup restoration preserve payloads, digest metadata and audit-event relationships so verification can be repeated.
+
+Tests for privileged-administrator tampering must reflect the selected protected-audit/storage design once that design is completed. Canonicalization, verification cadence, mismatch escalation and protected storage remain open. These are planned tests, not evidence of implementation or execution.
