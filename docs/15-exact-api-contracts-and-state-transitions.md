@@ -405,3 +405,8 @@ The approved dependency types are `requires_accepted_operation`, `requires_domai
 ## DEC-037 — Cancellation eligibility contract constraints
 
 The owner approved the operation-specific eligibility direction in [Document 30](30-operation-specific-cancellation-eligibility-matrix.md). API/state design must distinguish eligible unaccepted cancellation, ineligible/unauthorized cancellation, unresolved outcome requiring durable lookup, and already-accepted operations requiring linked domain correction. Payment/refund cancellation decisions require authoritative provider-state handling. Cancellation must preserve the original operation and must not cascade to dependents. Exact state names, event names, endpoints, request/response fields and permission keys remain open; no API implementation is authorized.
+
+
+## DEC-038 — Cancellation request workflow constraints
+
+The owner approved the request-and-approval workflow in [Document 31](31-cancellation-request-and-approval-workflow.md). API design must represent request submission separately from final cancellation; a request alone never changes the operation outcome. The workflow must support status/eligibility checks, dependency-impact assessment, authorization and approval where required, immediate pre-execution revalidation, and attributable final outcomes. Changed facts stop execution and require review. Exact endpoint names, state/event names, payload fields, permission keys and approval contracts remain open; no implementation is authorized.
