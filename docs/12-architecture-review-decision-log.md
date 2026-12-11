@@ -226,3 +226,8 @@ Archive delivery failure after a valid operational audit transaction commits doe
 ## DEC-039 — Cancellation request withdrawal and expiry
 
 **Status:** Approved by the owner on 12 December 2026. The owner approved the policy in [Document 32](32-cancellation-request-withdrawal-and-expiry.md): a request may be withdrawn before final execution subject to authorization and current state; stale requests may expire after an authorized configurable period; withdrawal/expiry closes only the request and never cancels the underlying operation or automatically changes dependents; and a fresh request requires fresh checks and approvals. Preserve request and approval history. Concurrent withdrawal, expiry and execution must produce one durable terminal outcome. Numeric expiry duration, configuration authority, role permissions and API/state contracts remain open. No implementation, production migration or deployment is authorized.
+
+
+## DEC-040 — Cancellation workflow notifications and reminders
+
+**Status:** Approved by the owner on 12 December 2026. The owner approved notifications for request submission, approval required, pending reminders, approval/rejection, withdrawal, expiry and approaching expiry. Notifications are informational only and cannot change request or business state. Enforce authorization-scoped recipients, privacy-minimized previews, idempotent delivery, safe retry and notification state separate from cancellation state. Reminders stop at terminal outcomes and never extend expiry. See [Document 33](33-cancellation-workflow-notifications-and-reminders.md). Channels, providers, intervals, preferences/consent and escalation remain open. No implementation, provider integration, production migration or deployment is authorized.
