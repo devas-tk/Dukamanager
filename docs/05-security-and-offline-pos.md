@@ -76,3 +76,18 @@ Record retry attempts, timestamps, failure categories and outcomes. When an oper
 Every retry must retain the original stable operation/idempotency identity. If the server committed the operation but the response was lost, a retry must return the original durable result and must not create another sale, payment, refund, receipt or inventory movement.
 
 **Still open:** exact transient/permanent error taxonomy, retry limit, delay schedule and jitter, quarantine permissions and resolution workflow, alert thresholds and retention of retry diagnostics.
+
+
+## Synchronization monitoring and alerting (DEC-022)
+
+**Owner-approved direction:**
+- Provide queue visibility for pending, accepted, blocked, failed and quarantined operations.
+- Warn when operations remain pending beyond configurable age thresholds.
+- Notify authorized staff about repeated failures and unresolved conflicts.
+- Show each POS device's last successful synchronization.
+- Provide an owner-facing dashboard with business-wide synchronization health.
+- Enforce role-based visibility for operational details.
+- Monitoring and alerts are informational: they must not independently alter sales, payments, inventory or other financial records.
+- Suppress duplicate/noisy alerts and allow thresholds to be configured.
+
+**Still open:** exact age thresholds, notification channels, alert grouping/escalation, retention, detailed role-to-field visibility, dashboard refresh strategy and offline presentation.
