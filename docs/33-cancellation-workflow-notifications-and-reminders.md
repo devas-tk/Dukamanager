@@ -1,0 +1,81 @@
+# Cancellation Workflow Notifications and Reminders
+
+**Decision:** DEC-040  
+**Status:** Approved  
+**Approval date:** 12 December 2026  
+**Scope:** Notifications associated with cancellation requests, approvals, withdrawal and expiry  
+**Implementation status:** Design only; implementation is not authorized.
+
+## 1. Purpose
+
+Ensure the people responsible for cancellation requests are informed of important workflow events without allowing notifications to alter business state or expose unnecessary sensitive information.
+
+## 2. Approved notification events
+
+The system should notify the relevant authorized users when:
+
+1. A cancellation request is submitted — notify the requester that the request was received.
+2. Approval is required — notify the designated authorized approver(s).
+3. A request remains pending — send reminders according to an approved reminder policy.
+4. A request is approved — notify the requester and relevant authorized participants.
+5. A request is rejected — notify the requester with an appropriate reason or status explanation.
+6. A request is withdrawn — notify the requester and relevant participants who were actively responsible for its review.
+7. A request expires — notify the requester and relevant responsible participants.
+8. A request is approaching expiry — notify authorized managers/approvers where their action is needed.
+
+Recipients must be selected using current authorization and business/shop scope. Notifications must not reveal requests or transaction details to users who lack access.
+
+## 3. Notification safety and behavior
+
+- Notifications are informational only. Opening, acknowledging, retrying or dismissing a notification must never approve, reject, withdraw or execute a cancellation.
+- Every notification must link to an authorization-checked view of the underlying request; access is re-evaluated when the recipient opens it.
+- Notification previews must minimize sensitive transaction, customer and payment information.
+- Do not include credentials, authentication tokens, full payment details or unnecessary personal data in notification content.
+- Duplicate notifications should be suppressed through stable event/notification identity and idempotent delivery handling.
+- Delivery failure must not alter the cancellation request or underlying operation. The notification remains eligible for safe retry and monitoring.
+- Notification delivery status must remain separate from cancellation request and business-operation state.
+- Preserve an auditable record of notification creation and relevant delivery outcomes, subject to retention and privacy controls.
+
+## 4. Reminders and expiry
+
+- Pending requests may receive reminders and approaching-expiry warnings.
+- Reminder frequency, quiet hours, escalation timing and expiry thresholds require separate configuration design.
+- Reminders must stop when the request reaches a terminal outcome, is withdrawn or expires.
+- A delayed or duplicated reminder must never trigger cancellation or approval.
+- Expiry behavior remains governed by DEC-039. Notification delivery does not extend or change an expiry deadline.
+
+## 5. Channels and preferences
+
+This decision approves the notification events and safeguards, not a final delivery-channel selection. In-app notification behavior, optional email/SMS/push channels, recipient preferences, consent, provider selection, costs, retry policies and channel-specific privacy controls require further design and owner review where sensitive.
+
+## 6. Required acceptance tests
+
+1. Each approved lifecycle event creates the appropriate notification for authorized recipients.
+2. Unauthorized users cannot discover requests through notifications or linked views.
+3. Notification content and previews minimize sensitive customer/payment information.
+4. A notification action cannot approve, reject, withdraw or execute cancellation.
+5. Duplicate event delivery does not create duplicate logical notifications.
+6. Failed delivery can be retried without changing request or operation state.
+7. Reminder schedules stop after terminal request outcomes.
+8. Reminders and approaching-expiry alerts do not alter expiry deadlines or business state.
+9. Access is rechecked when a notification link is opened.
+10. Notification audit evidence is attributable and respects retention/privacy controls.
+
+Tests are planned, not executed.
+
+## 7. Open details
+
+Further design is required for:
+- initial channel and channel rollout sequence;
+- recipient selection and assignment when multiple approvers exist;
+- reminder intervals, quiet hours and escalation;
+- user preferences, consent and channel opt-outs;
+- delivery providers, costs, retry/backoff and monitoring;
+- notification retention and privacy controls;
+- exact event contracts, API and UI behavior.
+
+No external notification provider or delivery channel is authorized by implication.
+
+## 8. Authorization boundary
+
+DEC-040 approves the cancellation-workflow notification architecture and safeguards only. It does not authorize application implementation, production database migrations, external provider integration, deployment or live data changes.
