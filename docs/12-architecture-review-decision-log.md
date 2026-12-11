@@ -231,3 +231,8 @@ Archive delivery failure after a valid operational audit transaction commits doe
 ## DEC-040 — Cancellation workflow notifications and reminders
 
 **Status:** Approved by the owner on 12 December 2026. The owner approved notifications for request submission, approval required, pending reminders, approval/rejection, withdrawal, expiry and approaching expiry. Notifications are informational only and cannot change request or business state. Enforce authorization-scoped recipients, privacy-minimized previews, idempotent delivery, safe retry and notification state separate from cancellation state. Reminders stop at terminal outcomes and never extend expiry. See [Document 33](33-cancellation-workflow-notifications-and-reminders.md). Channels, providers, intervals, preferences/consent and escalation remain open. No implementation, provider integration, production migration or deployment is authorized.
+
+
+## DEC-041 — Staged notification-channel architecture
+
+**Status:** Approved by the owner on 12 December 2026. In-app notifications are the mandatory Phase 1 channel. Email may be introduced in Phase 2 after initial application validation and a separate review of provider, recipient verification, consent/preferences, privacy, delivery and cost controls. SMS and/or push may be evaluated in Phase 3 only if observed usage justifies the additional cost and complexity. Notifications remain informational and authorization-scoped; channel delivery cannot alter business state. See [Document 34](34-notification-channel-architecture.md). Provider selection, external-channel activation, detailed contracts, preferences, consent, retention and retry policies remain open. No implementation, external integration, production migration or deployment is authorized.
