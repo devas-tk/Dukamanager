@@ -84,3 +84,8 @@ The role-specific visibility matrix in document 42 governs owner-unavailability 
 ## DEC-050 — Expected return time
 
 Managers may see an owner's scheduled expected return time only when the owner explicitly enables sharing, and only within authorized business/shop scope. Otherwise they see operational approval status only. Cashiers never see the time. This disclosure does not enable manager fallback for owner-only decisions or change pending request handling. See document 43.
+
+
+## DEC-051 — Expected-return-time default
+
+Expected-return-time sharing with managers is disabled by default for each new declaration. The owner may explicitly enable it per declaration. Cashiers never see the time. This disclosure preference does not create manager fallback or alter owner-only approval requirements. See document 44.
