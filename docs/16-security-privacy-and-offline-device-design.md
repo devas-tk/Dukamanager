@@ -400,3 +400,8 @@ Approved control requirements:
 - Ensure audit evidence captures actor, operation identities, dependency context, reason, decision and outcome while minimizing sensitive data.
 
 Detailed authorization keys, cancellation eligibility, evidence requirements and recovery procedures remain open.
+
+
+## DEC-038 — Cancellation workflow security controls
+
+The owner approved the cancellation request and approval workflow in [Document 31](31-cancellation-request-and-approval-workflow.md). Enforce existing role boundaries and server-side authorization at request, approval and execution. A request alone must never cancel an operation. Revalidate status, eligibility, dependencies and authorization immediately before execution; changed facts require renewed review. Preserve attributable request/approval/rejection/execution evidence while minimizing sensitive data. No new permission delegation is implied. Exact permission keys, separation-of-duties rules and approver mapping remain open.
