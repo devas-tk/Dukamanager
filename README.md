@@ -135,3 +135,9 @@ The owner approved maximum 20 direct prerequisites per operation, dependency-cha
 Failed prerequisites do not automatically delete or cancel dependent operations. Dependents remain blocked; original submissions, dependency declarations and evidence are preserved. Corrections are new linked operations, and every dependent must be revalidated before it can proceed. Cancellation is explicit, authorized, attributable and auditable, never an erasure of the original record. Submitted dependency declarations cannot be silently rewritten. Existing role and elevated-approval boundaries remain in force. See [Dependency failure, cancellation and recovery specification](docs/28-dependency-failure-cancellation-and-recovery.md).
 
 Implementation, production migrations and deployment remain separately gated.
+
+### DEC-036 — Cancellation eligibility and accepted-operation reversal (approved)
+
+Eligible operations that have not been accepted may be explicitly cancelled after authorization and dependency checks. Unknown outcomes must first be resolved by durable server lookup. Accepted operations remain immutable and are corrected through linked business workflows such as returns, refunds, reversals or inventory adjustments. Cancellation never cascades automatically to dependent operations. See [Cancellation eligibility and accepted-operation reversal specification](docs/29-cancellation-eligibility-and-accepted-operation-reversal.md).
+
+Implementation, production migrations and deployment remain separately gated.
