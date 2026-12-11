@@ -429,3 +429,17 @@ A later independent archive/backup failure does not undo an already committed bu
 **Still open:** critical-action catalogue, cross-service/outbox semantics, retry/backoff, alert thresholds, degraded-mode behavior and recovery procedures.
 
 **Scope boundary:** Principles approved only; no implementation, production migration or deployment authorization.
+
+
+
+### DEC-029 — Independent audit archive and recovery architecture
+
+**Status: Approved — owner explicitly selected Option B on 11 December 2026.** The selected direction is a protected independent audit archive with signed periodic integrity checkpoints.
+
+PostgreSQL remains the operational audit store. Archive copies are delivered asynchronously through a durable, idempotent process to separately controlled protected storage. Periodic manifests/checkpoints cover defined archive batches and use cryptographic signatures with signing-key custody separated from ordinary application and database administration. Verification checks event digests, signatures, batch continuity and checkpoint linkage. Recovery combines database backup restoration with archive verification, identity-based reconciliation and explicit owner authorization before normal operation resumes.
+
+Archive failure after a valid operational audit transaction commits does not reverse the business action. Pending archive work is retained, retried and monitored under DEC-028. Identical duplicate deliveries are idempotent; the same event identity with different content is quarantined as an integrity incident. The archive supplements rather than replaces database backups and point-in-time recovery.
+
+**Still open:** provider/region and immutability features; retention/legal holds; event envelope, canonicalization and sequence scope; batch digest/signature design; signing-key custody, rotation and recovery; administrator separation and emergency access; verification cadence; retry/alert settings; recovery objectives; cost and runbooks.
+
+**Scope boundary:** Option B architecture direction only. This does not approve a provider, numeric retention schedule, key-custody configuration, legal conclusion, implementation, production migration or deployment. See [Audit Archive and Recovery Specification](23-audit-archive-and-recovery-specification.md).
