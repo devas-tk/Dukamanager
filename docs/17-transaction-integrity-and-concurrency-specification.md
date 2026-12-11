@@ -401,3 +401,11 @@ The owner approved maximum 20 direct prerequisites per operation, maximum depend
 - Explicit cancellation is a separate authorized, auditable state transition; it does not erase source records.
 - Dependency corrections must be represented as separate validated records/events rather than in-place mutation of submitted declarations.
 - Transactions must preserve idempotency and atomicity when recording resolution and applying any resulting business effects. Exact locking and transaction boundaries remain part of detailed implementation design.
+
+## DEC-036 — Cancellation and accepted transaction integrity
+
+- Never treat a client timeout or lost response as proof that an operation was not accepted. Resolve unknown outcomes through durable server lookup using the original stable identity.
+- Only eligible not-yet-accepted operations may enter an explicit cancellation workflow.
+- Accepted business operations are immutable; corrections are separate linked domain transactions and must preserve the original transaction and audit evidence.
+- Cancellation must not cascade to dependent operations. Preserve and independently resolve each dependent.
+- Authorization, idempotency, audit persistence and atomicity requirements apply to cancellation and corrective workflows.
