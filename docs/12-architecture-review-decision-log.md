@@ -301,3 +301,10 @@ Reminders stop when the request reaches an approved, rejected, withdrawn or expi
 **Status: Approved — owner explicitly approved on 12 December 2026.** Adopt the starting visibility matrix in document 42. Owners may view declaration details/history within authorized scope; managers receive only operationally necessary status and relevant workflow history; cashiers see only that an owner-only approval is pending. Declaration schedule/reason are not generally exposed to managers or cashiers. Sensitive account-security information is accessible only through a separately authorized security workflow, including for owners. Enforce field-level filtering on the server, not merely in the UI. Visibility grants no approval/delegation/reassignment/cancellation authority.
 
 **Still open:** exact permission keys/DTO fields, multi-owner scope, manager need for scheduled end time, history filtering, protected-view audit, notification wording/API and security/privacy review. See document 42. Design approval only; implementation and production changes remain unauthorized.
+
+
+## DEC-050 — Owner-controlled expected-return-time sharing
+
+**Status: Approved — owner explicitly approved on 12 December 2026.** The owner controls whether managers may see the scheduled end/expected return time. When enabled, currently authorized managers in the relevant business/shop scope may see it for operational planning. When disabled, managers see only necessary operational approval status. Cashiers never see the time. Personal reasons and sensitive account-security details remain restricted. Enforce the preference server-side and audit preference changes/protected access. Sharing grants no approval or delegation authority and does not alter pending requests. See document 43.
+
+**Still open:** default preference, per-declaration versus persistent setting, selected-manager sharing, timezone/display, notification inclusion, audit/API/cache details. Design approval only; implementation and production changes remain unauthorized.
