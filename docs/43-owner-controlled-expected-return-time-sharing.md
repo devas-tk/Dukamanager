@@ -68,3 +68,8 @@ The owner may share a scheduled return time with all currently authorized manage
 ## DEC-053 — Selected manager eligibility changes
 
 When a selected manager loses eligibility, access stops immediately and the owner is notified to review the audience. The system does not automatically substitute another manager. Restored eligibility requires owner confirmation/reselection. See document 46.
+
+
+## DEC-054 — No preselected backup
+
+The initial release does not support backup-manager preselection. If a selected manager loses eligibility, access stops and the owner is notified to manually update the audience. See document 47.
