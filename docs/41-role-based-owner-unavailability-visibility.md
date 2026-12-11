@@ -75,3 +75,8 @@ DEC-050 refines manager visibility: the owner may enable or disable sharing of t
 ## DEC-051 — Disabled-by-default sharing
 
 Manager access to the scheduled expected return time is disabled by default for each new declaration. The owner must explicitly enable sharing per declaration. Cashiers never receive the time. Server-side field omission and current authorization checks are required. See document 44.
+
+
+## DEC-052 — Audience selection
+
+The owner may enable expected-return-time sharing for all currently authorized managers in scope or only selected eligible managers. The server must enforce the selected audience and recheck current eligibility on every read. Cashiers never receive the time. See document 45.
