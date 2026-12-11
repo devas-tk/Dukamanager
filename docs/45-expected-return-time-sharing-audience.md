@@ -61,3 +61,8 @@ Tests must verify sharing remains disabled by default; all-authorized mode discl
 ## 7. Authorization boundary
 
 DEC-052 approves only the all-or-selected-manager audience policy for per-declaration expected-return-time sharing. It does not authorize implementation, production database migrations, permission changes, external notification providers, live notification delivery, deployment or live data changes.
+
+
+## DEC-053 — Eligibility loss and audience replacement
+
+If a selected manager loses current eligibility, disclosure stops immediately. No automatic replacement occurs; the owner is notified to review the audience. Restored eligibility does not silently restore access; owner confirmation/reselection is required. If no selected eligible managers remain, no manager receives the time. See document 46.
