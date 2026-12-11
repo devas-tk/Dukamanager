@@ -328,3 +328,11 @@ Cashiers may view the status of their own submitted operations and provide expla
 The original operation and payload evidence are immutable. A resolution must not rewrite the submitted operation or authoritative transaction history; it is represented by a separately attributable decision and, where applicable, a linked corrective transaction. Evidence capture and resolution must preserve idempotency, transaction atomicity, payment verification and inventory invariants. Evidence is limited to the minimum relevant information, with unnecessary customer/payment details masked or excluded.
 
 **Still open:** case/evidence schema, payload-hash algorithm and canonicalization, evidence integrity protection, field-level authorization, redaction, retention and attachment handling. This decision does not authorize implementation.
+
+## Evidence integrity and verification (DEC-026)
+
+**Owner-approved direction:** Original submitted operations and evidence are immutable. For each original payload, calculate a SHA-256 digest from a deterministic canonical representation and retain the digest with algorithm/canonicalization version metadata. Recompute the digest during later verification. A mismatch must be recorded as an integrity incident and routed for controlled investigation; it must never trigger silent replacement of the original evidence.
+
+Evidence receipt, investigation, additions, proposals, approvals/rejections and resolution outcomes produce attributable, timestamped audit events. Corrections are new linked actions; the original operation and its hash remain unchanged. Hash verification does not replace operation idempotency, authenticated user/device checks, server-side authorization, transaction atomicity or payment/inventory invariants.
+
+A plain hash does not independently protect against a privileged database actor changing both payload and digest. Protected audit checkpoints or independently controlled storage must be evaluated as a separate control. **Still open:** canonicalization/versioning, digest metadata, verification triggers/cadence, mismatch handling, hash agility, audit storage separation and recovery. This decision does not authorize implementation.
