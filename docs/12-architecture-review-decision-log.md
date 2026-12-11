@@ -329,3 +329,10 @@ Reminders stop when the request reaches an approved, rejected, withdrawn or expi
 **Status: Approved — owner explicitly approved Option 3 on 12 December 2026.** When a selected manager becomes unavailable or loses role, permission, account eligibility or business/shop scope, disclosure stops immediately. The system does not automatically substitute another manager; it notifies the owner to review and update the audience. Restored eligibility does not silently restore disclosure; owner confirmation/reselection is required. If no selected eligible managers remain, no manager receives the time. Managers cannot change the owner's audience while the owner is unavailable. Cashiers never receive the time. This changes no approval authority or pending request state. See document 46.
 
 **Still open:** exact unavailability signals, notification grouping/wording, backup preselection (not approved), API/event/audit contracts, multi-location behavior and cache invalidation. Design approval only; implementation and production changes remain unauthorized.
+
+
+## DEC-054 — Backup manager preselection
+
+**Status: Approved — owner explicitly approved Option 1 on 12 December 2026.** The initial release will not support backup-manager preselection for expected-return-time sharing. If a selected manager loses eligibility, access stops immediately and the owner is notified. The owner must manually select another eligible manager or change the audience to all authorized managers. No automatic substitution occurs. If the owner is unavailable, no manager may change the audience. Cashiers never receive the time. See document 47.
+
+**Revisit:** A future backup-manager feature requires operational evidence and a separate design decision. Design approval only; implementation and production changes remain unauthorized.
