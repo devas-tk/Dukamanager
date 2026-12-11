@@ -104,3 +104,8 @@ Reminder and escalation schedules remain informational. Owner unavailability doe
 ## DEC-046 — Owner-unavailability status
 
 Notifications and reminders may communicate an owner-declared unavailability period or a limited system-detected account-access condition to authorized recipients where appropriate. Do not infer unavailability from inactivity, missed notifications or delayed responses. Keep security details private. Availability status and notifications remain informational and do not transfer approval authority or alter owner-only request state. See [Document 39](39-owner-unavailability-detection-and-declaration.md).
+
+
+## DEC-047 — Owner-declaration expiry warning
+
+A warning before a scheduled owner-unavailability declaration end is approved in principle. The lead time remains open. The warning is informational; it does not extend the declaration, change a pending request or transfer approval authority. Suppress it if the declaration has already ended or been replaced. See [Document 40](40-owner-unavailability-declaration-duration-and-expiry.md).
