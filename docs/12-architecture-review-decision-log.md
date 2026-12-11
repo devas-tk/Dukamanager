@@ -123,3 +123,15 @@ The initial audit store remains PostgreSQL to support coordination of business a
 **Still open:** archive/storage provider and ownership, checkpoint design, verification cadence, retention, privileged-administrator threat controls, monitoring/escalation, recovery and restore testing. These require detailed design and deployment evaluation.
 
 **Scope boundary:** This approves audit-protection principles only. It does not authorize implementation, production migrations or deployment.
+
+## DEC-028 — Audit failure and business-action consistency
+
+**Status: Approved — owner explicitly approved on 11 December 2026.**
+
+For critical business actions requiring an audit event, the action must not commit if its required audit event cannot be persisted. Where action and audit event share a database transaction boundary, persist them atomically; failure of the required audit write rolls back the business action. Ordinary users cannot bypass or disable required audit logging.
+
+A later failure of the separate archive/backup destination does not undo a committed business action. Preserve the operational audit event, expose pending/failed archival state, retry safely and alert the owner on persistent failure.
+
+**Still open:** exact critical-action catalogue, audit-write failure handling for cross-service boundaries, retry/backoff, alert thresholds, degraded-mode behavior and recovery procedures.
+
+**Scope boundary:** This approves failure-handling principles only. It does not authorize implementation, production migrations or deployment.
