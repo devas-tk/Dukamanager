@@ -376,3 +376,10 @@ A hash or signed checkpoint is not an absolute guarantee against compromise of a
 Recovery requires controlled restoration, signature/digest and sequence verification, reconciliation of missing/duplicate/conflicting event identities, linked recovery records and owner authorization before affected workflows resume. Never replay archived audit events as business commands or recreate financial/inventory transactions merely to reconcile counts.
 
 **Still open:** provider/region, immutability/retention-lock mechanism, retention and legal holds, canonicalization/sequence design, signature and key lifecycle, administrator separation/emergency access, verification cadence, alert/retry settings, recovery objectives, cost and runbooks. DEC-029 does not authorize implementation, provider selection, production migrations, retention activation or deployment. See [Audit Archive and Recovery Specification](23-audit-archive-and-recovery-specification.md).
+
+
+## Offline synchronization lifecycle security requirements (DEC-030)
+
+The owner approved distinct synchronization states and server-authoritative acceptance. The API must validate authenticated session, enrolled-device lifecycle status, user permissions, business/location scope, stable operation identity, payload integrity and dependencies before applying effects. Revoked devices cannot submit new operations for acceptance. Exact duplicate identity/content is idempotent; altered-content identity reuse is an integrity incident. Unknown outcomes require server outcome lookup before retry. Original payload/evidence is preserved and corrections are linked, not destructive edits.
+
+Cashier, manager and owner conflict-resolution boundaries remain those approved in DEC-024; DEC-030 grants no new permission. Payment verification is independent from synchronization status. Local queue data and conflict evidence require role-based access, data minimization and protection against unauthorized disclosure. Exact IndexedDB protection, key custody, retention and recovery/export controls remain open security/privacy decisions. See document 24. No implementation or production deployment is authorized.
