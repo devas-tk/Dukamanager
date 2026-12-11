@@ -482,3 +482,10 @@ The following are planned tests; they are not yet implemented or executed:
 - Missing, duplicated or conflicting evidence remains unresolved until an attributable authorized decision is recorded.
 
 **Still open:** provider test environment, retention/legal-hold behavior, canonicalization and digest test vectors, sequence scope, signing-key lifecycle, retry/alert thresholds, recovery objectives, privileged-administrator test model and operational runbooks. These are planned acceptance tests, not evidence of implementation or execution. DEC-029 does not authorize implementation or production migrations.
+
+
+## DEC-030 offline synchronization lifecycle test coverage
+
+Document 24 defines planned acceptance tests for durable local queueing; duplicate and altered-content submissions; commit/lost-response recovery; network interruption; invalid sessions and revoked devices; dependency ordering; safe independent branches; stock conflicts; permanent rejection; retry exhaustion/quarantine; payment-provider verification separation; role boundaries; linked corrections; device recovery; audit atomicity and archive outage handling. These are planned scenarios, not evidence of executed tests.
+
+OpenAPI validation must eventually assert stable operation identity, explicit synchronization state, retryability/error classification, outcome lookup, dependency information and separation between synchronization status and domain/payment status. Exact schemas, status codes and automated coverage remain open. DEC-030 does not authorize implementation or production migration.
