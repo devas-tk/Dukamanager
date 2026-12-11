@@ -99,3 +99,8 @@ When the owner explicitly enables expected-return-time sharing for a declaration
 ## DEC-053 — Audience maintenance during owner unavailability
 
 If a selected manager becomes ineligible, their disclosure access stops and the owner is notified. No manager may automatically replace them or change the owner's audience while the owner is unavailable. Owner-only approval authority remains with the owner. See document 46.
+
+
+## DEC-054 — Backup manager preselection
+
+The initial release does not support backup-manager preselection for expected-return-time sharing. When a selected manager becomes ineligible, the owner is notified and must manually update the audience. Owner unavailability does not transfer audience-control authority to a manager. See document 47.
