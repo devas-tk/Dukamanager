@@ -100,3 +100,8 @@ DEC-031 approves logical separation only. Local encryption, browser storage thre
 ## 13. Scope boundary
 
 DEC-031 approves the four logical record groups and separation principles only. It does not approve encryption/key custody, numeric retention or retry settings, new permission delegations, final physical schema, implementation, production migrations or deployment. Sensitive items require separate explicit owner approval.
+
+
+## Approved dependency architecture (DEC-032)
+
+The owner approved explicit directed dependency relationships referencing stable operation IDs, validated server-side for identity, scope, permitted type and acyclic graph structure. A dependent operation remains blocked until its prerequisite reaches an allowed accepted outcome. Atomic domain effects remain coordinated within the domain transaction rather than being split into separately replayed queue operations. Independent branches may proceed only where safety is established. Payment-provider verification remains separate from synchronization acceptance. Exact dependency types, graph-depth limits, cycle handling, safe parallelism and physical database enforcement are expanded in document 26. This approval does not authorize implementation.
