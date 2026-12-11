@@ -70,3 +70,8 @@ DEC-049 refines this role-based policy through the starting field-level matrix i
 ## DEC-050 — Owner-controlled return-time disclosure
 
 DEC-050 refines manager visibility: the owner may enable or disable sharing of the scheduled expected return time. When disabled, the time is omitted from manager server responses; cashiers never receive it. Personal reasons and sensitive security details remain restricted. See document 43.
+
+
+## DEC-051 — Disabled-by-default sharing
+
+Manager access to the scheduled expected return time is disabled by default for each new declaration. The owner must explicitly enable sharing per declaration. Cashiers never receive the time. Server-side field omission and current authorization checks are required. See document 44.
