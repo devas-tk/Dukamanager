@@ -39,7 +39,7 @@ Recipients must be selected using current authorization and business/shop scope.
 ## 4. Reminders and expiry
 
 - Pending requests may receive reminders and approaching-expiry warnings.
-- Reminder frequency, quiet hours, escalation timing and expiry thresholds require separate configuration design.
+- DEC-042 now approves pending reminders after 4 and 12 hours, owner escalation after 24 hours and a further owner reminder after 48 hours; default quiet hours are 9:00 PM–7:00 AM. Routine reminders due during quiet hours are deferred. Reminder intervals and quiet hours are owner-configurable. See [Document 35](35-notification-reminder-quiet-hours-and-escalation-policy.md).
 - Reminders must stop when the request reaches a terminal outcome, is withdrawn or expires.
 - A delayed or duplicated reminder must never trigger cancellation or approval.
 - Expiry behavior remains governed by DEC-039. Notification delivery does not extend or change an expiry deadline.
@@ -70,7 +70,7 @@ Tests are planned, not executed.
 Further design is required for:
 - initial channel and channel rollout sequence;
 - recipient selection and assignment when multiple approvers exist;
-- reminder intervals, quiet hours and escalation;
+- detailed reminder scheduling semantics, timezone handling, configuration bounds and recipient mapping;
 - user preferences, consent and channel opt-outs;
 - delivery providers, costs, retry/backoff and monitoring;
 - notification retention and privacy controls;
@@ -81,3 +81,8 @@ No external notification provider or delivery channel is authorized by implicati
 ## 8. Authorization boundary
 
 DEC-040 approves the cancellation-workflow notification events and safeguards. DEC-041 separately approves the staged channel direction only. Neither decision authorizes application implementation, production database migrations, external provider selection or integration, live email/SMS/push delivery, deployment or live data changes.
+
+
+## 9. DEC-042 update
+
+The owner approved the initial reminder and escalation policy in DEC-042. Routine reminders are scheduled after 4 and 12 hours; unresolved requests are escalated to the owner after 24 hours, with a further reminder after 48 hours. Default quiet hours are 9:00 PM–7:00 AM, during which routine reminders are deferred. The owner may configure intervals and quiet hours. Reminders stop at terminal outcomes and do not extend expiry or change request/business state. See [Document 35](35-notification-reminder-quiet-hours-and-escalation-policy.md). Exact timezone, configuration bounds and scheduling/API details remain open.
