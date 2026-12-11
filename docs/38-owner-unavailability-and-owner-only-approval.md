@@ -79,3 +79,8 @@ The owner may declare a scheduled end or leave unavailability open-ended. Automa
 ## DEC-049 — Role-specific visibility
 
 The role-specific visibility matrix in document 42 governs owner-unavailability information shown to owners, managers and cashiers. Managers and cashiers receive only the approved operational status; neither receives personal reasons or general declaration details. Sensitive account-security information remains restricted to a separate authorized security workflow. Visibility never changes the owner-only approval boundary.
+
+
+## DEC-050 — Expected return time
+
+Managers may see an owner's scheduled expected return time only when the owner explicitly enables sharing, and only within authorized business/shop scope. Otherwise they see operational approval status only. Cashiers never see the time. This disclosure does not enable manager fallback for owner-only decisions or change pending request handling. See document 43.
