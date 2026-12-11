@@ -61,3 +61,8 @@ Tests must verify that no eligible manager leaves the request pending and notifi
 ## 8. Authorization boundary
 
 DEC-044 approves the controlled-pending policy only. It does not authorize new permission grants or delegation, application implementation, production database migrations, external notification provider selection or integration, live notification delivery, deployment or live data changes.
+
+
+## DEC-045 — Owner unavailable
+
+For owner-only requests, owner unavailability does not permit manager fallback or implied delegation. Keep the request pending, preserve its evidence and history, and continue only informational notifications/reminders. Any emergency-delegation mechanism requires a separate explicit owner decision. See [Document 38](38-owner-unavailability-and-owner-only-approval.md).
