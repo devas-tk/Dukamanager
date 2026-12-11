@@ -80,3 +80,8 @@ Manager access to the scheduled expected return time is disabled by default for 
 ## DEC-052 — Audience selection
 
 The owner may enable expected-return-time sharing for all currently authorized managers in scope or only selected eligible managers. The server must enforce the selected audience and recheck current eligibility on every read. Cashiers never receive the time. See document 45.
+
+
+## DEC-053 — Selected manager eligibility loss
+
+A selected manager who loses current eligibility immediately loses access to the expected return time. No automatic replacement occurs; the owner is notified to review the audience. Restored eligibility requires owner confirmation/reselection before access resumes. See document 46.
