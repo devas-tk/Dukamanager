@@ -179,3 +179,12 @@ Every retry preserves the original operation identity and content. For an uncert
 - `requires_resolution`: a required investigation or authorization must be completed before proceeding.
 
 Atomic domain workflows are a separate concept, not a queue dependency type. A dedicated relational dependency table is the approved direction, with foreign keys, uniqueness, self-reference prevention, valid-type constraints, business-scope enforcement and concurrency-safe cycle prevention. Rejected prerequisites do not automatically satisfy or release dependents. Exact physical names and implementation strategy remain detailed-design items. This approval does not authorize implementation.
+
+## DEC-035 — Dependency failure, cancellation and recovery (approved 11 Dec 2026)
+
+- A failed or rejected prerequisite does not automatically delete or cancel dependent operations. Dependents remain blocked and their original records and evidence are preserved.
+- Corrections are submitted as new, explicitly linked operations; the original rejected submission is immutable.
+- A corrected prerequisite does not automatically release dependents. Each dependent is revalidated against the accepted prerequisite and current authoritative business state.
+- Cancellation is an explicit, attributable, auditable action. It changes lifecycle status through a separate record/event and never erases the original operation or evidence.
+- Submitted dependency declarations cannot be silently rewritten. Any authorized correction to dependency relationships is separately recorded and validated.
+- Existing investigation and approval boundaries remain in force: cashiers may explain; managers act only within granted permissions; elevated payment, financial, inventory-integrity, security and privacy exceptions require owner authorization unless separately delegated.
