@@ -566,3 +566,8 @@ Planned tests must verify that no eligible manager leaves the request pending an
 ## DEC-045 — Owner-unavailability acceptance coverage
 
 Planned tests must verify that owner-only requests remain pending when the owner is unavailable; managers, cashiers and system processes cannot satisfy owner-only approval through fallback; reminders and escalations do not change request state or grant authority; original evidence and dependency context remain preserved; and owner authorization/scope are rechecked before a decision. Any future delegation requires a separate approved policy. Tests are planned, not executed. See document 38.
+
+
+## DEC-046 — Owner-unavailability detection acceptance coverage
+
+Planned tests must verify owner-declared unavailability and owner-controlled ending/updating; objective account-access failures are represented distinctly from owner declarations; inactivity, missed notifications and delayed responses alone do not set unavailable status; status never grants approval authority or changes owner-only request state; sensitive account-security details are role-restricted; and declarations/detections/changes are attributable and auditable. Tests are planned, not executed. See document 39.
