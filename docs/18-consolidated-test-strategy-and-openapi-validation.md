@@ -366,3 +366,18 @@ These tests are planned and must not be marked passed until executed with eviden
 - Verify independent operations can proceed only when their dependency graph and business invariants allow it.
 - Verify lower-priority records are retained and are not silently discarded under sustained Critical or Operational traffic.
 - Test fairness/starvation prevention, queue capacity, backpressure and batch limits once their detailed policies are approved.
+
+
+## Retry and failure-handling acceptance scenarios (DEC-021)
+
+These scenarios are planned; they are not passed until executed with recorded evidence.
+
+- Simulate transient network/service failures and verify automatic retries use increasing delays and preserve the original operation identity.
+- Submit a permanent validation/business-rule failure and verify unchanged automatic retries stop and a clear failure reason is recorded.
+- Create a transaction conflict and verify it enters authorized review rather than automatic retry.
+- Verify attempt counts, timestamps, failure categories and outcomes persist across process restarts.
+- Reach the configured retry limit and verify automatic retries stop, the operation is quarantined, and its payload/evidence remains retained.
+- Simulate a server commit followed by a lost response; retry the exact operation and verify the original result is returned with no duplicate sale, payment, refund, receipt or stock movement.
+- Reuse an operation identity with changed content and verify conflict/rejection.
+- Verify authorized users can inspect quarantined operations and unauthorized roles cannot resolve them.
+- Verify retry exhaustion, quarantine or diagnostic cleanup never silently deletes the underlying business operation or audit evidence.
