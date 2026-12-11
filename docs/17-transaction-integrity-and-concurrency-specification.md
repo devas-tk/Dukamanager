@@ -381,3 +381,8 @@ The owner approved separate logical groups for immutable operation envelope/payl
 ## Dependency graph integrity and atomic domain effects — DEC-032
 
 The owner approved server-validated directed dependencies keyed by stable operation IDs, acyclic graphs, scope validation and prerequisite gating. A dependent operation cannot be applied before its prerequisite reaches an allowed accepted outcome. Graph validation must be safe under concurrent submissions; two simultaneous inserts must not create a cycle through a check-then-insert race. Atomic domain effects remain one server-side transaction with required stock/financial/audit records; queue dependency edges are for separately submitted operations, not a substitute for transaction atomicity. Independent branches may run concurrently only when shared-resource and invariant checks prove safety. Exact locking/serialization strategy, graph limits and database constraints remain open. See document 26.
+
+
+## Dependency type and database enforcement decision — DEC-033
+
+The owner approved `requires_accepted_operation`, `requires_domain_record` and `requires_resolution` as the queue dependency types. Atomic domain workflows remain transaction boundaries, not queue dependency edges. A dedicated relational edge table with foreign keys, unique edge constraints, self-reference prevention, valid-type constraints and business-scope enforcement is approved in principle. Concurrent graph changes must be serialized or otherwise protected so two individually valid inserts cannot jointly introduce a cycle. A rejected prerequisite never silently releases dependents. Exact PostgreSQL locking, isolation, graph limits and deadlock handling remain open. See document 27.
