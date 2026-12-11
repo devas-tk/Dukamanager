@@ -50,3 +50,8 @@ Tests must verify that an owner-only request remains pending when the owner is u
 ## 7. Authorization boundary
 
 DEC-045 approves the owner-unavailability safeguard only. It does not approve emergency delegation, new permission grants, application implementation, production database migrations, external provider selection or integration, live notifications, deployment or live data changes.
+
+
+## DEC-046 — Identifying owner unavailability
+
+DEC-046 approves a hybrid informational approach: the owner may declare a period of unavailability, and the system may surface objective access problems such as confirmed account lockout. Inactivity, missed notifications or delayed responses alone are insufficient. Neither declaration nor detection transfers approval authority or changes the pending state required by this document. See [Document 39](39-owner-unavailability-detection-and-declaration.md).
