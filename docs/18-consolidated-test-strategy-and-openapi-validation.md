@@ -353,3 +353,16 @@ These scenarios are required and remain planned until executed with recorded evi
 - Verify independent operations proceed only when doing so cannot violate dependency or business-integrity rules.
 - Verify accepted, pending, blocked, conflict and rejected states are accurately persisted and presented; client-side completion alone is not treated as server acceptance.
 - Verify official receipt numbering and electronic-payment verification remain server-authoritative during offline synchronization.
+
+
+## Offline queue prioritization acceptance scenarios (DEC-020)
+
+These tests are planned and must not be marked passed until executed with evidence.
+
+- Verify sales, payments and inventory-affecting operations are classified Critical; stock counts and purchase receipts Operational; non-critical notifications and analytics Informational.
+- Verify a Critical payment cannot run before its dependent sale, even when the payment is otherwise ready.
+- Verify a blocked/conflicted prerequisite keeps dependent operations blocked regardless of priority.
+- Verify priority never bypasses authorization, idempotency, payment verification, stock/expiry validation, transaction atomicity or receipt sequencing.
+- Verify independent operations can proceed only when their dependency graph and business invariants allow it.
+- Verify lower-priority records are retained and are not silently discarded under sustained Critical or Operational traffic.
+- Test fairness/starvation prevention, queue capacity, backpressure and batch limits once their detailed policies are approved.
