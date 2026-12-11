@@ -536,3 +536,8 @@ Add planned tests for [Document 31](31-cancellation-request-and-approval-workflo
 ## DEC-039 — Request withdrawal/expiry acceptance coverage
 
 Add planned tests for [Document 32](32-cancellation-request-withdrawal-and-expiry.md): authorized versus unauthorized withdrawal; withdrawal/expiry closing only the request; no automatic cancellation or dependency release; fresh request identity and fresh approvals; no withdrawal after durable execution; concurrent withdrawal/expiry/execution race safety; idempotent expiry retries; preserved request/approval history; and required audit persistence. Tests are planned, not executed. Numeric expiry policy and exact API/state contracts remain open.
+
+
+## DEC-040 — Cancellation notification acceptance coverage
+
+Add planned tests for [Document 33](33-cancellation-workflow-notifications-and-reminders.md): event-to-recipient mapping; authorization-scoped visibility; privacy-minimized previews; notification actions cannot change cancellation/business state; duplicate suppression; safe delivery retries; access recheck on link open; reminders stop at terminal outcomes; expiry deadlines remain unchanged; and attributable notification audit evidence. Tests are planned, not executed. Channel and timing configuration remain open.
