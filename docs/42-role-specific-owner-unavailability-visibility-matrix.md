@@ -73,3 +73,8 @@ Expected-return-time sharing remains off by default. If the owner enables it, th
 ## DEC-053 — Eligibility changes
 
 Selected-manager disclosure is revoked immediately on loss of current role, permission, account eligibility or scope. The owner is notified; another manager is not automatically added. Restored eligibility alone does not restore disclosure. See document 46.
+
+
+## DEC-054 — Backup-manager restriction
+
+The initial release has no backup-manager nomination or automatic substitution. Only the owner may manually update the audience after a selected manager becomes ineligible. See document 47.
