@@ -118,3 +118,9 @@ Elevated financial, payment-verification, inventory-integrity, security or priva
 - Event timestamps and final resolution outcome, including any linked corrective action.
 
 Evidence access is role-controlled. Collect only information relevant to the conflict; mask or exclude unnecessary customer personal data and payment details. Evidence must not be treated as authority to bypass payment verification, inventory invariants or approval requirements. Exact evidence schema, retention, redaction and access rules remain detailed-design items. This approval does not authorize implementation.
+
+## Evidence integrity protection (DEC-026)
+
+**Status: Approved by owner on 11 December 2026.** Preserve original submitted operations and evidence as immutable records. Compute and store a SHA-256 digest for each original submitted payload using a defined, deterministic canonical serialization; later verification recomputes the digest and compares it with the stored value. A mismatch must raise an integrity alert and route the case for controlled investigation rather than silently accepting altered evidence.
+
+Record attributable, timestamped audit events for evidence receipt, investigation, supporting-information additions, proposals, approvals/rejections and final resolution. Corrections remain separate linked records; they never replace the original submission. Enforce role-based access and data minimization. Hashes detect payload changes but do not authenticate the submitter or independently prevent a privileged database actor from changing both data and hash. Authentication, device controls, access controls and audit protection remain necessary. Periodic verification is approved in principle; exact cadence, canonicalization, storage and independent tamper-evidence controls remain open. This decision does not authorize implementation.
