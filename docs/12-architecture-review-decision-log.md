@@ -199,3 +199,15 @@ Archive delivery failure after a valid operational audit transaction commits doe
 6. Existing role boundaries remain unchanged. Cashiers may explain; managers operate only within granted permissions; elevated payment, financial, inventory-integrity, security and privacy exceptions require owner authorization unless separately delegated.
 
 **Open design details:** cancellation eligibility by operation type, exact cancellation state/events and API contract, dependent revalidation rules by domain, handling partially accepted dependency branches, and the precise authorization matrix. No implementation, production migration or deployment is authorized by this decision.
+
+## DEC-036 — Cancellation eligibility and accepted-operation reversal — APPROVED
+
+**Approval date:** 11 December 2026
+
+- Not-yet-accepted operations may be eligible for explicit, authorized, auditable cancellation after operation-specific eligibility and dependency-impact checks.
+- If an operation outcome is unknown, the server must look up its durable outcome using the original stable operation identity before cancellation is considered. A timeout is not proof of non-acceptance.
+- Accepted operations are never erased, rewritten or cancelled through the queue lifecycle. Corrections use the appropriate linked business workflow, such as return, refund, reversal or inventory adjustment.
+- Cancellation does not automatically cancel dependents; each dependent remains preserved and must be independently reviewed and resolved.
+- Elevated payment, financial and inventory-integrity cases require owner authorization unless explicitly delegated. Existing role boundaries remain in force.
+
+**Open:** operation-specific cancellation eligibility, states/events/API, corrective workflow mapping, permission keys, dependency handling and evidence requirements. No implementation, production migration or deployment is authorized.
