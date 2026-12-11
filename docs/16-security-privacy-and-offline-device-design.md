@@ -388,3 +388,15 @@ Cashier, manager and owner conflict-resolution boundaries remain those approved 
 ## Offline queue data separation and privacy (DEC-031)
 
 The owner approved logical separation between immutable original operation/payload, dependency records, mutable processing metadata, and server outcome/linked resolution records. This separation supports integrity verification and prevents retry/status updates from rewriting original evidence. Queue envelopes may contain user, device and business identifiers; payloads may contain customer and payment-related information. Collect and expose only what is necessary, role-restrict access, and minimize diagnostic copies. Local encryption, key custody, browser/device compromise response, exact retention and field-level access are still sensitive open decisions requiring separate review and explicit approval. See document 25. No implementation is authorized.
+
+## DEC-035 — Dependency failure, cancellation and recovery
+
+Approved control requirements:
+- Preserve failed prerequisite operations, dependent operations, dependency declarations and evidence; do not cascade-delete or silently cancel.
+- Represent corrections and cancellations as separate, attributable records/events linked to the original operation.
+- Revalidate every dependent operation after prerequisite correction before allowing it to proceed.
+- Prevent ordinary clients or roles from silently rewriting submitted dependency declarations.
+- Enforce existing role boundaries for investigation, approval and exceptional recovery; elevated payment, financial, inventory-integrity, security and privacy exceptions remain owner-authorized unless explicitly delegated.
+- Ensure audit evidence captures actor, operation identities, dependency context, reason, decision and outcome while minimizing sensitive data.
+
+Detailed authorization keys, cancellation eligibility, evidence requirements and recovery procedures remain open.
