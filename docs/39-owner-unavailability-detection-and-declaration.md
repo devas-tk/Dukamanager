@@ -58,3 +58,17 @@ DEC-046 approves the hybrid detection/declaration direction only. It does not au
 ## DEC-047 — Declaration duration and expiry
 
 The owner-approved hybrid duration policy allows a scheduled end or an open-ended declaration. Scheduled declarations automatically end at the selected instant, with a pre-expiry warning once the lead time is finalized. Owners may update, extend or end declarations early. Expiry affects only the availability indicator and never changes approval authority or pending request state. See [Document 40](40-owner-unavailability-declaration-duration-and-expiry.md).
+
+
+## DEC-048 — Role-based visibility of owner-unavailability status
+
+**Status: Approved — owner explicitly approved on 12 December 2026.** Adopt role-based, least-privilege visibility:
+
+- Owners may view the full owner-unavailability declaration and its relevant history within their authorized business scope.
+- Managers may view only the operational information necessary to understand and handle pending owner-only approvals. They must not receive private absence reasons or sensitive account-security details merely because they are managers.
+- Cashiers may see only the operational fact that an owner-only approval is pending; they must not see personal availability details, declaration reasons or sensitive account-security information.
+- Sensitive account-security details remain restricted to specifically authorized roles and workflows.
+- Visibility grants no approval, delegation, reassignment or cancellation authority. Existing owner-only approval requirements remain unchanged.
+- All views and access to sensitive declaration/security details must follow authorization checks, business/shop scope and privacy-minimization requirements. Links must re-check access when opened.
+
+**Still open:** exact permission keys and field-level view model, multi-owner scope, access to declaration history, audit events for sensitive views, owner/manager UI wording, and acceptance-test/API contracts. See document 41. Design approval only; implementation and production changes remain unauthorized.
