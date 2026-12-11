@@ -115,3 +115,11 @@ DEC-032 approves the dependency architecture principles only. The table of depen
 Atomic domain workflows are not queue dependency types; they remain indivisible server-side transaction boundaries. A dedicated relational dependency table is approved in principle, with foreign keys, uniqueness, self-reference prevention, permitted-type constraints, same-business scope enforcement and concurrency-safe cycle prevention. A rejected prerequisite does not automatically satisfy or release its dependents.
 
 Exact schema names, graph limits, locking/serialization strategy, API field/error contracts and safe parallel-processing rules remain open. See document 27. This approval does not authorize implementation, production migrations or deployment.
+
+## DEC-035 — Failed prerequisites and dependency recovery
+
+- When a prerequisite fails, dependents remain blocked; dependency enforcement must not automatically delete or cancel them.
+- A corrected prerequisite is a new linked operation, not an in-place rewrite of the original.
+- The server revalidates each dependent against the corrected prerequisite and current authoritative state before permitting processing.
+- Explicit cancellation and any authorized dependency-edge correction are separate attributable, auditable actions.
+- Original dependency declarations and evidence remain preserved. Exact per-dependency-type cancellation and recovery behavior remains open.
