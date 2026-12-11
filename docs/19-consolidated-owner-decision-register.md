@@ -480,3 +480,17 @@ Archive failure after a valid operational audit transaction commits does not rev
 **Status: Approved by owner on 11 December 2026.** The owner approved maximum 20 direct prerequisites per operation; maximum dependency-chain depth 25; maximum 100 new operations per synchronization batch; maximum 500 new dependency edges per batch; initially one active mutating synchronization operation per POS device and up to two independent mutating operations per business across devices. Operations that contend for shared business resources must be serialized or safely coordinated through database concurrency controls. Scheduling must preserve dependency order, fairness and backpressure without silently discarding queued work. Over-limit submissions receive explicit validation outcomes and original queue records remain preserved.
 
 **Scope boundary:** Design limits and launch scheduling constraints only. Load/concurrency testing and review are required before increasing launch concurrency. No implementation, production migration or deployment is authorized. See [document 27](27-dependency-graph-limits-and-safe-parallel-processing.md).
+
+## DEC-035 — Dependency failure, cancellation and recovery
+
+**Status: APPROVED — 11 December 2026**
+
+- Failed prerequisites leave dependent operations blocked; no automatic cascade deletion or cancellation.
+- Preserve original operations, submitted dependency declarations and evidence.
+- Corrections are new linked operations; original rejected submissions remain immutable.
+- Revalidate every dependent independently after prerequisite correction.
+- Cancellation is explicit, authorized, attributable and auditable; it never erases the original operation.
+- Submitted dependency declarations are not silently edited; authorized corrections are separately recorded and validated.
+- Existing investigation and elevated-approval boundaries remain unchanged.
+
+**Still open:** operation-specific cancellation eligibility, cancellation lifecycle states/API, dependent revalidation rules, partially accepted branches, exact permissions and evidence requirements. No implementation, production migration or deployment authorization.
