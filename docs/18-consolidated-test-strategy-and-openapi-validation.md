@@ -499,3 +499,8 @@ Planned tests must prove that the original envelope and payload remain immutable
 ## DEC-032 dependency architecture — planned validation
 
 Planned tests must cover valid prerequisite gating; missing and cross-business prerequisite rejection; unauthorized device/user scope; prohibited dependency types; cycle detection including concurrent cycle-creation attempts; dependents held when prerequisites are pending, blocked, conflicted, rejected or quarantined; release only after an allowed accepted outcome; safe independent-branch processing; atomic sale/inventory/financial effects; and separation of payment-provider verification from synchronization. API schemas must expose dependency references and blocked reasons. Tests are planned, not executed. See document 26.
+
+
+## DEC-033 dependency enforcement — planned tests
+
+Planned tests must verify all three approved types (`requires_accepted_operation`, `requires_domain_record`, `requires_resolution`); reject unsupported types and incompatible operation relationships; enforce foreign keys, unique edges, no self-reference and same-business scope; reject direct and indirect cycles, including concurrent cycle-creation attempts; keep dependents blocked when prerequisites are pending, rejected, conflicted or quarantined; and ensure atomic domain effects are not split into independent queue operations. These tests are planned, not executed. See document 27.
