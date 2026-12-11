@@ -78,3 +78,6 @@ The owner has approved the listed operating decisions and formally approved the 
 
 
 - **DEC-019 approved:** validate session and enrolled-device status before sync; perform prerequisite version checks; process queued operations in dependency order; preserve stable operation identity/idempotency; keep committed outcomes durable and uncommitted work pending on interruption; never silently discard dependent records or accept them out of order. Independent operations may proceed only when safe. Detailed queue scheduling and retry mechanics remain open.
+
+
+- **DEC-020 approved:** offline queue classes are Critical (sales, payments, inventory-affecting operations), Operational (stock counts, purchase receipts and other operational updates), and Informational (non-critical notifications and analytics). Priority never overrides dependency order or business/security invariants; dependent operations remain blocked until prerequisites are valid. Fairness, aging and capacity controls remain open.
