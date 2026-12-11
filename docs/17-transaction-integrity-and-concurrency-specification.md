@@ -391,3 +391,13 @@ The owner approved `requires_accepted_operation`, `requires_domain_record` and `
 ## Dependency graph limits and launch concurrency — DEC-034
 
 The owner approved maximum 20 direct prerequisites per operation, maximum dependency-chain depth 25, maximum 100 new operations per sync batch and maximum 500 new dependency edges per batch. Initial launch concurrency is one active mutating synchronization operation per POS device and up to two independent mutating operations per business across devices. Mutations contending for shared resources (including stock valuation/batches, payments/refunds, receipt sequences, cash shifts and purchasing balances) must be serialized or coordinated by domain-aware database locking/version controls. No direct dependency edge does not prove resource independence. The scheduler must preserve dependency order, fairness and backpressure; it must not truncate or discard queued operations. Over-limit submissions receive explicit validation outcomes while original queue evidence is retained. Any increase in limits/concurrency requires load, concurrency, recovery and security validation. See document 27.
+
+## DEC-035 — Dependency failure, cancellation and recovery
+
+- A failed prerequisite must not trigger cascade deletion or automatic cancellation of dependent operations.
+- Original operation envelopes, payload digests, dependency declarations and evidence remain immutable.
+- Corrections are new linked operations with distinct stable identities; the original rejected operation remains available for audit and investigation.
+- Dependents remain blocked until each one is independently revalidated against the corrected prerequisite and current authoritative domain state.
+- Explicit cancellation is a separate authorized, auditable state transition; it does not erase source records.
+- Dependency corrections must be represented as separate validated records/events rather than in-place mutation of submitted declarations.
+- Transactions must preserve idempotency and atomicity when recording resolution and applying any resulting business effects. Exact locking and transaction boundaries remain part of detailed implementation design.
