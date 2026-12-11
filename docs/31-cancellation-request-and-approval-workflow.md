@@ -92,3 +92,8 @@ DEC-038 approves the cancellation request and approval workflow architecture onl
 ## DEC-039 — Withdrawal and expiry of requests
 
 The owner approved the request withdrawal/expiry policy in [Document 32](32-cancellation-request-withdrawal-and-expiry.md). A request may be withdrawn before final execution subject to authorization and current state, or expire after an authorized configurable period. Neither withdrawal nor expiry cancels the underlying operation or automatically changes dependent operations. A new request requires fresh checks and approvals. Preserve request history and ensure concurrency-safe terminal outcomes.
+
+
+## DEC-040 — Workflow notifications
+
+The owner approved lifecycle notifications and reminders under [Document 33](33-cancellation-workflow-notifications-and-reminders.md). Notify relevant authorized users about submission, required approval, pending reminders, approval/rejection, withdrawal, expiry and approaching expiry. Notifications are informational only; they cannot perform workflow decisions. Recipient authorization, privacy minimization, duplicate suppression and safe delivery retries are required.
