@@ -236,3 +236,12 @@ Archive delivery failure after a valid operational audit transaction commits doe
 ## DEC-041 — Staged notification-channel architecture
 
 **Status:** Approved by the owner on 12 December 2026. In-app notifications are the mandatory Phase 1 channel. Email may be introduced in Phase 2 after initial application validation and a separate review of provider, recipient verification, consent/preferences, privacy, delivery and cost controls. SMS and/or push may be evaluated in Phase 3 only if observed usage justifies the additional cost and complexity. Notifications remain informational and authorization-scoped; channel delivery cannot alter business state. See [Document 34](34-notification-channel-architecture.md). Provider selection, external-channel activation, detailed contracts, preferences, consent, retention and retry policies remain open. No implementation, external integration, production migration or deployment is authorized.
+
+
+### DEC-042 — Notification reminder intervals, quiet hours and escalation
+
+**Status: Approved by the owner on 12 December 2026.** The owner approved the initial cancellation-request reminder policy: notify the designated approver when approval is required; send reminders after 4 and 12 hours; escalate an unresolved request to the owner after 24 hours; and send a further owner reminder after 48 hours. Default quiet hours are 9:00 PM–7:00 AM. Routine reminders due during quiet hours are deferred until quiet hours end. Reminder intervals and quiet hours are owner-configurable.
+
+Reminders stop when the request reaches an approved, rejected, withdrawn or expired terminal outcome. Delayed reminders do not extend expiry. Escalation is informational and never automatically approves, rejects or cancels an operation. Duplicate suppression, authorization-scoped recipients, auditability, privacy minimization and separation of notification status from business/request state remain mandatory.
+
+**Still open:** exact elapsed-time/calendar scheduling semantics, owner configuration permissions and bounds, timezone handling, behavior when a reminder is repeatedly deferred, recipient mapping where multiple approvers exist, and detailed scheduler/API/UI contracts. Critical security alerts remain outside this routine cancellation-reminder policy. This approval does not authorize implementation, production migrations, external notification providers or delivery, or deployment.
