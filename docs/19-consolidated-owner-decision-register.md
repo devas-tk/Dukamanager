@@ -452,3 +452,10 @@ Archive failure after a valid operational audit transaction commits does not rev
 **Still open:** queue envelope/schema, dependency graph and cycle handling, API state/error mapping, retry limits/schedule, queue capacity/expiry, local storage protection, detailed conflict workflow, payment reconciliation and acceptance-test execution. See [document 24](24-offline-synchronization-state-machine.md).
 
 **Scope boundary:** Approval covers lifecycle and transition principles only. It does not authorize implementation, production migrations, new permission delegations, numeric retention/retry settings or deployment.
+
+
+### DEC-031 — Offline queue record structure
+
+**Status: Approved by owner on 11 December 2026.** The owner approved four logical record groups: (1) immutable original operation envelope and business payload, (2) explicit dependency records, (3) mutable synchronization-processing metadata, and (4) server outcomes and linked resolution records. Stable operation identity and context, operation type, creation timestamp, schema version and payload digest belong to the envelope. Processing metadata must not rewrite the original submission. Dependencies reference stable operation IDs. Server outcomes/corrections remain separately attributable, and diagnostics minimize customer/payment personal data.
+
+**Still open:** exact fields, uniqueness scope, IndexedDB/server schema, canonicalization, local encryption/key custody, access controls, retention, capacity/expiry, dependency graph rules and test execution. See [document 25](25-offline-queue-and-dependency-design.md). Approval covers logical structure only; no implementation, production migration or deployment is authorized.
