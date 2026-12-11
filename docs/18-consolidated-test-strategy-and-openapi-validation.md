@@ -521,3 +521,8 @@ Planned tests (not yet implemented or executed):
 - Unauthorized attempts to rewrite submitted dependency declarations are rejected and audited.
 - Role boundaries prevent cashiers from approving resolutions and prevent managers from resolving elevated exceptions without explicit delegation.
 - Interrupted/retried resolution requests do not duplicate cancellation, correction or business effects.
+
+
+## DEC-037 — Cancellation eligibility acceptance coverage
+
+Add planned tests for the approved operation-specific eligibility matrix in [Document 30](30-operation-specific-cancellation-eligibility-matrix.md): eligible versus restricted operation categories; unknown-outcome lookup before cancellation; accepted-operation immutability and linked corrections; authoritative payment/refund provider-state checks; dependency impact without cascade; permission and owner-escalation boundaries; idempotent retries/interruption; preservation of original payload, digest and evidence; and required audit failure behavior. These tests are planned, not executed. Exact subtype rules and contracts remain open.
