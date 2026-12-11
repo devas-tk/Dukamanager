@@ -400,3 +400,8 @@ The approved dependency types are `requires_accepted_operation`, `requires_domai
 - Accepted operations remain immutable. Corrective actions use linked domain workflows such as returns, refunds, reversals or inventory adjustments.
 - Cancellation must not cascade to dependent operations.
 - Exact endpoints, states, event names, request/response fields and operation-specific correction mapping remain open.
+
+
+## DEC-037 — Cancellation eligibility contract constraints
+
+The owner approved the operation-specific eligibility direction in [Document 30](30-operation-specific-cancellation-eligibility-matrix.md). API/state design must distinguish eligible unaccepted cancellation, ineligible/unauthorized cancellation, unresolved outcome requiring durable lookup, and already-accepted operations requiring linked domain correction. Payment/refund cancellation decisions require authoritative provider-state handling. Cancellation must preserve the original operation and must not cascade to dependents. Exact state names, event names, endpoints, request/response fields and permission keys remain open; no API implementation is authorized.
