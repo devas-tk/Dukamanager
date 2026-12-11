@@ -443,3 +443,12 @@ Archive failure after a valid operational audit transaction commits does not rev
 **Still open:** provider/region and immutability features; retention/legal holds; event envelope, canonicalization and sequence scope; batch digest/signature design; signing-key custody, rotation and recovery; administrator separation and emergency access; verification cadence; retry/alert settings; recovery objectives; cost and runbooks.
 
 **Scope boundary:** Option B architecture direction only. This does not approve a provider, numeric retention schedule, key-custody configuration, legal conclusion, implementation, production migration or deployment. See [Audit Archive and Recovery Specification](23-audit-archive-and-recovery-specification.md).
+
+
+### DEC-030 — Offline operation lifecycle and state transitions
+
+**Status: Approved by owner on 11 December 2026.** The owner explicitly approved the proposed offline operation lifecycle and state-transition rules. Synchronization states are `queued`, `submitting`, `pending`, `accepted`, `retry_wait`, `blocked`, `conflict`, `rejected` and `quarantined`, separate from domain and payment states. Server acceptance requires durable authoritative commit. Unknown outcomes are resolved by lookup using the original stable operation identity before retry. Retries preserve original identity/content; exact duplicate replay returns the original result; altered-content identity reuse is rejected/held as an integrity conflict. Dependencies cannot be bypassed. Permanent failures are not retried unchanged. Conflict/quarantine follows controlled investigation and preserves evidence. Accepted/rejected outcomes are terminal for that exact operation identity; corrections use separate linked actions. Electronic payment verification remains independent from synchronization acceptance.
+
+**Still open:** queue envelope/schema, dependency graph and cycle handling, API state/error mapping, retry limits/schedule, queue capacity/expiry, local storage protection, detailed conflict workflow, payment reconciliation and acceptance-test execution. See [document 24](24-offline-synchronization-state-machine.md).
+
+**Scope boundary:** Approval covers lifecycle and transition principles only. It does not authorize implementation, production migrations, new permission delegations, numeric retention/retry settings or deployment.
