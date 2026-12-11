@@ -590,3 +590,8 @@ Planned tests must verify scheduled and open-ended declarations; automatic expir
 - All views and access to sensitive declaration/security details must follow authorization checks, business/shop scope and privacy-minimization requirements. Links must re-check access when opened.
 
 **Still open:** exact permission keys and field-level view model, multi-owner scope, access to declaration history, audit events for sensitive views, owner/manager UI wording, and acceptance-test/API contracts. See document 41. Design approval only; implementation and production changes remain unauthorized.
+
+
+## DEC-049 — Role-specific visibility acceptance coverage
+
+Planned tests must verify the DEC-049 matrix at the server-response level: owner declaration access within scope; manager operational status/history only where necessary; cashier pending owner-only status only; no general exposure of declaration schedule/reason; sensitive account-security details available only through a separately authorized security workflow, including for owners; access revoked after permission/scope changes; authorization rechecked on linked views; protected-view audit; and no authority change from visibility. Tests are planned, not executed. See document 42.
