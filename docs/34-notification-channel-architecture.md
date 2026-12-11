@@ -50,7 +50,7 @@ This decision does not select or authorize an SMS, push or other external provid
 
 ## 4. Deferred details
 
-Still open are in-app refresh/realtime behavior, exact notification API and event contracts, unread/read semantics, retention, recipient mapping, reminder intervals, quiet hours, preferences, email provider and delivery policies, and the evidence required before considering SMS or push.
+Still open are in-app refresh/realtime behavior, exact notification API and event contracts, unread/read semantics, retention, recipient mapping, detailed reminder scheduling semantics and timezone handling, configuration bounds, preferences, email provider and delivery policies, and the evidence required before considering SMS or push. Reminder intervals, default quiet hours and escalation direction are approved separately in DEC-042 and Document 35.
 
 ## 5. Acceptance coverage
 
