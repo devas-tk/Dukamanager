@@ -516,3 +516,8 @@ Archive failure after a valid operational audit transaction commits does not rev
 ### DEC-038 — Cancellation request and approval workflow
 
 **Status:** **Approved by the owner on 12 December 2026.** The owner approved the controlled workflow in [Document 31](31-cancellation-request-and-approval-workflow.md): request with reason; authoritative status and eligibility checks; dependency-impact review; existing-permission assessment; authorized approval where required; immediate pre-execution revalidation; and attributable final outcome. A request alone never cancels an operation. Changed facts require renewed review. No automatic dependency cascade or new permission delegation is created. Exact permission keys, approver mapping, separation of duties, thresholds, expiry and API/state contracts remain open. No implementation, production migration or deployment is authorized.
+
+
+### DEC-039 — Cancellation request withdrawal and expiry
+
+**Status:** **Approved by the owner on 12 December 2026.** The owner approved withdrawal before final execution subject to authorization/current state, configurable expiry for stale requests, no automatic cancellation of the underlying operation or dependent operations, fresh checks/approvals for a new request, preserved request history and race-safe terminal outcomes. See [Document 32](32-cancellation-request-withdrawal-and-expiry.md). Numeric expiry duration, configuration authority, role permissions, notifications and API/state contracts remain open. No implementation, production migration or deployment is authorized.
