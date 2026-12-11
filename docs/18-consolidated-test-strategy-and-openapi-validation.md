@@ -403,3 +403,17 @@ Planned tests must verify that quarantined sales, payments and inventory-affecti
 ## DEC-024 — Offline conflict authority acceptance scenarios
 
 Planned tests must verify that cashiers can view only the status of their own submitted operations and provide explanations, but cannot approve or execute resolutions; managers can investigate and act only within explicitly granted permissions; owners can review all business cases and approve elevated resolutions; automated retry/classification cannot bypass required approval; elevated financial, payment-verification, inventory-integrity, security and privacy exceptions require owner authorization unless separately delegated; and every investigation/proposal/approval/rejection/resolution is audited. Tests must verify original operations remain preserved and corrections are linked, not silent edits. Exact permission keys and thresholds remain open. These are planned tests, not executed results.
+
+## DEC-025 — Offline conflict evidence acceptance scenarios
+
+The following are planned acceptance tests; they are not yet implemented or executed:
+- A conflict case retains the original stable operation ID, device ID, submitted payload and payload hash.
+- The recorded server rejection/conflict reason is linked to the exact case and relevant authoritative state evidence.
+- Investigator identity, explanation, supporting evidence and proposal are attributable and timestamped.
+- Where approval is required, the approver identity, decision and timestamp are recorded; unauthorized roles cannot approve.
+- Final outcome references any linked corrective action without altering the original submission or source transaction.
+- Exact replay remains idempotent and cannot duplicate the transaction or evidence-linked corrective effects.
+- Case access is denied outside the authorized business/role scope; routine views and exports omit or mask unnecessary customer and payment data.
+- Evidence remains available under the approved unresolved-operation preservation rules and any later approved retention/legal-hold policy.
+
+Evidence schema, integrity protection, field-level access, redaction, retention and export details remain open design items. No implementation is authorized by this decision.
