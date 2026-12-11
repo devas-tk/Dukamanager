@@ -186,3 +186,16 @@ Archive delivery failure after a valid operational audit transaction commits doe
 **Status: Approved by owner on 11 December 2026.** The owner approved: maximum 20 direct prerequisites per operation; maximum dependency-chain depth 25; maximum 100 new operations per synchronization batch; maximum 500 new dependency edges per batch; initially one active mutating synchronization operation per POS device and up to two independent mutating operations per business across devices. Operations competing for shared business resources must be serialized or safely coordinated through database concurrency controls. Scheduling must preserve dependency order, fairness and backpressure without silently discarding queued work. Limits are server-enforced. Over-limit submissions receive explicit outcomes and original queue records remain preserved for correction/resubmission.
 
 **Scope boundary:** These design limits and launch scheduling constraints are approved; no implementation, production migration or deployment is authorized. Load/concurrency testing and review remain required before changing launch concurrency.
+
+## DEC-035 — Dependency failure, cancellation and recovery — APPROVED
+
+**Decision date:** 11 December 2026
+
+1. Failed prerequisites do not automatically delete or cancel dependents; dependents remain blocked.
+2. Original submitted operations, dependency declarations and evidence remain preserved and immutable.
+3. Corrections use new linked operations. A corrected prerequisite does not automatically release dependents; each dependent must be revalidated.
+4. Cancellation is explicit, attributable and auditable, and never erases the original record.
+5. Submitted dependency declarations are not silently edited; authorized corrections are separate recorded actions.
+6. Existing role boundaries remain unchanged. Cashiers may explain; managers operate only within granted permissions; elevated payment, financial, inventory-integrity, security and privacy exceptions require owner authorization unless separately delegated.
+
+**Open design details:** cancellation eligibility by operation type, exact cancellation state/events and API contract, dependent revalidation rules by domain, handling partially accepted dependency branches, and the precise authorization matrix. No implementation, production migration or deployment is authorized by this decision.
