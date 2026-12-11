@@ -546,3 +546,8 @@ Add planned tests for [Document 33](33-cancellation-workflow-notifications-and-r
 ## DEC-041 — Notification channel acceptance coverage
 
 Add planned tests for [Document 34](34-notification-channel-architecture.md): Phase 1 in-app notification creation and delivery status; role/business-scope isolation; access revalidation for linked views; duplicate suppression and safe retry; separation of notification state from cancellation/business state; and confirmation that notification interactions cannot approve or execute actions. Before any future email/SMS/push activation, add channel-specific tests for recipient verification, consent/preferences, privacy minimization, delivery failures/bounces where applicable, idempotency, retention and cost/operational controls. Tests are planned, not executed. No external provider integration is authorized.
+
+
+## DEC-042 — Notification reminder policy acceptance coverage
+
+Add planned tests for the approved 4-hour and 12-hour pending reminders, 24-hour owner escalation, 48-hour follow-up, 9:00 PM–7:00 AM quiet-hour deferral, business-local timezone behavior, terminal-state suppression, idempotent scheduler retries, authorization rechecks, audit history, and proof that notification activity never changes cancellation or business state. These tests are design requirements and have not been executed. See [Document 35](35-notification-reminder-quiet-hours-and-escalation-policy.md).
