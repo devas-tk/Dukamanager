@@ -22,8 +22,8 @@ public sealed class CatalogModelTests
         var product = context.Model.FindEntityType(typeof(Product));
         Assert.NotNull(product);
 
-        var categoryForeignKey = Assert.Single(product!.GetForeignKeys()
-            .Where(foreignKey => foreignKey.PrincipalEntityType.ClrType == typeof(Category)));
+        var categoryForeignKey = Assert.Single(product!.GetForeignKeys(),
+            foreignKey => foreignKey.PrincipalEntityType.ClrType == typeof(Category));
 
         Assert.Equal(
             new[] { nameof(Product.BusinessId), nameof(Product.CategoryId) },
@@ -38,8 +38,8 @@ public sealed class CatalogModelTests
         var category = context.Model.FindEntityType(typeof(Category));
         Assert.NotNull(category);
 
-        var parentForeignKey = Assert.Single(category!.GetForeignKeys()
-            .Where(foreignKey => foreignKey.PrincipalEntityType.ClrType == typeof(Category)));
+        var parentForeignKey = Assert.Single(category!.GetForeignKeys(),
+            foreignKey => foreignKey.PrincipalEntityType.ClrType == typeof(Category));
 
         Assert.Equal(
             new[] { nameof(Category.BusinessId), nameof(Category.ParentCategoryId) },
