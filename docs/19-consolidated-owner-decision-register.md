@@ -548,4 +548,4 @@ Reminders stop when the request reaches an approved, rejected, withdrawn or expi
 
 **Still open:** category thresholds/evidence/rule versioning; manager-proposable categories; categories eligible for owner-authorized lowering; restricted security-review roles; review states/API/events and acceptance tests.
 
-**Scope boundary:** DEC-064 was approved as part of the consolidated implementation-readiness authorization in [document 58](58-implementation-readiness-and-first-coding-milestone.md). No implementation or permission changes are authorized by this proposal.
+**Scope boundary:** DEC-064 was approved as part of the consolidated implementation-readiness authorization in [document 58](58-implementation-readiness-and-first-coding-milestone.md). Detailed category rules, review APIs/events, acceptance tests and any permission changes require feature-level design and implementation within a separately planned milestone. This decision does not authorize production migrations, external providers, live delivery or deployment.
