@@ -1,0 +1,13 @@
+.git
+.github
+docs
+tests
+src/frontend
+**/bin
+**/obj
+**/node_modules
+**/.next
+**/TestResults
+.env
+.env.*
+!.env.example
