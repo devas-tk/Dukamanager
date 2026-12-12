@@ -350,3 +350,8 @@ npm run build
 ```
 
 The initial CI workflow runs backend restore/build/tests and frontend typecheck/build on pushes and pull requests to `main`. The repository's CI results must be checked before treating the milestone as verified.
+
+
+## Milestone 1 implementation status
+
+**Owner authorization:** Approved 12 December 2026. Local engineering-foundation implementation is underway. The current foundation includes the ASP.NET Core API project, EF Core/Npgsql registration, PostgreSQL health check when configured, Next.js application shell, Docker Compose services, environment template, API smoke tests and GitHub Actions CI. Check the Actions workflow before treating build/test acceptance as passed. This milestone does not authorize production migrations, live integrations, production data, offline sale acceptance or deployment.
