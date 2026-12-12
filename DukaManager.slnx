@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="src/backend/DukaManager.Api/DukaManager.Api.csproj" />
+  <Project Path="tests/backend/DukaManager.Api.Tests/DukaManager.Api.Tests.csproj" />
 </Solution>
