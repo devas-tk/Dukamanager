@@ -13,6 +13,8 @@ if (!string.IsNullOrWhiteSpace(connectionString))
 {
     builder.Services.AddDbContext<DukaManagerDbContext>(options =>
         options.UseNpgsql(connectionString));
+    builder.Services.AddHealthChecks()
+        .AddDbContextCheck<DukaManagerDbContext>("postgresql");
 }
 
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
