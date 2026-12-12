@@ -2,6 +2,8 @@ using DukaManager.Api.Domain.Businesses;
 using DukaManager.Api.Domain.Catalog;
 using DukaManager.Api.Infrastructure;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Metadata;
 
 namespace DukaManager.Api.Tests;
 
@@ -81,7 +83,8 @@ public sealed class CatalogModelTests
     public void Product_has_expiry_requires_batch_check_constraint()
     {
         using var context = CreateContext();
-        var product = context.Model.FindEntityType(typeof(Product));
+        var designModel = context.GetService<IDesignTimeModel>().Model;
+        var product = designModel.FindEntityType(typeof(Product));
         Assert.NotNull(product);
 
         var constraints = product!.GetCheckConstraints();
