@@ -30,6 +30,7 @@ if (allowedOrigins.Length > 0)
 var app = builder.Build();
 
 app.UseExceptionHandler();
+app.UseMiddleware<RequestCorrelationMiddleware>();
 if (allowedOrigins.Length > 0)
 {
     app.UseCors();
