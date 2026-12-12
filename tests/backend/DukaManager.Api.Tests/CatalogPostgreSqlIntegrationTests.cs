@@ -20,8 +20,8 @@ public sealed class CatalogPostgreSqlIntegrationTests
     [PostgreSqlFact]
     public async Task Catalog_schema_enforces_business_scope_and_unique_root_categories()
     {
-        var connectionString = Environment.GetEnvironmentVariable("DUKAMANAGER_TEST_POSTGRES");
-        Assert.False(string.IsNullOrWhiteSpace(connectionString));
+        var connectionString = Environment.GetEnvironmentVariable("DUKAMANAGER_TEST_POSTGRES")
+            ?? throw new InvalidOperationException("The PostgreSQL test connection string is required.");
 
         var connection = new NpgsqlConnectionStringBuilder(connectionString);
         Assert.Equal("dukamanager_test", connection.Database);
