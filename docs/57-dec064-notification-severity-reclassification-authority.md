@@ -36,4 +36,4 @@ System rules provide consistency; staff can flag real-world context; managers ca
 
 ## Scope boundary
 
-This proposal does not approve implementation, production migrations, permission changes, security-policy exceptions, external notification providers, live delivery or deployment. DEC-064 requires explicit owner approval as part of the consolidated implementation-readiness sign-off.
+This approval establishes the authority model. Detailed category rules, review APIs/events, acceptance tests and any permission changes require feature-level design and implementation within a separately planned milestone. It does not authorize production migrations, security-policy exceptions, external notification providers, live delivery or deployment.
