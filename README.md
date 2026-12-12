@@ -314,3 +314,39 @@ The owner approved limiting business-wide acknowledgement to four important oper
 ### DEC-063 — Notification severity classification
 
 The owner approved four severity levels: Informational, Warning, High and Critical. Severity is assigned by documented system rules, not arbitrary user selection. Critical notifications receive immediate priority. High and Critical may qualify for business acknowledgement only where DEC-062 category and severity rules permit. Acknowledgement records awareness and never resolves the underlying issue. Authorized reclassification must be justified and audited; severity cannot be lowered merely to avoid alerts or required review. Exact thresholds, evolving-incident rules, routing, quiet-hours interaction, acknowledgement mapping, permissions, API/UI and tests remain open. See [document 56](docs/56-notification-severity-classification.md). Design only; implementation, production migrations, permission changes, external integrations, live delivery and deployment remain unauthorized.
+
+
+## Local development — Milestone 1
+
+### Prerequisites
+- .NET 10 SDK
+- Node.js 22 and npm
+- Docker Desktop with Docker Compose
+
+### Start the local stack
+1. Copy `.env.example` to `.env`.
+2. Replace the sample `POSTGRES_PASSWORD` with a local-only development password.
+3. Run `docker compose up --build` from the repository root.
+4. Open the frontend at http://localhost:3000.
+5. Check API liveness at http://localhost:8080/health/live and readiness at http://localhost:8080/health/ready.
+
+Do not use production credentials or real customer data in this local environment. The initial database context is intentionally empty: domain tables and development migrations will be introduced only alongside tested module designs. No production database is configured by this Compose file.
+
+### Run backend checks
+
+```bash
+dotnet restore DukaManager.slnx
+dotnet build DukaManager.slnx --configuration Release
+dotnet test DukaManager.slnx --configuration Release
+```
+
+### Run frontend checks
+
+```bash
+cd src/frontend
+npm install
+npm run typecheck
+npm run build
+```
+
+The initial CI workflow runs backend restore/build/tests and frontend typecheck/build on pushes and pull requests to `main`. The repository's CI results must be checked before treating the milestone as verified.
