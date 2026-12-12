@@ -29,6 +29,7 @@ jobs:
           --health-retries 10
     env:
       DUKAMANAGER_TEST_POSTGRES: Host=localhost;Port=5432;Database=dukamanager_test;Username=dukamanager;Password=test-only-password
+      ConnectionStrings__PostgreSql: Host=localhost;Port=5432;Database=dukamanager_test;Username=dukamanager;Password=test-only-password
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -38,6 +39,10 @@ jobs:
         run: dotnet restore DukaManager.slnx
       - name: Build
         run: dotnet build DukaManager.slnx --configuration Release --no-restore
+      - name: Restore EF Core tooling
+        run: dotnet tool restore
+      - name: Validate development migration scaffolding
+        run: dotnet ef migrations add CiModelValidation --project src/backend/DukaManager.Api --startup-project src/backend/DukaManager.Api --output-dir obj/CiMigrations
       - name: Test
         run: dotnet test DukaManager.slnx --configuration Release --no-build
 
