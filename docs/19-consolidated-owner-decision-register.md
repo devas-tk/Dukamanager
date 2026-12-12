@@ -540,3 +540,12 @@ Archive failure after a valid operational audit transaction commits does not rev
 Reminders stop when the request reaches an approved, rejected, withdrawn or expired terminal outcome. Delayed reminders do not extend expiry. Escalation is informational and never automatically approves, rejects or cancels an operation. Duplicate suppression, authorization-scoped recipients, auditability, privacy minimization and separation of notification status from business/request state remain mandatory.
 
 **Still open:** exact elapsed-time/calendar scheduling semantics, owner configuration permissions and bounds, timezone handling, behavior when a reminder is repeatedly deferred, recipient mapping where multiple approvers exist, and detailed scheduler/API/UI contracts. Critical security alerts remain outside this routine cancellation-reminder policy. This approval does not authorize implementation, production migrations, external notification providers or delivery, or deployment.
+
+
+## DEC-064 — Notification severity classification and reclassification authority
+
+**Status: Proposed for consolidated owner approval — 12 December 2026.** The proposed hybrid authority model is documented in [document 57](57-dec064-notification-severity-reclassification-authority.md). The system assigns initial severity from documented, versioned category rules. Staff may report a suspected misclassification but cannot directly change severity. Managers may propose corrections for ordinary operational notifications within their existing scope. The owner may authorize exceptional ordinary-business reclassification with a reason and preserved original classification. Security notifications use a restricted security-review path; ordinary business-role permissions cannot lower or suppress them. Every review/change is attributable, audited and re-authorized immediately before commit.
+
+**Still open:** category thresholds/evidence/rule versioning; manager-proposable categories; categories eligible for owner-authorized lowering; restricted security-review roles; review states/API/events and acceptance tests.
+
+**Scope boundary:** DEC-064 is not approved yet. It is included in the consolidated implementation-readiness approval request in [document 58](58-implementation-readiness-and-first-coding-milestone.md). No implementation or permission changes are authorized by this proposal.
