@@ -20,11 +20,7 @@ public sealed class RequestCorrelationMiddleware(RequestDelegate next)
             : Activity.Current?.TraceId.ToString() ?? Guid.NewGuid().ToString("N");
 
         context.TraceIdentifier = correlationId;
-        context.Response.OnStarting(() =>
-        {
-            context.Response.Headers[HeaderName] = correlationId;
-            return Task.CompletedTask;
-        });
+        context.Response.Headers[HeaderName] = correlationId;
 
         await next(context);
     }
