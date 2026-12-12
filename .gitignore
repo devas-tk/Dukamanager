@@ -1,0 +1,27 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+**/appsettings.*.local.json
+*.user
+*.suo
+
+# .NET
+**/bin/
+**/obj/
+.vs/
+TestResults/
+coverage/
+
+# Node / Next.js
+**/node_modules/
+**/.next/
+**/out/
+**/dist/
+**/npm-debug.log*
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
