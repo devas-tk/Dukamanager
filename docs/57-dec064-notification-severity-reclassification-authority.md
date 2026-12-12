@@ -1,6 +1,6 @@
 # DEC-064 — Notification severity classification and reclassification authority
 
-**Status:** Proposed for consolidated owner approval — 12 December 2026. This decision is not yet approved.
+**Status:** APPROVED by the owner on 12 December 2026 as part of the consolidated implementation-readiness authorization.
 
 ## Recommendation
 
