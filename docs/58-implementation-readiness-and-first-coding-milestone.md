@@ -18,7 +18,7 @@ The proposed decision in document 57 is a controlled hybrid severity-classificat
 - Security notifications use a restricted security-review path; ordinary business roles cannot lower or suppress them.
 - Every review and change is attributable, audited and re-authorized at commit time.
 
-DEC-064 remains proposed until the owner approves this consolidated review.
+DEC-064 was approved by the owner on 12 December 2026 as part of this consolidated review.
 
 ## 3. Genuine blockers before the first coding milestone
 
